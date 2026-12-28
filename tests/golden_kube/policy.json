@@ -1,0 +1,58 @@
+{
+ "apiVersion": "networking.k8s.io/v1",
+ "kind": "NetworkPolicy",
+ "metadata": {
+  "labels": {
+   "app.kubernetes.io/managed-by": "forgecommand",
+   "forgecommand-cluster": "example-cluster"
+  },
+  "name": "fc-egress-example-cluster",
+  "namespace": "example-namespace"
+ },
+ "spec": {
+  "egress": [
+   {
+    "ports": [
+     {
+      "port": 9443,
+      "protocol": "TCP"
+     }
+    ],
+    "to": [
+     {
+      "ipBlock": {
+       "cidr": "10.0.0.10/32"
+      }
+     }
+    ]
+   },
+   {
+    "ports": [
+     {
+      "port": 8000,
+      "protocol": "TCP"
+     }
+    ],
+    "to": [
+     {
+      "ipBlock": {
+       "cidr": "10.0.0.20/32"
+      }
+     }
+    ]
+   }
+  ],
+  "ingress": [],
+  "podSelector": {
+   "matchLabels": {
+    "app.kubernetes.io/managed-by": "forgecommand",
+    "app.kubernetes.io/name": "forgecommand-agent",
+    "forgecommand-cluster": "example-cluster"
+   }
+  },
+  "policyTypes": [
+   "Ingress",
+   "Egress"
+  ]
+ }
+}

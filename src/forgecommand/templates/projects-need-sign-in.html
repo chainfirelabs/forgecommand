@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ForgeCommand: Projects need sign-in</title>
+  <meta name="theme-color" content="#141414">
+  <meta name="application-name" content="ForgeCommand">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body class="bare">
+  <a class="skip-link" href="#main">Skip to the statement</a>
+  <div class="content">
+    <main id="main" class="signin-wrap statement" tabindex="-1">
+      <div class="signin">
+        <div class="signin-brand">
+          <img src="/assets/brand/chainfire-icon.svg" alt="" width="56" height="80">
+          <p class="product-name">ForgeCommand</p>
+          <p class="tagline"><span>Command the Agents ·</span><span>Forge the Product</span></p>
+          <h1>Projects need sign-in</h1>
+        </div>
+        <section class="panel" aria-labelledby="needs-heading">
+          <div class="section-heading"><h2 id="needs-heading">Sign in at a signed-in address to see your projects</h2></div>
+          <div class="stack">
+            <p id="needs-statement">This address is the read-only view on the machine that runs the controller. It shows the controller's status. It holds no projects or messages, and it cannot sign anyone in, so there is nothing to sign in to here.</p>
+            <p id="needs-how">To see your projects, open the signed-in address of this controller. Your administrator can tell you what it is (for example <code>https://forge.example.test/</code>). To start one, run <code class="nowrap">forgecommand setup api-listener --plan</code> on the machine that runs the controller. It shows what would change and changes nothing; the command it prints turns the sign-in listener on. Nothing was changed by opening this page.</p>
+            <p class="buttons statement-actions"><a class="button-link" href="/status">Open the Status page</a></p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p class="brand-footer">ForgeCommand by ChainFire Labs · <a href="https://chainfirelabs.com" target="_blank" rel="noopener noreferrer">chainfirelabs.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </footer>
+  </div>
+</body>
+</html>

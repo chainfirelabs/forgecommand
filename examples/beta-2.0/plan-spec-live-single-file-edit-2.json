@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "planner_identity": "example-planner",
+  "brief_digest": "e3f5ad459eaaf13a42187d1375fa07a1b674628c1b0a84d918b103230bf12540",
+  "repository_id": "example/forgecommand",
+  "nodes": [
+    {
+      "node_id": "single-file-edit",
+      "task_type": "documentation",
+      "title": "Create the bounded qualification note",
+      "objective": "Create docs/beta-2.0-live-single-file-edit-2.md containing exactly one short sentence: 'This note records a verified bounded Beta 2.0 documentation edit.' Then run the required deterministic check once and publish a complete ResultPacket using SUCCESS for the changed result.",
+      "dependencies": [],
+      "read_scope": ["docs/beta-2.0-release-contract.md", "docs/beta-user-guide.md"],
+      "write_scope": ["docs/beta-2.0-live-single-file-edit-2.md"],
+      "required_tools": ["read", "write", "bash"],
+      "model_role": "documentation",
+      "minimum_context": 32768,
+      "slots": 1,
+      "checks": ["env PYTHONPATH=src python3 -m unittest discover -s tests -q"],
+      "required_inputs": ["brief", "repository_context"],
+      "outputs": [
+        {
+          "artifact_id": "single-file-edit-evidence",
+          "media_type": "application/json",
+          "description": "bounded evidence for the one-file documentation edit"
+        }
+      ]
+    }
+  ]
+}

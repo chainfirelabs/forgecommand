@@ -1,0 +1,446 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FleetManifest 1.0 envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_id",
+    "payload",
+    "payload_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "object_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fleet_id",
+        "deployment_profile_id",
+        "endpoints",
+        "network",
+        "tls",
+        "auth",
+        "activation_policy",
+        "lan_http_acknowledgement_digest"
+      ],
+      "properties": {
+        "fleet_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "deployment_profile_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "endpoints": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "endpoint_id",
+              "capability_id",
+              "url",
+              "provider",
+              "model",
+              "build",
+              "catalog_digest",
+              "config_digest",
+              "harness_digest",
+              "roles",
+              "tier",
+              "max_risk",
+              "tools",
+              "context",
+              "max_output",
+              "slots",
+              "resource_profile",
+              "supports_developer_role",
+              "supports_multiple_system_messages"
+            ],
+            "properties": {
+              "endpoint_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,62}$"
+              },
+              "capability_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,62}$"
+              },
+              "url": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "provider": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "model": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "build": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "catalog_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "config_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "harness_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "roles": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tier": {
+                "enum": [
+                  "basic",
+                  "standard",
+                  "advanced",
+                  "luna",
+                  "sol",
+                  "terra"
+                ]
+              },
+              "max_risk": {
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              },
+              "tools": {
+                "type": "array",
+                "maxItems": 64,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "context": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "max_output": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "slots": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "resource_profile": {
+                "type": "string"
+              },
+              "supports_developer_role": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "supports_multiple_system_messages": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "assistant_endpoint": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "schema_version",
+                  "policy_id",
+                  "policy_digest",
+                  "account_digest",
+                  "host_digest",
+                  "execution_config_digest",
+                  "limits"
+                ],
+                "properties": {
+                  "schema_version": {
+                    "const": "1.0"
+                  },
+                  "policy_id": {
+                    "const": "codex-reviewer-independent-v1"
+                  },
+                  "policy_digest": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "account_digest": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "host_digest": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "execution_config_digest": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "limits": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "input_bytes",
+                      "output_bytes",
+                      "stderr_bytes",
+                      "timeout_seconds",
+                      "max_concurrency"
+                    ],
+                    "properties": {
+                      "input_bytes": {
+                        "const": 32768
+                      },
+                      "output_bytes": {
+                        "const": 65536
+                      },
+                      "stderr_bytes": {
+                        "const": 65536
+                      },
+                      "timeout_seconds": {
+                        "const": 120
+                      },
+                      "max_concurrency": {
+                        "const": 1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "assistant_endpoint"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "endpoint_id": {
+                      "const": "codex-sol"
+                    },
+                    "capability_id": {
+                      "const": "codex-sol-reviewer"
+                    },
+                    "url": {
+                      "const": "codex-cli://local/existing-account"
+                    },
+                    "provider": {
+                      "const": "openai"
+                    },
+                    "model": {
+                      "const": "gpt-5.6-sol"
+                    },
+                    "build": {
+                      "const": "codex-cli 0.153.4"
+                    },
+                    "roles": {
+                      "const": [
+                        "review"
+                      ]
+                    },
+                    "tier": {
+                      "enum": ["standard", "sol"]
+                    },
+                    "max_risk": {
+                      "const": "HIGH"
+                    },
+                    "tools": {
+                      "const": [
+                        "codex-review"
+                      ]
+                    },
+                    "context": {
+                      "const": null
+                    },
+                    "max_output": {
+                      "const": null
+                    },
+                    "slots": {
+                      "const": 1
+                    },
+                    "supports_developer_role": {
+                      "const": null
+                    },
+                    "supports_multiple_system_messages": {
+                      "const": null
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "context": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "max_output": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "supports_developer_role": {
+                      "type": "boolean"
+                    },
+                    "supports_multiple_system_messages": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "network": {
+          "enum": [
+            "LOOPBACK",
+            "PRIVATE",
+            "WIREGUARD"
+          ]
+        },
+        "tls": {
+          "type": "boolean"
+        },
+        "auth": {
+          "enum": [
+            "LOCAL_ADMIN",
+            "MTLS",
+            "OIDC"
+          ]
+        },
+        "activation_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "confirmation_required",
+            "allow_lan_http",
+            "required_suites",
+            "health_policy"
+          ],
+          "properties": {
+            "confirmation_required": {
+              "type": "boolean"
+            },
+            "allow_lan_http": {
+              "type": "boolean"
+            },
+            "required_suites": {
+              "type": "array",
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "capability_id",
+                  "role",
+                  "suite_id",
+                  "suite_version"
+                ],
+                "properties": {
+                  "capability_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "role": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "suite_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "suite_version": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "health_policy": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "oom_must_be_false",
+                "max_restarts",
+                "max_latency_ms",
+                "max_swap_delta_bytes"
+              ],
+              "properties": {
+                "oom_must_be_false": {
+                  "const": true
+                },
+                "max_restarts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_latency_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_swap_delta_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "time_limits": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "completion_seconds",
+                    "answer_case_seconds",
+                    "job_case_seconds",
+                    "worker_case_seconds"
+                  ],
+                  "properties": {
+                    "completion_seconds": {"type": "integer", "minimum": 10, "maximum": 86400},
+                    "answer_case_seconds": {"type": "integer", "minimum": 10, "maximum": 86400},
+                    "job_case_seconds": {"type": "integer", "minimum": 10, "maximum": 86400},
+                    "worker_case_seconds": {"type": "integer", "minimum": 10, "maximum": 86400}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "lan_http_acknowledgement_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

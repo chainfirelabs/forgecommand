@@ -1,0 +1,123 @@
+{
+ "$id": "https://forgecommand.invalid/schemas/capacity-policy-v1.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "kind": {
+   "const": "CapacityPolicy"
+  },
+  "policy_id": {
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+   "type": "string"
+  },
+  "pools": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "group_by": {
+      "items": {
+       "enum": [
+        "global",
+        "machine",
+        "runtime",
+        "provider",
+        "model",
+        "repository",
+        "project",
+        "task_class",
+        "trust_zone",
+        "network_zone",
+        "cost_class",
+        "cpu",
+        "memory",
+        "gpu"
+       ]
+      },
+      "maxItems": 14,
+      "type": "array",
+      "uniqueItems": true
+     },
+     "limit": {
+      "maximum": 1000000000,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "on_unknown": {
+      "enum": [
+       "refuse",
+       "match"
+      ]
+     },
+     "pool_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "type": "string"
+     },
+     "selector": {
+      "additionalProperties": {
+       "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\u0000-\\u001f\\u007f]+$",
+        "type": "string"
+       },
+       "maxItems": 64,
+       "minItems": 1,
+       "type": "array",
+       "uniqueItems": true
+      },
+      "propertyNames": {
+       "enum": [
+        "global",
+        "machine",
+        "runtime",
+        "provider",
+        "model",
+        "repository",
+        "project",
+        "task_class",
+        "trust_zone",
+        "network_zone",
+        "cost_class",
+        "cpu",
+        "memory",
+        "gpu",
+        "group"
+       ]
+      },
+      "type": "object"
+     },
+     "unit": {
+      "default": "slots",
+      "enum": [
+       "slots",
+       "cpu",
+       "memory",
+       "gpu"
+      ]
+     }
+    },
+    "required": [
+     "pool_id",
+     "selector",
+     "group_by",
+     "limit",
+     "on_unknown"
+    ],
+    "type": "object"
+   },
+   "maxItems": 256,
+   "type": "array"
+  },
+  "schema_version": {
+   "const": "1.0"
+  }
+ },
+ "required": [
+  "schema_version",
+  "kind",
+  "policy_id",
+  "pools"
+ ],
+ "title": "CapacityPolicy 1.0",
+ "type": "object"
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ForgeCommand: Review</title>
+  <meta name="theme-color" content="#141414">
+  <meta name="application-name" content="ForgeCommand">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the review</a>
+  <!-- chrome current="tab-review" value="page" -->
+    <div class="masthead">
+      <div><h1 id="page-title">Review</h1><p id="request-quiet" class="quiet">One request: what was asked, what came back, and what happens next.</p><p id="list-quiet" class="quiet" hidden>Finished work that is waiting for your decision.</p><p id="state" role="status" aria-live="polite"></p><div id="back-buttons" class="buttons"><a id="back-link" href="/work">Back to the Work page</a></div></div>
+      <div class="topbar-tools"><span id="updated-note" class="quiet" aria-live="off">Not updated yet</span><button id="refresh" type="button" class="secondary">Refresh</button></div>
+    </div>
+    <main id="main" tabindex="-1" data-personal>
+      <section id="token-panel" class="panel" aria-labelledby="token-heading" hidden><h2 id="token-heading">Access token needed</h2><form id="token-form" autocomplete="off"><p id="token-help">This page needs an access token with the read scope. It is kept only for this browser tab and sent in a header, never in a cookie.</p><label for="token-input">Access token</label><span class="pw"><input id="token-input" name="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="token-help" required><button type="button" class="eye" aria-pressed="false" aria-label="Show access token" aria-controls="token-input" data-eye-name="access token" title="Show access token"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span><button type="submit">Use this token</button></form></section>
+      <section id="review-list" aria-labelledby="list-heading" hidden><h2 id="list-heading" class="visually-hidden">Requests waiting for your review</h2><div id="review-cards" class="review-cards"><p class="empty">Loading the requests waiting for review…</p></div><p id="list-more" class="quiet" hidden></p></section>
+      <p id="action-status" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+      <section id="summary-panel" class="panel" aria-labelledby="summary-heading"><div class="section-heading"><div><p class="eyebrow">WHAT WAS ASKED</p><h2 id="summary-heading">Summary</h2></div><div id="summary-pills" class="pills"></div></div><div id="summary" class="collection"><p class="empty">Loading the summary…</p></div></section>
+      <div id="tasks" class="collection"></div>
+      <section id="steps-panel" class="panel" aria-labelledby="steps-heading"><div class="section-heading"><div><p class="eyebrow">AFTER THIS</p><h2 id="steps-heading">Next steps</h2></div></div><div id="steps" class="collection"><p class="empty">Loading next steps…</p></div></section>
+      <section id="action-sheet" class="sheet" role="alertdialog" aria-labelledby="sheet-title" aria-describedby="sheet-intro" tabindex="-1" hidden>
+        <div class="sheet-head"><h3 id="sheet-title" tabindex="-1">Confirm</h3>
+        <p id="sheet-intro" class="quiet"></p></div>
+        <div id="sheet-body" class="collection"></div>
+        <div class="sheet-foot">
+        <div id="sheet-directions-wrap" class="stack" hidden><label for="sheet-directions">Directions (plain words; kept in the audit record. They never change the checks or the files the task may change)</label><textarea id="sheet-directions" rows="4" maxlength="1000"></textarea></div>
+        <div id="sheet-reason-wrap" class="stack" hidden><label id="sheet-reason-label" for="sheet-reason">Reason (kept in the audit record)</label><textarea id="sheet-reason" rows="2" maxlength="500"></textarea></div>
+        <p id="sheet-error" class="error" role="alert" hidden></p>
+        <div class="buttons"><button id="sheet-confirm" type="button">Confirm</button><button id="sheet-cancel" type="button" class="secondary">Cancel</button></div>
+        </div>
+      </section>
+      <section id="publish-sheet" class="sheet" role="alertdialog" aria-labelledby="ps-title" aria-describedby="ps-intro" tabindex="-1" hidden>
+        <h3 id="ps-title" tabindex="-1">Prepare for publishing</h3>
+        <p id="ps-intro" class="quiet"></p>
+        <div id="ps-form" class="stack">
+          <label for="ps-branch">Target branch (the full name)</label>
+          <input id="ps-branch" type="text" spellcheck="false" autocomplete="off" maxlength="200" placeholder="refs/heads/my-change">
+          <p id="ps-branch-hint" class="quiet"></p>
+          <label for="ps-expected">Commit the remote branch is at now, or ABSENT</label>
+          <input id="ps-expected" type="text" spellcheck="false" autocomplete="off" maxlength="64" placeholder="ABSENT">
+          <p class="quiet">Run <code>git ls-remote &lt;remote&gt; &lt;branch&gt;</code> to see it: 40 or 64 hexadecimal characters, or ABSENT when the branch does not exist yet. The controller does not contact the remote.</p>
+          <label for="ps-reason">Reason (kept in the audit record, 1 to 300 characters)</label>
+          <textarea id="ps-reason" rows="2" maxlength="300"></textarea>
+        </div>
+        <div id="ps-summary" class="collection" hidden></div>
+        <form id="ps-stepup" class="stack" autocomplete="off" hidden>
+          <p class="quiet">Confirm that it is you. This approval needs a fresh proof, and it works for this one approval only.</p>
+          <label id="ps-password-label" for="ps-password">Your password</label>
+          <span class="pw"><input id="ps-password" name="password" type="password" autocomplete="current-password" spellcheck="false" maxlength="256"><button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="ps-password" title="Show password"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+          <label id="ps-code-label" for="ps-code">Code from your authenticator app</label>
+          <input id="ps-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="10">
+        </form>
+        <p id="ps-error" class="error" role="alert" hidden></p>
+        <div class="buttons"><button id="ps-next" type="button">Check the plan</button><button id="ps-confirm" type="button" hidden>Confirm with your password or code</button><button id="ps-cancel" type="button" class="secondary">Cancel</button></div>
+      </section>
+    </main>
+    <footer>
+      <p class="brand-footer">ForgeCommand by ChainFire Labs · <a href="https://chainfirelabs.com" target="_blank" rel="noopener noreferrer">chainfirelabs.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </footer>
+  </div>
+  <script src="/assets/shell.js"></script>
+  <script src="/assets/sidebar.js"></script>
+  <script src="/assets/review.js"></script>
+</body>
+</html>

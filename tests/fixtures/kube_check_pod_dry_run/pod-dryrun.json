@@ -1,0 +1,162 @@
+{
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+        "creationTimestamp": "2026-11-20T21:43:35Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/component": "check",
+            "app.kubernetes.io/instance": "rel",
+            "app.kubernetes.io/name": "forgecommand-check"
+        },
+        "name": "fc-check-dryrun0001-pod",
+        "namespace": "default",
+        "uid": "acfae4c6-093d-4cff-b1fd-7da6be7a3fa6"
+    },
+    "spec": {
+        "affinity": {
+            "podAffinity": {
+                "requiredDuringSchedulingIgnoredDuringExecution": [
+                    {
+                        "labelSelector": {
+                            "matchLabels": {
+                                "app.kubernetes.io/instance": "rel",
+                                "app.kubernetes.io/name": "forgecommand"
+                            }
+                        },
+                        "topologyKey": "kubernetes.io/hostname"
+                    }
+                ]
+            }
+        },
+        "automountServiceAccountToken": false,
+        "containers": [
+            {
+                "command": [
+                    "/opt/forgecommand/bin/python",
+                    "-I",
+                    "-m",
+                    "forgecommand.check_job_runner"
+                ],
+                "env": [
+                    {
+                        "name": "FORGECOMMAND_CHECK_COMMAND",
+                        "value": "cat hello.txt"
+                    },
+                    {
+                        "name": "FORGECOMMAND_CHECK_KIND",
+                        "value": "task"
+                    },
+                    {
+                        "name": "FORGECOMMAND_CHECK_INPUT_DIGEST",
+                        "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+                    },
+                    {
+                        "name": "FORGECOMMAND_CHECK_TIMEOUT",
+                        "value": "60"
+                    },
+                    {
+                        "name": "FORGECOMMAND_CHECK_PROBE_TARGETS",
+                        "value": "[]"
+                    }
+                ],
+                "image": "registry.example.test/forgecommand@sha256:a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "check",
+                "resources": {
+                    "limits": {
+                        "cpu": "2",
+                        "memory": "2Gi"
+                    },
+                    "requests": {
+                        "cpu": "2",
+                        "memory": "2Gi"
+                    }
+                },
+                "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                        "drop": [
+                            "ALL"
+                        ]
+                    },
+                    "privileged": false,
+                    "readOnlyRootFilesystem": true,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                    {
+                        "mountPath": "/workspace",
+                        "name": "workspace",
+                        "readOnly": true,
+                        "subPath": ".runtime/check-inputs/fc-check-dryrun0001"
+                    },
+                    {
+                        "mountPath": "/tmp",
+                        "name": "tmp"
+                    }
+                ],
+                "workingDir": "/workspace"
+            }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": false,
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+            "runAsGroup": 10001,
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+                "type": "RuntimeDefault"
+            }
+        },
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "shareProcessNamespace": false,
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            },
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            }
+        ],
+        "volumes": [
+            {
+                "name": "workspace",
+                "persistentVolumeClaim": {
+                    "claimName": "state-rel-forgecommand-0",
+                    "readOnly": true
+                }
+            },
+            {
+                "emptyDir": {
+                    "medium": "Memory",
+                    "sizeLimit": "1536Mi"
+                },
+                "name": "tmp"
+            }
+        ]
+    },
+    "status": {
+        "phase": "Pending",
+        "qosClass": "Guaranteed"
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "planner_identity": "example-planner",
+  "brief_digest": "fabd14aef503ebf7729731b5548c32e2c80f97003985c888134f3956496a19eb",
+  "repository_id": "example/forgecommand",
+  "nodes": [{
+    "node_id": "documentation",
+    "task_type": "documentation",
+    "title": "Update the operator guide",
+    "objective": "Add the requested status label within docs scope",
+    "dependencies": [],
+    "read_scope": ["**"],
+    "write_scope": ["docs/**"],
+    "required_tools": ["read", "edit", "write", "bash"],
+    "model_role": "documentation",
+    "minimum_context": 32768,
+    "slots": 1,
+    "checks": ["python3 -m unittest discover -s tests -q"],
+    "required_inputs": ["brief", "repository_context"],
+    "outputs": [{"artifact_id": "documentation-candidate", "media_type": "application/vnd.git.commit", "description": "documentation candidate"}]
+  }]
+}

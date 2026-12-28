@@ -1,0 +1,55 @@
+{{- if or .Values.verification.jobFallback.enabled .Values.kubernetesWorkers.enabled }}
+# The ServiceAccount the controller runs as when it calls the Kubernetes API: for the Job fallback for checks (verification.jobFallback.enabled) or for agents as pods
+# (kubernetesWorkers.enabled, whose Role is in kubernetes-workers-rbac.yaml).  Nothing here exists by default.
+#
+# The Job fallback for controller-owned checks:
+#
+# The controller creates one short-lived Job per required check in THIS namespace, reads the result, and deletes the Job.
+# The permissions are namespace-scoped (no ClusterRole): Jobs create/get/list/watch/delete, Pods get/list (the only way to
+# find the one pod a Job created), and pods/log get (to read the bounded result).  There is no write access to Pods,
+# Secrets, ConfigMaps, or anything else.  The check pods themselves run as the namespace's default ServiceAccount with
+# no token mounted, so candidate code never holds a Kubernetes credential.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "forgecommand.controllerServiceAccount" . }}
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+# The token is projected into the controller container only (see the StatefulSet), never auto-mounted into other pods.
+automountServiceAccountToken: false
+{{- /* With both features on and the pods in this release's namespace, the pods' Role (a superset of this one) is the only Role there: no duplicate and no broader rules. */}}
+{{- if and .Values.verification.jobFallback.enabled (not (and .Values.kubernetesWorkers.enabled (eq (include "forgecommand.workersNamespace" .) .Release.Namespace))) }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "forgecommand.controllerServiceAccount" . }}
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+rules:
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["create", "get", "list", "watch", "delete"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "forgecommand.controllerServiceAccount" . }}
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "forgecommand.controllerServiceAccount" . }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "forgecommand.controllerServiceAccount" . }}
+    namespace: {{ .Release.Namespace }}
+{{- end }}
+{{- end }}

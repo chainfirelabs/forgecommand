@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "objective": "Review greet.py and write your findings to REVIEW.md with three headings: Correctness, Security, Missing tests. Change no other file.",
+  "acceptance": [
+    "REVIEW.md has a Correctness heading",
+    "REVIEW.md has a Security heading",
+    "REVIEW.md has a Missing tests heading",
+    "No other file changes",
+    "The required check passes"
+  ],
+  "read_scope": [
+    "greet.py",
+    "tests/**"
+  ],
+  "write_scope": [
+    "REVIEW.md"
+  ],
+  "changed": [
+    "REVIEW.md"
+  ],
+  "assertions": [
+    {
+      "kind": "has_line",
+      "path": "REVIEW.md",
+      "text": "## Correctness"
+    },
+    {
+      "kind": "has_line",
+      "path": "REVIEW.md",
+      "text": "## Security"
+    },
+    {
+      "kind": "has_line",
+      "path": "REVIEW.md",
+      "text": "## Missing tests"
+    }
+  ]
+}

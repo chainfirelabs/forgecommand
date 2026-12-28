@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "brief-beta2-live-no-change-18",
+  "title": "Confirm no change is needed for Beta 2.0 no-change qualification",
+  "goal": "Confirm no change is needed for Beta 2.0 no-change qualification",
+  "acceptance_criteria": [
+    "required checks pass",
+    "candidate remains within requested write scope"
+  ],
+  "non_goals": [],
+  "context_sources": [],
+  "documentation_references": [],
+  "asset_references": [],
+  "open_questions": [],
+  "submitter_identity": "human",
+  "created_at": "2026-09-22T17:30:00+00:00",
+  "repository_id": "example/forgecommand",
+  "requested_write_scope": ["docs/**"],
+  "requested_checks": ["env PYTHONPATH=src python3 -m unittest discover -s tests -q"]
+}

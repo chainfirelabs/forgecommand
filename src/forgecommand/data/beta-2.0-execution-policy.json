@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "beta-2.0-local",
+  "description": "Execution policy only: the six fixed profile ids that task routing reads. It names no endpoint or model, so nothing here is checked against, or rewrites, your model servers.",
+  "execution_policy": {
+    "schema_version": "1.0",
+    "policy_id": "beta-2.0-current-stack",
+    "profiles": [
+      {
+        "profile_id": "qwen-routine-change",
+        "executor": "local_qwen",
+        "task_types": [
+          "implementation",
+          "refactor"
+        ],
+        "model_roles": [
+          "implementation",
+          "refactor"
+        ],
+        "mechanical_retry_limit": 1,
+        "escalation": "codex-terra-or-human"
+      },
+      {
+        "profile_id": "qwen-investigation",
+        "executor": "local_qwen",
+        "task_types": [
+          "analysis",
+          "diagnostic",
+          "investigation"
+        ],
+        "model_roles": [
+          "implementation"
+        ],
+        "mechanical_retry_limit": 0,
+        "escalation": "codex-sol-or-human"
+      },
+      {
+        "profile_id": "qwen-tests",
+        "executor": "local_qwen",
+        "task_types": [
+          "test",
+          "testing",
+          "verification"
+        ],
+        "model_roles": [
+          "test",
+          "verification"
+        ],
+        "mechanical_retry_limit": 1,
+        "escalation": "codex-terra-or-human"
+      },
+      {
+        "profile_id": "qwen-documentation",
+        "executor": "local_qwen",
+        "task_types": [
+          "documentation"
+        ],
+        "model_roles": [
+          "documentation"
+        ],
+        "mechanical_retry_limit": 1,
+        "escalation": "codex-terra-or-human"
+      },
+      {
+        "profile_id": "qwen-bounded-repair",
+        "executor": "local_qwen",
+        "task_types": [
+          "bounded-repair",
+          "repair"
+        ],
+        "model_roles": [
+          "implementation"
+        ],
+        "mechanical_retry_limit": 0,
+        "escalation": "codex-terra-or-human"
+      },
+      {
+        "profile_id": "codex-review-required",
+        "executor": "external_codex",
+        "task_types": [],
+        "model_roles": [],
+        "mechanical_retry_limit": 0,
+        "escalation": "human"
+      }
+    ],
+    "failure_routing": {
+      "FAILED_DETERMINISTIC_CHECK": {
+        "first_failure": "qwen-bounded-repair",
+        "repeated_failure": "codex-terra-or-human"
+      },
+      "REQUIREMENT_AMBIGUITY": {
+        "route": "codex-sol-or-human"
+      },
+      "HIGH_RISK_OR_ARCHITECTURAL": {
+        "route": "codex-sol-review"
+      }
+    }
+  }
+}

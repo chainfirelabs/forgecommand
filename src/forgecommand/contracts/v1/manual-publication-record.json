@@ -1,0 +1,28 @@
+{
+  "object_id": "example-publication",
+  "payload": {
+    "actor": "example-operator",
+    "attestation": null,
+    "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "candidate_sha": "cccccccccccccccccccccccccccccccccccccccc",
+    "change_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "checklist_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "command_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "divergence_reason": null,
+    "environment_id": "example-environment",
+    "evidence_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "expected_ref": "refs/heads/example",
+    "expected_remote": "origin",
+    "expires_at": "2026-10-01T12:00:00+00:00",
+    "integration_sha": "dddddddddddddddddddddddddddddddddddddddd",
+    "observed_ref": null,
+    "observed_at": "2026-09-24T12:00:00+00:00",
+    "publication_id": "example-publication",
+    "receipt_state": "PENDING",
+    "repository_id": "example-repo",
+    "supersedes_record_id": null,
+    "verification_evidence_digest": null
+  },
+  "payload_sha256": "ee6afbdbfeaf178c4ad96b92cac9ba8b7a9bafeb5f5760db896546aa89fc7c4d",
+  "schema_version": "1.0"
+}

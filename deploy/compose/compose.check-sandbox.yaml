@@ -1,0 +1,23 @@
+# Opt-in override: let this container run the controller check sandbox (bubblewrap).
+#   docker compose -f deploy/compose/compose.yaml -f deploy/compose/compose.check-sandbox.yaml up -d
+#   (the image must already be loaded or built; see the header of compose.yaml)
+#
+# Without this file Docker's default seccomp and AppArmor profiles stop bubblewrap from creating its user and
+# mount namespaces, so controller-owned checks fail closed.  This file keeps everything in compose.yaml
+# (non-root, read-only root, all capabilities dropped, no-new-privileges, loopback-only ports) and changes
+# only the three profile settings below.  See deploy/security/README.md and docs/guides/install-container.md.
+#
+#   seccomp       Docker's default allow-list plus clone, unshare, mount, umount2 and pivot_root
+#   apparmor      Docker's default profile with `userns`, `mount` and `pivot_root` allowed.  The profile must be
+#                 loaded on the Docker host first (sudo apparmor_parser -r -W deploy/security/apparmor/forgecommand-check-sandbox).
+#                 On a host that has no AppArmor (or where you cannot load the profile) set
+#                 FORGECOMMAND_APPARMOR_PROFILE=unconfined, which relaxes only AppArmor.
+#   systempaths   bubblewrap mounts a private /proc, which the kernel allows only when /proc is not masked.
+#                 This unmasks Docker's default masked and read-only /proc and /sys paths for this container; it
+#                 does not add a capability, and the process still runs as uid 10001 with every capability dropped.
+services:
+  forgecommand:
+    security_opt:
+      - seccomp=../security/seccomp/forgecommand-check-sandbox.json
+      - apparmor=${FORGECOMMAND_APPARMOR_PROFILE:-forgecommand-check-sandbox}
+      - systempaths=unconfined

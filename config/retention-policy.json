@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "version": "2026-10-27.1",
+  "classes": {
+    "worktrees": {"enabled": false, "min_age_days": 14},
+    "quarantine_refs": {"enabled": false, "min_age_days": 30},
+    "result_transfers": {"enabled": false, "min_age_days": 30},
+    "backups": {"enabled": false, "min_age_days": 30, "keep_newest_verified": 1, "keep_pre_migration": 1},
+    "runner_directories": {"enabled": false, "min_age_days": 1},
+    "worker_staging": {"enabled": false, "min_age_days": 1},
+    "work_projects": {"enabled": false, "min_age_days": 0}
+  }
+}

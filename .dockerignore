@@ -1,0 +1,11 @@
+# Allow-list: only the product sources enter an image, never runtime state, history or secrets.
+*
+!pyproject.toml
+!LICENSE
+!NOTICE
+!THIRD-PARTY-NOTICES.md
+!bin/
+!src/
+!config/
+!deploy/docker/
+!deploy/wheelhouse/

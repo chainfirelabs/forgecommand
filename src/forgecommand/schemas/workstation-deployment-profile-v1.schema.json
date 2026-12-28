@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WorkstationDeploymentProfile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_id",
+    "payload",
+    "payload_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "object_id": {
+      "const": "forgecommand-workstation"
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "payload": {
+      "$ref": "#/$defs/profile"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "profile_id",
+        "distribution",
+        "platform",
+        "service_manager",
+        "unit_scope",
+        "supported_schema_versions",
+        "rollout_mode",
+        "loopback_host",
+        "loopback_port",
+        "template_ids",
+        "template_sha256",
+        "resource_ids",
+        "resource_sha256",
+        "compatibility",
+        "environment_review_adapter",
+        "target_roles",
+        "modes",
+        "replacement_policy",
+        "deferred_capabilities"
+      ],
+      "properties": {
+        "kind": {
+          "const": "WorkstationDeploymentProfile"
+        },
+        "profile_id": {
+          "const": "forgecommand-workstation"
+        },
+        "distribution": {
+          "const": "WORKSTATION"
+        },
+        "platform": {
+          "const": "LINUX"
+        },
+        "service_manager": {
+          "const": "systemd"
+        },
+        "unit_scope": {
+          "const": "USER"
+        },
+        "supported_schema_versions": {
+          "type": "array",
+          "const": [
+            "1.0"
+          ]
+        },
+        "rollout_mode": {
+          "const": "SHADOW"
+        },
+        "loopback_host": {
+          "const": "127.0.0.1"
+        },
+        "loopback_port": {
+          "const": 8765
+        },
+        "template_ids": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "launcher",
+            "unit"
+          ],
+          "properties": {
+            "launcher": {
+              "$ref": "#/$defs/id"
+            },
+            "unit": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "template_sha256": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "launcher",
+            "unit"
+          ],
+          "properties": {
+            "launcher": {
+              "$ref": "#/$defs/sha"
+            },
+            "unit": {
+              "$ref": "#/$defs/sha"
+            }
+          }
+        },
+        "resource_ids": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "launcher",
+            "unit"
+          ],
+          "properties": {
+            "launcher": {
+              "$ref": "#/$defs/id"
+            },
+            "unit": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "resource_sha256": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "launcher",
+            "unit"
+          ],
+          "properties": {
+            "launcher": {
+              "$ref": "#/$defs/sha"
+            },
+            "unit": {
+              "$ref": "#/$defs/sha"
+            }
+          }
+        },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "profile_version",
+            "min_conductor_version",
+            "api_version"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "1.0"
+            },
+            "profile_version": {
+              "enum": [
+                "1.0",
+                "1.1"
+              ]
+            },
+            "min_conductor_version": {
+              "const": "0.1.0"
+            },
+            "api_version": {
+              "const": "1.0"
+            }
+          }
+        },
+        "environment_review_adapter": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema_version",
+                "enabled"
+              ],
+              "properties": {
+                "schema_version": {
+                  "const": "1.0"
+                },
+                "enabled": {
+                  "const": false
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema_version",
+                "enabled",
+                "transport",
+                "capability_id",
+                "endpoint_id",
+                "executable",
+                "model",
+                "reasoning_effort",
+                "timeout_seconds"
+              ],
+              "properties": {
+                "schema_version": {
+                  "const": "1.1"
+                },
+                "enabled": {
+                  "const": true
+                },
+                "transport": {
+                  "const": "codex_cli"
+                },
+                "capability_id": {
+                  "const": "codex-sol-reviewer"
+                },
+                "endpoint_id": {
+                  "const": "codex-sol"
+                },
+                "executable": {
+                  "const": "codex"
+                },
+                "model": {
+                  "const": "gpt-5.6-sol"
+                },
+                "reasoning_effort": {
+                  "const": "high"
+                },
+                "timeout_seconds": {
+                  "const": 120
+                }
+              }
+            }
+          ]
+        },
+        "target_roles": {
+          "type": "array",
+          "const": [
+            "controller_config",
+            "repository_registry",
+            "policy",
+            "retry_policy",
+            "deployment_profile",
+            "user_launcher",
+            "user_unit"
+          ]
+        },
+        "modes": {
+          "type": "array",
+          "const": [
+            "CLEAN",
+            "IMPORT",
+            "REPAIR"
+          ]
+        },
+        "replacement_policy": {
+          "const": "BACKUP_AND_REPLACE"
+        },
+        "deferred_capabilities": {
+          "type": "array",
+          "const": [
+            "endpoint_activation",
+            "qualification",
+            "service_activation",
+            "model_runtime",
+            "package_installation"
+          ]
+        }
+      }
+    }
+  }
+}

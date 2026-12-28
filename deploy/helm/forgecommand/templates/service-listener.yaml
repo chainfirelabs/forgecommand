@@ -1,0 +1,17 @@
+{{- if .Values.listener.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "forgecommand.fullname" . }}-api
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.listener.service.type }}
+  selector:
+    {{- include "forgecommand.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: api
+      port: {{ .Values.listener.port }}
+      targetPort: api
+      protocol: TCP
+{{- end }}

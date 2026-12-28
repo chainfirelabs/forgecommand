@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "version": "2026-09-12.1",
+  "check_catalog": {
+    "schema_version": "1.0",
+    "checks": {}
+  },
+  "profiles": {
+    "internal_reviewed": {
+      "require_qualified_dispatch": true,
+      "workers_can_push": false,
+      "assistant_can_push": false,
+      "controller_can_push": true,
+      "require_secret_scan": true,
+      "require_full_verification": true,
+      "require_model_review": true,
+      "direct_main_push": false,
+      "allow_public_sync": false
+    },
+    "personal_private": {
+      "require_qualified_dispatch": true,
+      "workers_can_push": false,
+      "assistant_can_push": false,
+      "controller_can_push": true,
+      "require_secret_scan": true,
+      "direct_main_push": false
+    },
+    "personal_public": {
+      "require_qualified_dispatch": true,
+      "workers_can_push": false,
+      "assistant_can_push": false,
+      "controller_can_push": true,
+      "require_secret_scan": true,
+      "require_publication_review": true,
+      "require_sensitive_content_scan": true,
+      "require_model_review": true,
+      "direct_main_push": false
+    },
+    "orchestrator_core": {
+      "require_qualified_dispatch": true,
+      "workers_can_push": false,
+      "assistant_can_push": false,
+      "controller_can_push": false,
+      "self_merge": false,
+      "automatic_self_deployment": false,
+      "human_approval_high": true,
+      "human_approval": true,
+      "restricted_parallelism": true,
+      "simulation_required": true,
+      "direct_main_push": false
+    }
+  }
+}

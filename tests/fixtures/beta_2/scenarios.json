@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "scenarios": [
+    {"id": "bounded-change", "brief": "examples/beta-2.0/task-brief-bounded-change.json", "plan": "examples/beta-2.0/plan-spec-bounded-change.json", "expected": "human approval after verification"},
+    {"id": "no-change", "brief": "examples/beta-2.0/task-brief-no-change.json", "plan": "examples/beta-2.0/plan-spec-no-change.json", "expected": "verified no-change"},
+    {"id": "malformed-result", "brief": "examples/beta-2.0/task-brief-malformed-result.json", "plan": "examples/beta-2.0/plan-spec-malformed-result.json", "expected": "preserve evidence and reject result"},
+    {"id": "failed-check", "brief": "examples/beta-2.0/task-brief-failed-check.json", "plan": "examples/beta-2.0/plan-spec-failed-check.json", "expected": "rework or escalation"},
+    {"id": "blocked-requirement", "brief": "examples/beta-2.0/task-brief-blocked-requirement.json", "plan": "examples/beta-2.0/plan-spec-blocked-requirement.json", "expected": "remain blocked"},
+    {"id": "scope-violation", "brief": "examples/beta-2.0/task-brief-scope-violation.json", "plan": "examples/beta-2.0/plan-spec-scope-violation.json", "expected": "reject out-of-scope write"},
+    {"id": "unavailable-inference", "brief": "examples/beta-2.0/task-brief-unavailable-inference.json", "plan": "examples/beta-2.0/plan-spec-unavailable-inference.json", "expected": "no partial allocation"}
+  ]
+}

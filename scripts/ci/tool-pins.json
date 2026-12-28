@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "tools": {
+    "helm": {
+      "version": "v4.3.2",
+      "url": "https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz",
+      "sha256": "d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983",
+      "checksums_url": "https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz.sha256sum",
+      "released": "2026-11-13",
+      "max_age_days": 365
+    },
+    "grype": {
+      "version": "v0.122.1",
+      "url": "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_amd64.tar.gz",
+      "sha256": "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538",
+      "checksums_url": "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_checksums.txt",
+      "released": "2026-11-18",
+      "max_age_days": 60
+    }
+  }
+}

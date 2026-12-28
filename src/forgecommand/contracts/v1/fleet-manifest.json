@@ -1,0 +1,15 @@
+{
+  "object_id": "example-fleet",
+  "payload": {
+    "activation_policy": {"allow_lan_http": false, "confirmation_required": true, "required_suites": [{"capability_id": "example-capability", "role": "complex", "suite_id": "example-quick", "suite_version": "1"}], "health_policy": {"oom_must_be_false": true, "max_restarts": 0, "max_latency_ms": 1000, "max_swap_delta_bytes": 0}},
+    "auth": "LOCAL_ADMIN",
+    "deployment_profile_id": "example-local",
+    "endpoints": [{"build": "example-build", "capability_id": "example-capability", "catalog_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "config_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "context": 262144, "endpoint_id": "example-endpoint", "harness_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "max_output": 4096, "max_risk": "HIGH", "model": "example-model", "provider": "example-provider", "resource_profile": "local", "roles": ["complex"], "slots": 1, "supports_developer_role": true, "supports_multiple_system_messages": true, "tier": "advanced", "tools": ["git"], "url": "http://127.0.0.1:8001"}],
+    "fleet_id": "example-fleet",
+    "lan_http_acknowledgement_digest": null,
+    "network": "LOOPBACK",
+    "tls": false
+  },
+  "payload_sha256": "5ebcfb2c9734fd20850032d34c4eb4bc9017c985f91a65fa17ffa9398e79110c",
+  "schema_version": "1.0"
+}

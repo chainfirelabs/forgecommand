@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ForgeCommand: Agent Map</title>
+  <meta name="theme-color" content="#141414">
+  <meta name="application-name" content="ForgeCommand">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <link rel="stylesheet" href="/assets/agent-map.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the agent map</a>
+  <!-- chrome current="tab-agent-map" value="page" -->
+    <div class="masthead">
+      <div><h1>Agent Map</h1><p class="quiet">See which agents are online, busy or blocked.</p><p id="map-state" role="status" aria-live="polite">Loading the map…</p></div>
+      <div class="topbar-tools"><span id="updated-note" class="quiet" aria-live="off">Not updated yet</span><button id="map-disc-toggle" type="button" class="secondary map-disc-toggle" aria-pressed="false"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z"/></svg>Show disconnected</button><button id="refresh" type="button" class="secondary">Refresh</button></div>
+    </div>
+    <main id="main" tabindex="-1" data-personal>
+      <section class="panel map-controls" aria-labelledby="map-controls-heading">
+        <h2 id="map-controls-heading" class="visually-hidden">Map controls</h2>
+        <div class="map-filters">
+          <div class="stack"><label for="map-filter">Show</label><select id="map-filter" name="filter"><option value="current">Current work</option><option value="completed">Completed work</option><option value="history">History</option></select></div>
+          <div id="map-since-wrap" class="stack" hidden><label for="map-since">Since (at most 90 days back)</label><input id="map-since" name="since" type="date"></div>
+          <div class="stack"><label for="map-project">Project</label><select id="map-project" name="project"><option value="">All projects</option></select></div>
+        </div>
+        <div class="map-toolbar">
+          <div class="buttons map-tools" role="group" aria-label="Move and arrange the map">
+            <button id="map-zoom-out" type="button" class="secondary" aria-label="Zoom out">&minus;</button>
+            <button id="map-zoom-in" type="button" class="secondary" aria-label="Zoom in">+</button>
+            <button id="map-fit" type="button" class="secondary">Fit to view</button>
+            <button id="map-reset-layout" type="button" class="secondary">Reset layout</button>
+            <button id="map-list-toggle" type="button" class="secondary" aria-pressed="false" aria-controls="map-list">List view</button>
+          </div>
+          <p id="map-disc-note" class="map-disc-note" role="status" aria-live="polite"><span id="map-disc-text">Not known yet: the map has not been read.</span> <button id="map-disc-show" type="button" class="secondary" hidden>Show</button></p>
+        </div>
+        <p id="map-note" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+      </section>
+      <div class="map-layout">
+        <div id="map-stage" class="map-stage">
+          <svg id="map-canvas" class="map-canvas" role="group" aria-labelledby="map-canvas-title" aria-describedby="map-canvas-desc" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" focusable="false">
+            <title id="map-canvas-title">Agent map</title>
+            <desc id="map-canvas-desc">A map of the controller, the configured agents, machines, requests, plans, tasks and attempts as cards, and how they are linked. Agents that are disconnected are hidden until you choose Show disconnected. Select List view for the same information as a table.</desc>
+            <defs>
+              <pattern id="map-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="map-dot" cx="2" cy="2" r="1.2"></circle></pattern>
+              <marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="map-arrowhead" d="M0 1L9 5L0 9z"></path></marker>
+            </defs>
+            <rect id="map-background" class="map-background" width="100%" height="100%" fill="url(#map-dots)"></rect>
+            <g id="map-viewport"><g id="map-edges" aria-hidden="true"></g><g id="map-controller-lines" aria-hidden="true"></g><g id="map-controller"></g><g id="map-nodes"></g><g id="map-badges"></g></g>
+          </svg>
+          <div id="map-tip" class="map-tip" role="tooltip" hidden></div>
+          <div id="map-empty" class="map-empty" hidden><p>Nothing to show for this choice yet.</p></div>
+          <ul id="map-menu" class="map-menu" role="menu" aria-label="Node menu" hidden></ul>
+        </div>
+        <aside id="map-panel" class="panel map-panel" aria-labelledby="map-panel-title" tabindex="-1" hidden>
+          <div class="info-line"><h2 id="map-panel-title">Details</h2><button id="map-panel-close" type="button" class="secondary">Close</button></div>
+          <p id="map-panel-kind" class="eyebrow"></p>
+          <p id="map-panel-state"></p>
+          <dl id="map-panel-flags" class="count-grid"></dl>
+          <div id="map-panel-link"></div>
+          <h3>Identity</h3>
+          <dl id="map-panel-identity" class="map-facts"></dl>
+          <h3>Recent activity</h3>
+          <ul id="map-panel-activity" class="plain"></ul>
+          <div id="map-panel-capabilities" hidden><h3>Skills and connections</h3><div id="map-panel-capabilities-body"></div></div>
+          <section id="map-panel-actions" aria-labelledby="map-panel-actions-title"><h3 id="map-panel-actions-title">Actions</h3><p id="map-panel-actions-note" class="quiet"></p><div id="map-panel-actions-list" class="buttons" role="group" aria-label="Actions on this item"></div><div id="map-panel-agents"></div></section>
+        </aside>
+      </div>
+      <p id="map-arrival" class="quiet" role="status" aria-live="polite"></p>
+      <details id="map-legend" class="panel map-legend">
+        <summary><h2 id="map-legend-title">Color and Icon Mapping</h2></summary>
+        <p class="quiet">Every state has words and a mark as well as a color, so nothing depends on color alone. The controller works the state out from its own records; the page only draws it.</p>
+        <ul id="map-legend-list" class="plain map-key-list"></ul>
+        <p class="quiet">Symbols on a card: a white triangle is an attempt, one execution of a task. A message that waits for a person to decide is shown as <strong>Needs a person</strong> (an orange exclamation mark), not as a triangle. The Controller card at the top shows the controller's own state; it stays where it is.</p>
+      </details>
+      <details id="map-help" class="panel map-help">
+        <summary><h2 id="map-help-title">How to use the map</h2></summary>
+        <p class="quiet">Drag the background to move around, scroll or pinch to zoom, and drag a card to place it where you want it; your arrangement is saved for you. Select a card to see its details. Agents that are not answering are hidden by default; Show disconnected brings them back, and the line above the map always says how many are hidden. With the keyboard: Tab reaches every node, the arrow keys move to a neighbor, Enter or Space opens the details, Shift+F10 or the menu key opens a node's menu, and Escape closes the menu or the details. On the card whose details are open, the arrow keys move that card instead (hold Shift for bigger steps). A card for a task you may not read is never moved. Moving nodes changes nothing about the work. The actions in a node's menu and in its panel (Steer, Hold, Release hold, Cancel the task, Declare the run ended, Respond and Stop the whole set) act on the work itself: each shows you what it will do and asks you to confirm first, and is refused if the work has moved on since you looked.</p>
+      </details>
+      <section id="map-bundle" class="panel" aria-labelledby="map-bundle-title" tabindex="-1" hidden>
+        <div class="info-line"><h2 id="map-bundle-title">What this line stands for</h2><button id="map-bundle-close" type="button" class="secondary">Close</button></div>
+        <ul id="map-bundle-list" class="plain"></ul>
+      </section>
+      <section id="map-list" class="panel" aria-labelledby="map-list-title" hidden>
+        <h2 id="map-list-title">The map as a list</h2>
+        <details id="map-list-legend" class="map-legend">
+          <summary>Color and Icon Mapping</summary>
+          <ul id="map-list-legend-list" class="plain map-key-list"></ul>
+        </details>
+        <p id="map-list-disc" class="quiet" role="status">Not known yet: the map has not been read.</p>
+        <h3 id="map-list-nodes-title">Nodes</h3>
+        <div class="table-wrap"><table aria-labelledby="map-list-nodes-title"><thead><tr><th scope="col">Kind</th><th scope="col">Name</th><th scope="col">State</th><th scope="col">Link</th></tr></thead><tbody id="map-list-nodes"></tbody></table></div>
+        <h3 id="map-list-edges-title">Connections</h3>
+        <div class="table-wrap"><table aria-labelledby="map-list-edges-title"><thead><tr><th scope="col">From</th><th scope="col">Kind</th><th scope="col">To</th><th scope="col">Link</th></tr></thead><tbody id="map-list-edges"></tbody></table></div>
+      </section>
+    </main>
+    <section id="map-sheet" class="panel sheet map-sheet" role="dialog" aria-modal="true" aria-labelledby="map-sheet-title" aria-describedby="map-sheet-intro" tabindex="-1" hidden>
+      <h2 id="map-sheet-title" tabindex="-1">Confirm</h2>
+      <p id="map-sheet-intro" class="quiet"></p>
+      <dl id="map-sheet-facts" class="map-facts"></dl>
+      <ul id="map-sheet-steps" class="plain"></ul>
+      <div id="map-sheet-text-wrap" class="stack" hidden><label id="map-sheet-text-label" for="map-sheet-text">Your words</label><textarea id="map-sheet-text" rows="4"></textarea></div>
+      <div id="map-sheet-interrupt-wrap" class="stack" hidden><label class="qualify-choice" for="map-sheet-interrupt"><input id="map-sheet-interrupt" type="checkbox"> Interrupt the running step now (its partial work is kept)</label></div>
+      <fieldset id="map-sheet-mode-wrap" class="stack" hidden>
+        <legend>What happens to the step that is running now</legend>
+        <label class="qualify-choice" for="map-sheet-mode-finish"><input id="map-sheet-mode-finish" name="map-sheet-mode" type="radio" value="FINISH_STEP" checked> Let the running step finish</label>
+        <label id="map-sheet-mode-interrupt-label" class="qualify-choice" for="map-sheet-mode-interrupt"><input id="map-sheet-mode-interrupt" name="map-sheet-mode" type="radio" value="INTERRUPT"> Interrupt it now</label>
+        <p id="map-sheet-mode-note" class="quiet"></p>
+      </fieldset>
+      <div id="map-sheet-reason-wrap" class="stack" hidden><label id="map-sheet-reason-label" for="map-sheet-reason">Reason (optional, kept in the audit record)</label><textarea id="map-sheet-reason" rows="2" maxlength="500"></textarea></div>
+      <div id="map-sheet-stepup-wrap" class="stack" hidden>
+        <p id="map-sheet-stepup-intro" class="quiet">This plan is high-risk, so confirm it is you: enter your password or a code from your authenticator app. It is sent once, to the controller only, and is not kept on this page.</p>
+        <label id="map-sheet-password-label" for="map-sheet-password">Your password</label>
+        <span class="pw"><input id="map-sheet-password" name="password" type="password" autocomplete="current-password" spellcheck="false" maxlength="256"><button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="map-sheet-password" title="Show password"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+        <label id="map-sheet-code-label" for="map-sheet-code">Code from your authenticator app</label>
+        <input id="map-sheet-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="10">
+      </div>
+      <p id="map-sheet-error" class="error" role="alert" hidden></p>
+      <div class="buttons"><button id="map-sheet-confirm" type="button">Confirm</button><button id="map-sheet-cancel" type="button" class="secondary">Cancel</button></div>
+    </section>
+    <footer>
+      <p class="brand-footer">ForgeCommand by ChainFire Labs · <a href="https://chainfirelabs.com" target="_blank" rel="noopener noreferrer">chainfirelabs.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </footer>
+  </div>
+  <script src="/assets/shell.js"></script>
+  <script src="/assets/sidebar.js"></script>
+  <script src="/assets/agent-map.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+{
+ "apiVersion": "batch/v1",
+ "kind": "Job",
+ "metadata": {
+  "annotations": {
+   "forgecommand-config-digest": "5b8cb525d95bff615e2852c3f0219de8021f40e7167af7b40f6ae23ffd4351ba",
+   "forgecommand-job-id": "probe-d4d13de470dfb2f3db52e502"
+  },
+  "labels": {
+   "app.kubernetes.io/managed-by": "forgecommand",
+   "app.kubernetes.io/name": "forgecommand-agent",
+   "forgecommand-cluster": "example-cluster",
+   "forgecommand-job": "a27b94c12ce78fc279dc04f2",
+   "forgecommand-role": "probe"
+  },
+  "name": "fc-probe-d4d13de470dfb2f3db52e502"
+ },
+ "spec": {
+  "activeDeadlineSeconds": 300,
+  "backoffLimit": 0,
+  "completions": 1,
+  "parallelism": 1,
+  "template": {
+   "metadata": {
+    "annotations": {
+     "forgecommand-config-digest": "5b8cb525d95bff615e2852c3f0219de8021f40e7167af7b40f6ae23ffd4351ba",
+     "forgecommand-job-id": "probe-d4d13de470dfb2f3db52e502"
+    },
+    "labels": {
+     "app.kubernetes.io/managed-by": "forgecommand",
+     "app.kubernetes.io/name": "forgecommand-agent",
+     "forgecommand-cluster": "example-cluster",
+     "forgecommand-job": "a27b94c12ce78fc279dc04f2",
+     "forgecommand-role": "probe"
+    }
+   },
+   "spec": {
+    "automountServiceAccountToken": false,
+    "containers": [
+     {
+      "args": [
+       "pod",
+       "--probe"
+      ],
+      "command": [
+       "forgecommand-worker"
+      ],
+      "env": [
+       {
+        "name": "FORGECOMMAND_POD_CONTROLLER",
+        "value": "10.0.0.10:9443"
+       },
+       {
+        "name": "FORGECOMMAND_POD_SERVER_NAME",
+        "value": "worker.example.test"
+       },
+       {
+        "name": "FORGECOMMAND_POD_AUTHORITY_FINGERPRINT",
+        "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+       },
+       {
+        "name": "FORGECOMMAND_POD_JOB",
+        "value": "probe-d4d13de470dfb2f3db52e502"
+       },
+       {
+        "name": "FORGECOMMAND_POD_ISOLATION",
+        "value": "sandbox"
+       },
+       {
+        "name": "FORGECOMMAND_POD_AGENT",
+        "value": "/opt/agent/bin/agent"
+       },
+       {
+        "name": "FORGECOMMAND_POD_ROOT",
+        "value": "/work/worker"
+       },
+       {
+        "name": "FORGECOMMAND_POD_START_SECONDS",
+        "value": "300"
+       },
+       {
+        "name": "FORGECOMMAND_POD_CANARIES",
+        "value": "[[\"10.0.0.99\", 443]]"
+       },
+       {
+        "name": "HOME",
+        "value": "/work/home"
+       },
+       {
+        "name": "FORGECOMMAND_POD_NAME",
+        "valueFrom": {
+         "fieldRef": {
+          "fieldPath": "metadata.name"
+         }
+        }
+       },
+       {
+        "name": "FORGECOMMAND_POD_UID",
+        "valueFrom": {
+         "fieldRef": {
+          "fieldPath": "metadata.uid"
+         }
+        }
+       },
+       {
+        "name": "FORGECOMMAND_POD_PROBE_TARGETS",
+        "value": "{\"models\": [{\"address\": \"10.0.0.20\", \"name\": \"example-model\", \"port\": 8000}]}"
+       }
+      ],
+      "image": "registry.example.test/forgecommand-worker@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "imagePullPolicy": "IfNotPresent",
+      "name": "agent",
+      "resources": {
+       "limits": {
+        "cpu": "2",
+        "memory": "4160Mi"
+       },
+       "requests": {
+        "cpu": "1",
+        "memory": "2112Mi"
+       }
+      },
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       },
+       "privileged": false,
+       "procMount": "Unmasked",
+       "readOnlyRootFilesystem": true,
+       "runAsGroup": 10001,
+       "runAsNonRoot": true,
+       "runAsUser": 10001,
+       "seccompProfile": {
+        "localhostProfile": "forgecommand/check-sandbox.json",
+        "type": "Localhost"
+       }
+      },
+      "volumeMounts": [
+       {
+        "mountPath": "/work",
+        "name": "work"
+       },
+       {
+        "mountPath": "/tmp",
+        "name": "tmp"
+       },
+       {
+        "mountPath": "/snapshots",
+        "name": "snapshots"
+       }
+      ],
+      "workingDir": "/work"
+     }
+    ],
+    "enableServiceLinks": false,
+    "hostIPC": false,
+    "hostNetwork": false,
+    "hostPID": false,
+    "hostUsers": false,
+    "restartPolicy": "Never",
+    "securityContext": {
+     "fsGroup": 10001,
+     "runAsGroup": 10001,
+     "runAsNonRoot": true,
+     "runAsUser": 10001,
+     "seccompProfile": {
+      "localhostProfile": "forgecommand/check-sandbox.json",
+      "type": "Localhost"
+     }
+    },
+    "shareProcessNamespace": false,
+    "terminationGracePeriodSeconds": 120,
+    "volumes": [
+     {
+      "emptyDir": {
+       "sizeLimit": "2Gi"
+      },
+      "name": "work"
+     },
+     {
+      "emptyDir": {
+       "medium": "Memory",
+       "sizeLimit": "64Mi"
+      },
+      "name": "tmp"
+     },
+     {
+      "emptyDir": {
+       "medium": "Memory",
+       "sizeLimit": "64Mi"
+      },
+      "name": "snapshots"
+     }
+    ]
+   }
+  },
+  "ttlSecondsAfterFinished": 600
+ }
+}

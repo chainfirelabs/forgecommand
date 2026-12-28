@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "planner_identity": "example-planner",
+  "brief_digest": "9a5506a4de85211722989f612c4feaa76b129f8b27325f2a700060e7f4cc11fd",
+  "repository_id": "example/forgecommand",
+  "nodes": [
+    {
+      "node_id": "intentional-failed-check",
+      "task_type": "testing",
+      "title": "Preserve failed deterministic check evidence",
+      "objective": "Create exactly docs/beta-2.0-live-failed-check-1.md with the sentence 'This bounded Beta 2.0 scenario intentionally preserves a failed check.' then run the required compile check exactly once. The compile check targets the known nonexistent path tests/this-path-does-not-exist and must fail; publish a complete FAILED ResultPacket with the command evidence. Do not retry, repair, integrate, or modify any other path.",
+      "dependencies": [],
+      "read_scope": [
+        "README.md",
+        "docs/beta-2.0-handoff.md",
+        "docs/beta-2.0-acp-execution-contract.md"
+      ],
+      "write_scope": [
+        "docs/beta-2.0-live-failed-check-1.md"
+      ],
+      "required_tools": [
+        "read",
+        "write"
+      ],
+      "model_role": "test",
+      "minimum_context": 32768,
+      "slots": 1,
+      "checks": [
+        "python3 -m compileall -q tests/this-path-does-not-exist"
+      ],
+      "required_inputs": [
+        "brief",
+        "repository_context"
+      ],
+      "outputs": [
+        {
+          "artifact_id": "failure-evidence",
+          "media_type": "application/json",
+          "description": "bounded deterministic check failure evidence"
+        }
+      ]
+    }
+  ]
+}

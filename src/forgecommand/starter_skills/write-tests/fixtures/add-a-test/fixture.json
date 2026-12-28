@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "objective": "Add a test method named test_greet_other_name to the GreetTests class in tests/test_greet.py. It must check that greet.greet(\"Grace\") returns \"Hello, Grace!\". Change no other file.",
+  "acceptance": [
+    "tests/test_greet.py defines a test method named test_greet_other_name",
+    "No other file changes",
+    "The required check passes"
+  ],
+  "read_scope": [
+    "greet.py",
+    "tests/**"
+  ],
+  "write_scope": [
+    "tests/test_greet.py"
+  ],
+  "changed": [
+    "tests/test_greet.py"
+  ],
+  "assertions": [
+    {
+      "kind": "defines_test",
+      "path": "tests/test_greet.py",
+      "text": "test_greet_other_name"
+    }
+  ]
+}

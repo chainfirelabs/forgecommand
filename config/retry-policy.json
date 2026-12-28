@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "version": "2026-09-19.1",
+  "rules": {
+    "VALIDATION_FAILURE": {"action": "FAIL", "max_retries": 0},
+    "POLICY_DENIAL": {"action": "FAIL", "max_retries": 0},
+    "UNAVAILABLE_RUNTIME": {"action": "DEFER", "max_retries": 3, "delays_seconds": [30, 120, 300]},
+    "UNAVAILABLE_INFERENCE_ENDPOINT": {"action": "DEFER", "max_retries": 3, "delays_seconds": [30, 120, 300]},
+    "CAPACITY_EXHAUSTION": {"action": "DEFER", "max_retries": 5, "delays_seconds": [10, 30, 60, 120, 300]},
+    "TIMEOUT": {"action": "RETRY", "max_retries": 2, "delays_seconds": [60, 300]},
+    "CANCELLATION": {"action": "FAIL", "max_retries": 0},
+    "MALFORMED_RESULT": {"action": "RETRY", "max_retries": 1, "delays_seconds": [60]},
+    "MISSING_RESULT": {"action": "RETRY", "max_retries": 2, "delays_seconds": [60, 300]},
+    "FAILED_DETERMINISTIC_CHECK": {"action": "RETRY", "max_retries": 1, "delays_seconds": [60]},
+    "WRITE_SCOPE_VIOLATION": {"action": "APPROVAL_REQUIRED", "max_retries": 0},
+    "STALE_BASE": {"action": "RETRY", "max_retries": 1, "delays_seconds": [30]},
+    "MERGE_CONFLICT": {"action": "APPROVAL_REQUIRED", "max_retries": 0},
+    "AUTHENTICATION_UNAVAILABLE": {"action": "APPROVAL_REQUIRED", "max_retries": 0},
+    "NETWORK_UNAVAILABLE": {"action": "DEFER", "max_retries": 3, "delays_seconds": [60, 300, 900]},
+    "PROVIDER_RATE_LIMIT": {"action": "DEFER", "max_retries": 3, "delays_seconds": [60, 300, 900]},
+    "REMOTE_DIVERGENCE": {"action": "APPROVAL_REQUIRED", "max_retries": 0},
+    "INTERNAL_CONTROLLER_FAILURE": {"action": "APPROVAL_REQUIRED", "max_retries": 0},
+    "UNKNOWN_FAILURE": {"action": "APPROVAL_REQUIRED", "max_retries": 0}
+  }
+}

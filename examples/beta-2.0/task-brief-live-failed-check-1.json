@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "brief-beta2-live-failed-check-1",
+  "title": "Preserve an intentional deterministic check failure",
+  "goal": "Create one harmless qualification note, run an intentionally failing but policy-allowed compile check, and preserve the failure evidence without acceptance or integration.",
+  "acceptance_criteria": [
+    "The failed check and its bounded evidence are preserved by the controller.",
+    "The task does not become accepted or integrated."
+  ],
+  "non_goals": [
+    "remote writes",
+    "repairing or retrying the failed check"
+  ],
+  "context_sources": [
+    "README.md",
+    "docs/beta-2.0-handoff.md"
+  ],
+  "documentation_references": [
+    "docs/beta-2.0-acp-execution-contract.md"
+  ],
+  "asset_references": [],
+  "open_questions": [],
+  "submitter_identity": "human",
+  "created_at": "2026-09-23T03:03:47+00:00",
+  "repository_id": "example/forgecommand",
+  "requested_write_scope": [
+    "docs/beta-2.0-live-failed-check-1.md"
+  ],
+  "requested_checks": [
+    "python3 -m compileall -q tests/this-path-does-not-exist"
+  ]
+}

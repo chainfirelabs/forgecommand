@@ -1,0 +1,26 @@
+{
+  "object_id": "platform-endpoint-set",
+  "payload": {
+    "kind": "EndpointManifest",
+    "manifest_id": "platform-endpoint-set",
+    "endpoints": [
+      {
+        "endpoint_id": "local-optional",
+        "target": "http://127.0.0.1:11434/v1",
+        "adapter": "openai-compatible-v1"
+      },
+      {
+        "endpoint_id": "private-optional",
+        "target": "https://10.33.0.4:8443/v1",
+        "adapter": "openai-compatible-v1"
+      },
+      {
+        "endpoint_id": "wireguard-optional",
+        "target": "https://10.8.0.12:9443",
+        "adapter": "openai-compatible-v1"
+      }
+    ]
+  },
+  "payload_sha256": "31f45d5a0e1f620df2e2be72790e37e4d316f0b76fc60fe9a6d579896d24e2c0",
+  "schema_version": "1.0"
+}

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/herdr-conductor/deployment-profile/1.0",
+  "title": "Deployment profile",
+  "description": "Shape only: every model, endpoint, runtime and role value comes from the profile itself and is cross-checked against the controller configuration. A profile holds the execution policy alone (what setup writes) or the execution policy with all five deployment sections.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile_id", "description", "execution_policy"],
+  "dependentRequired": {
+    "controller": ["runtime", "local_inference", "endpoint_pool", "roles"],
+    "runtime": ["controller", "local_inference", "endpoint_pool", "roles"],
+    "local_inference": ["controller", "runtime", "endpoint_pool", "roles"],
+    "endpoint_pool": ["controller", "runtime", "local_inference", "roles"],
+    "roles": ["controller", "runtime", "local_inference", "endpoint_pool"]
+  },
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "profile_id": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "controller": {
+      "type": "object", "additionalProperties": false,
+      "required": ["authority", "rollout_mode", "state_store", "human_approval_required_for_changed_candidates"],
+      "properties": {
+        "authority": {"const": "herdr-conductor"},
+        "rollout_mode": {"enum": ["SHADOW", "BRANCH_PUSH", "CHANGE_REQUEST", "LOW_RISK_AUTO", "POLICY_AUTONOMY"]},
+        "state_store": {"const": "sqlite"},
+        "human_approval_required_for_changed_candidates": {"const": true}
+      }
+    },
+    "runtime": {
+      "type": "object", "additionalProperties": false,
+      "required": ["adapter", "herdr_version", "herdr_protocol", "omp_major_version"],
+      "properties": {
+        "adapter": {"type": "string", "minLength": 1},
+        "herdr_version": {"type": "string", "minLength": 1},
+        "herdr_protocol": {"type": "integer", "minimum": 1},
+        "omp_major_version": {"type": "integer", "minimum": 1}
+      }
+    },
+    "local_inference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["harness", "harness_version", "endpoint_id", "base_url", "model_identity", "served_model_id", "context_capacity", "supports_developer_role", "supports_multiple_system_messages", "max_output_tokens", "slots"],
+      "properties": {
+        "harness": {"type": "string", "minLength": 1},
+        "harness_version": {"type": "string", "minLength": 1},
+        "endpoint_id": {"type": "string", "minLength": 1},
+        "base_url": {"type": "string", "minLength": 1},
+        "model_identity": {"type": "string", "minLength": 1},
+        "served_model_id": {"type": "string", "minLength": 1},
+        "context_capacity": {"type": "integer", "minimum": 1},
+        "supports_developer_role": {"type": "boolean"},
+        "supports_multiple_system_messages": {"type": "boolean"},
+        "max_output_tokens": {"type": "integer", "minimum": 1, "maximum": 16384},
+        "slots": {"type": "integer", "minimum": 1}
+      }
+    },
+    "endpoint_pool": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "endpoints"],
+      "properties": {
+        "schema_version": {"const": "1.1"},
+        "endpoints": {
+          "type": "array", "minItems": 1, "maxItems": 16,
+          "items": {"$ref": "#/$defs/endpoint"}
+        }
+      }
+    },
+    "execution_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "policy_id", "profiles", "failure_routing"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "policy_id": {"type": "string", "minLength": 1},
+        "profiles": {
+          "type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/execution_profile"}
+        },
+        "failure_routing": {
+          "type": "object", "additionalProperties": false,
+          "required": ["FAILED_DETERMINISTIC_CHECK", "REQUIREMENT_AMBIGUITY", "HIGH_RISK_OR_ARCHITECTURAL"],
+          "properties": {
+            "FAILED_DETERMINISTIC_CHECK": {"type": "object", "additionalProperties": false, "required": ["first_failure", "repeated_failure"], "properties": {"first_failure": {"$ref": "#/$defs/name"}, "repeated_failure": {"$ref": "#/$defs/name"}}},
+            "REQUIREMENT_AMBIGUITY": {"type": "object", "additionalProperties": false, "required": ["route"], "properties": {"route": {"$ref": "#/$defs/name"}}},
+            "HIGH_RISK_OR_ARCHITECTURAL": {"type": "object", "additionalProperties": false, "required": ["route"], "properties": {"route": {"$ref": "#/$defs/name"}}}
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "object", "additionalProperties": false,
+      "required": ["planner", "architect", "reviewer", "complex_implementation", "escalated_repair", "release_tests_examples_docs", "implementation", "exploration", "test", "verification", "refactor", "documentation", "bounded_repair"],
+      "properties": {
+        "planner": {"$ref": "#/$defs/role"},
+        "architect": {"$ref": "#/$defs/role"},
+        "reviewer": {"$ref": "#/$defs/role"},
+        "complex_implementation": {"$ref": "#/$defs/role"},
+        "escalated_repair": {"$ref": "#/$defs/role"},
+        "release_tests_examples_docs": {"$ref": "#/$defs/role"},
+        "implementation": {"$ref": "#/$defs/role"},
+        "exploration": {"$ref": "#/$defs/role"},
+        "test": {"$ref": "#/$defs/role"},
+        "verification": {"$ref": "#/$defs/role"},
+        "refactor": {"$ref": "#/$defs/role"},
+        "documentation": {"$ref": "#/$defs/role"},
+        "bounded_repair": {"$ref": "#/$defs/role"}
+      }
+    }
+  },
+  "$defs": {
+    "name": {"type": "string", "minLength": 1},
+    "endpoint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["endpoint_id", "url", "harness", "model_identity", "served_model_id", "model_roles", "context_capacity", "supports_developer_role", "supports_multiple_system_messages", "max_output_tokens", "slots", "capability_tier", "cost_rank", "max_risk", "optional"],
+      "properties": {
+        "endpoint_id": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "minLength": 1},
+        "harness": {"type": "string", "minLength": 1},
+        "model_identity": {"type": "string", "minLength": 1},
+        "served_model_id": {"type": "string", "minLength": 1},
+        "model_roles": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "context_capacity": {"type": "integer", "minimum": 1},
+        "supports_developer_role": {"type": "boolean"},
+        "supports_multiple_system_messages": {"type": "boolean"},
+        "max_output_tokens": {"type": "integer", "minimum": 1, "maximum": 16384},
+        "slots": {"const": 1},
+        "capability_tier": {"type": "string", "minLength": 1},
+        "cost_rank": {"type": "integer", "minimum": 1},
+        "max_risk": {"enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+        "optional": {"type": "boolean"}
+      }
+    },
+    "execution_profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile_id", "executor", "task_types", "model_roles", "mechanical_retry_limit", "escalation"],
+      "properties": {
+        "profile_id": {"$ref": "#/$defs/name"},
+        "executor": {"$ref": "#/$defs/name"},
+        "task_types": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "model_roles": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "mechanical_retry_limit": {"type": "integer", "minimum": 0, "maximum": 1},
+        "escalation": {"$ref": "#/$defs/name"}
+      }
+    },
+    "role": {
+      "type": "object", "additionalProperties": false,
+      "required": ["execution_class", "model"],
+      "properties": {
+        "execution_class": {"$ref": "#/$defs/name"},
+        "model": {"$ref": "#/$defs/name"},
+        "reasoning": {"$ref": "#/$defs/name"},
+        "automatic": {"type": "boolean"},
+        "runtime_adapter": {"$ref": "#/$defs/name"}
+      }
+    }
+  }
+}

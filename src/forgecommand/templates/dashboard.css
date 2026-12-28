@@ -1,0 +1,918 @@
+/* FC-31.0 (D-087): the ChainFire Labs design tokens.  There is one theme, dark; the interface asks for nothing else and remembers nothing (no light set, no switch).
+   Every text and control pair is checked against WCAG AA by tests/test_branding.py, which reads the one :root block below: keep the custom property names.
+   Names kept from earlier releases carry the new values; the shared status color set (ECO-D-020) maps as: success = ok, warning = warn, info = info, neutral = neutral, error = bad (fills
+   and borders only, never text), error text = bad-text.  Pills are a status color at 15% over the surface with the color as the text.  --border is decorative (card edges, dividers) and is
+   never the only mark of a control; --line (4.5:1 on the page) is the edge of an input, a toggle or a secondary button.  --ember is reserved. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/InterVariable.woff2') format('woff2')}
+:root{color-scheme:dark;--bg:#141414;--surface:#1a1a1a;--raised:#252525;--border:#333333;--text:#f9fafb;--text-2:#9ca3af;--primary:#f7941d;--primary-hover:#ffa73d;--on-primary:#141414;--accent-text:#f7941d;--line:#7b828e;--muted:#8c93a0;--input-bg:#141414;--code-bg:#141414;--ok:#5fbf85;--warn:#e5c84a;--warn-bg:#383421;--warn-text:#e5c84a;--info:#6ea8f0;--neutral:#9ca3af;--bad:#c94e24;--bad-bg:#3a231c;--bad-text:#ee7a55;--bad-hover:#40251c;--shadow:rgb(0 0 0 / .5);--ember:#8b2d1a;--state-active:#6ea8f0;--state-attention:#f7941d;--state-blocked:#c08cf2;--radius:12px;--radius-sm:8px;--stage-bg:#121212}
+:root{font-family:'Inter',ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--text-2);line-height:1.5}*{box-sizing:border-box}html{scroll-padding-block-start:7rem}body{margin:0;min-inline-size:0;background:var(--bg);overflow-x:hidden}h1,h2,h3,h4{color:var(--text)}a{color:var(--accent-text)}.skip-link{position:fixed;inset-block-start:.5rem;inset-inline-start:.5rem;z-index:100;transform:translateY(-150%);padding:.75rem;border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary);font-weight:700}.skip-link:focus{transform:translateY(0)}
+.masthead,main,.boundary{inline-size:min(100% - 1.5rem,78rem);margin-inline:auto}.section-heading{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.masthead{display:flex;gap:1rem;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;padding:1.5rem 0 1rem}.masthead h1,h2,p{margin-block:0}.masthead h1{font-size:clamp(1.5rem,6vw,1.875rem);line-height:1.2;font-weight:700}.masthead>div:first-child{display:grid;gap:.25rem;min-inline-size:0}.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.06em;color:var(--text-2)}.quiet{font-size:.875rem;color:var(--text-2)}
+button{min-block-size:44px;min-inline-size:44px;padding:.6rem 1rem;border:1px solid var(--primary);border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary);font:inherit;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}button:hover{background:var(--primary-hover);border-color:var(--primary-hover)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.boundary{margin-block:.5rem 1rem;padding:.75rem 1rem;border-radius:var(--radius-sm);background:var(--warn-bg);color:var(--warn-text)}
+.panel,.advanced{margin-block:1rem;padding:1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}.section-heading{margin-block-end:1rem}.section-heading h2{font-size:clamp(1.1rem,4vw,1.25rem);font-weight:600}
+.facts,.count-grid{display:grid;gap:.65rem;margin:0}.facts{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}.count-grid{grid-template-columns:repeat(auto-fit,minmax(7rem,1fr))}
+.facts div,.count-grid div,.item{min-inline-size:0;padding:.75rem;border-radius:var(--radius-sm);background:var(--raised)}
+.facts dt,.count-grid dt,.item-label{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}.facts dd,.count-grid dd{margin:.3rem 0 0;font-weight:600;color:var(--text);overflow-wrap:anywhere}.count-grid dd{font-size:1.4rem;color:var(--accent-text)}
+.collection{display:grid;gap:.65rem;align-content:start}.item{display:grid;gap:.3rem}.item strong,.item span{overflow-wrap:anywhere}.item strong{color:var(--text)}.item .warning{color:var(--warn)}.item .unknown{color:var(--text-2)}.split{display:grid;gap:1rem;align-items:start}
+.warning{color:var(--warn-text)}
+.table-wrap{min-inline-size:0}.table-wrap table{inline-size:100%;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:.7rem;text-align:start;border-block-end:1px solid var(--border);vertical-align:top;overflow-wrap:break-word}.table-wrap td{color:var(--text)}.table-wrap th{font-size:.75rem;font-weight:600;color:var(--text-2);text-transform:uppercase}.attempt{white-space:nowrap}
+/* R62: the Running now table keeps ordinary words whole; only the task and capability cells, which hold long unbroken ids, may wrap anywhere. */
+#running td{overflow-wrap:normal}#running td[data-label=Task],#running td[data-label=Capability]{overflow-wrap:anywhere}
+#refusal-links,#api-links,#api-missing-links{align-items:center}
+@media (min-width:40rem){.table-wrap td.why-cell{inline-size:36%}}
+/* The Active work card: one block per request, its tasks indented under the heading (padding, never a negative margin). */
+.request-group{min-inline-size:0;margin-block-end:1.25rem}.request-group .request-heading{margin:0 0 .15rem;font-size:1rem}.request-group .group-count{margin:0 0 .4rem}.request-group .table-wrap{padding-inline-start:1rem}.active-count{margin:0 0 1rem;font-weight:600}
+/* FC-31.9c (FC-31.9 D4): the Accounts table reuses .table-wrap; the name is a row header (not shouted like a column head) and the actions wrap inside their cell.  Under 40rem the shared stacked-row rules apply. */
+.accounts-table th[scope=row]{font-size:inherit;font-weight:400;text-transform:none;color:var(--text)}.accounts-table td .buttons{margin:0}.accounts-table .quiet{margin:.15rem 0 0}.accounts-table td[data-label=Role],.accounts-table td[data-label=State]{overflow-wrap:normal;white-space:nowrap}
+@media (max-width:39.99rem){.accounts-table th[scope=row]{display:block;padding:.5rem 0}.accounts-table td .buttons{justify-content:flex-end}}
+#denied-panel{max-inline-size:40rem}
+.activity{display:grid;gap:.6rem;margin:0;padding-inline-start:1.5rem}.activity li{padding:.3rem;overflow-wrap:anywhere}
+/* FC-31.0: a cancellation (a person stopped something: neutral, a barred circle) and a failure (something went wrong: red, a square) are told apart by their words and by their mark, never by color alone */
+.activity li[data-kind=cancellation]>.quiet::before{content:"\2298\00a0";color:var(--neutral)}
+.activity li[data-kind=failure]>.quiet::before{content:"\25A0\00a0";color:var(--bad-text)}
+.empty,.error{padding:.75rem;border-radius:var(--radius-sm)}.empty{color:var(--text-2);background:var(--raised);text-align:center;border:1px dashed var(--border)}.error,.unavailable{color:var(--bad-text);background:var(--bad-bg);border:1px solid var(--bad)}
+#docs-upload-error{white-space:pre-line}
+.advanced summary{display:flex;align-items:center;min-block-size:44px;cursor:pointer;font-weight:600;color:var(--text)}.advanced p{margin-block-start:.75rem}
+footer{margin-block-start:2rem;padding:1.5rem 1rem 2rem;border-block-start:1px solid var(--border);text-align:center;color:var(--text-2);font-size:.875rem}footer p{margin-block:0}
+.emergency-line,.emergency-help{margin:1rem 0 0;font-size:.875rem}.emergency-line{text-align:center}.emergency-help>summary{text-align:center;cursor:pointer}.emergency-help ol{padding-inline-start:1.25rem}.emergency-help code{overflow-wrap:anywhere}.emergency-line[hidden],.emergency-help[hidden]{display:none}   /* FC-31.9d, P2-04 */
+#token-form{display:grid;gap:.6rem;max-inline-size:32rem}#token-form label{font-size:.875rem;font-weight:500;color:var(--text)}#token-form input{min-block-size:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--input-bg);color:var(--text);font:inherit}#token-form input:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+[hidden]{display:none!important}
+@media (min-width:48rem){.masthead,main,.boundary{inline-size:min(100% - 3rem,78rem)}.split{grid-template-columns:1fr 1fr}.panel,.advanced{padding:1.5rem}}
+@media (min-width:80rem){.masthead,main,.boundary{inline-size:min(100% - 6rem,112rem)}}
+@media (max-width:39.99rem){.table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block}.table-wrap thead{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0)}.table-wrap tr{margin-block-end:.65rem;padding:.25rem .75rem;border-radius:var(--radius-sm);background:var(--raised)}.table-wrap td{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;overflow-wrap:anywhere}.table-wrap td::before{content:attr(data-label);flex:none;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}.table-wrap td:last-child{border:0}.table-wrap td[colspan]{display:block}.table-wrap td.cannot-start::before{display:block}#active .table-wrap td{flex-direction:column;align-items:flex-start;gap:.15rem;text-align:start}#active .table-wrap td[colspan]{display:block}#active .table-wrap td.repo-cell{overflow-wrap:normal;word-break:normal}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media (prefers-contrast:more),(forced-colors:active){.panel,.advanced,.facts div,.count-grid div,.item{border:1px solid currentColor;box-shadow:none}.quiet,.facts dt,.count-grid dt,.item-label{color:currentColor}}
+
+/* Stage 16 (D-022): the Act panel, the confirmation sheet and the plan view. State is always written in words, never colour alone. */
+h3{margin-block:1.1rem .5rem;font-size:1.05rem;font-weight:600}
+.notice{margin-block:.5rem;padding:.6rem .75rem;border-radius:var(--radius-sm);background:var(--raised);color:var(--text);min-block-size:1.5rem}
+.notice:empty{display:none}
+.stack{display:grid;gap:.6rem;max-inline-size:40rem}
+.stack label,.sheet label{font-size:.875rem;font-weight:500;color:var(--text)}
+textarea,select{inline-size:100%;min-block-size:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--input-bg);color:var(--text);font:inherit}
+textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.buttons{display:flex;flex-wrap:wrap;gap:.6rem;margin-block-start:.5rem}
+button.secondary{background:var(--raised);border-color:var(--line);color:var(--text);font-weight:500}
+button.secondary:hover{background:var(--surface);border-color:var(--text-2)}
+/* RC-ADMIN-CHANGE-BUTTON: a secondary button that opens a menu keeps the card's fill while the menu is open, even under the pointer; the focus ring is the global button:focus-visible rule */
+button.secondary[aria-expanded=true],button.secondary[aria-expanded=true]:hover{background:var(--raised);border-color:var(--line)}
+button[disabled]{opacity:.55;cursor:not-allowed}
+.sheet{margin-block:1rem;padding:1rem;border:2px solid var(--warn);border-radius:var(--radius);background:var(--raised);scroll-margin-block:1rem}
+.sheet h3{margin-block-start:0}
+.sheet>p.quiet[id$="-intro"]{margin-block-end:.75rem}
+.sheet:focus-visible,#sheet-title:focus-visible,#plan-view:focus-visible,#action-status:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.plan{margin-block:1rem;padding:1rem;border:1px solid var(--primary);border-radius:var(--radius);background:var(--raised)}
+.plan h3{margin-block-start:0}
+ul.plain,ol.plain{margin:.2rem 0 0;padding-inline-start:1.2rem}
+ul.attempt-rows{display:grid;gap:.6rem}li.attempt-row{overflow-wrap:anywhere}pre.attempt-tail{max-height:7rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;margin:.25rem 0;padding:.4rem;max-width:100%}
+ul.plain li,ol.plain li{overflow-wrap:anywhere}
+ul.plain.planner-questions li{white-space:pre-wrap}   /* only the planner's own question lists keep their line breaks (FC-29 C-3) */
+.item .buttons{margin-block-start:.3rem}
+.item pre.diff,.sheet pre.diff{max-block-size:24rem;overflow:auto;padding:.75rem;border-radius:var(--radius-sm);background:var(--code-bg);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
+@media (max-width:39.99rem){.buttons button{flex:1 1 100%}.sheet,.plan{padding:.75rem}}
+.qualify-box{margin-block-start:.5rem;max-inline-size:100%}
+.item.pick{grid-template-columns:auto 1fr;align-items:center;column-gap:.6rem}.item.pick .warning{grid-column:1/-1}
+.item.pick input[type=checkbox]{inline-size:1.25rem;block-size:1.25rem;margin:0;accent-color:var(--primary)}
+.item.pick input[type=checkbox]:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.qualify-menu,.qualify-sheet{display:grid;gap:.4rem;max-inline-size:min(100%,32rem);margin-block:.5rem}
+.qualify-choice{display:flex;align-items:center;gap:.6rem;min-block-size:44px;padding-inline:.25rem;font-weight:500;overflow-wrap:anywhere}
+.check-row{display:flex;align-items:center;gap:.6rem}
+.check-row input[type=checkbox]{flex:none;margin:0}
+.qualify-choice input[type=checkbox]{inline-size:1.25rem;block-size:1.25rem;flex:none;accent-color:var(--primary)}
+.qualify-choice input[type=checkbox]:focus-visible,.qualify-box button:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+body .sheet #task-detail-heading{margin-inline:.5rem;margin-block-start:.5rem}      /* (R24-TASK-POLISH: room for the focus ring, so the sheet's scroll area does not cut it) */
+#task-detail-heading:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.qualify-sheet h3:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+@media (max-width:39.99rem){.qualify-menu,.qualify-sheet{max-inline-size:100%;padding:.75rem}.qualify-box>button{inline-size:100%}}
+@media (prefers-contrast:more),(forced-colors:active){.sheet,.plan,.notice{border:2px solid currentColor}}
+
+/* Stage 16b (D-023): request cards, the answer, task rows, the review page. State is always written in words, never colour alone. */
+.nowrap{white-space:nowrap}
+.visually-hidden{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.request-card{gap:.5rem;padding:1rem}
+.group-work{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.group-member{display:grid;gap:.5rem;align-content:start;padding:.75rem;border:1px solid var(--border);border-radius:var(--radius-sm)}
+.group-member h4{margin-block:0;overflow-wrap:anywhere}
+.set-decision{display:grid;gap:.5rem}
+.request-card h3{margin-block:0;font-size:1.05rem;overflow-wrap:anywhere}
+.request-text,.answer-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.answer{padding:.75rem;border-radius:var(--radius-sm);background:var(--raised)}
+.answer-text{margin:.3rem 0 0;color:var(--text)}
+.kind,.status{margin:0;overflow-wrap:anywhere}
+.result,.tasks{display:grid;gap:.5rem}
+.item.warning,.item .warning{color:var(--warn)}
+.button-link{display:inline-flex;align-items:center;justify-content:center;min-block-size:44px;min-inline-size:44px;padding:.6rem 1rem;border:1px solid var(--primary);border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary);font-weight:600;text-decoration:none}
+.button-link:hover{background:var(--primary-hover)}
+.options{margin-block:.25rem}
+.options summary{display:flex;align-items:center;min-block-size:44px;cursor:pointer;font-weight:600;color:var(--text)}
+.step-skills summary{display:flex;align-items:center;min-block-size:44px;cursor:pointer;font-weight:600}
+input[type=text],input[type=password],input[type=search],input[type=email],input[type=url]{inline-size:100%;min-block-size:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--input-bg);color:var(--text);font:inherit}
+input[type=text]:focus-visible,input[type=password]:focus-visible,input[type=search]:focus-visible,input[type=email]:focus-visible,input[type=url]:focus-visible,.options summary:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.stack label{overflow-wrap:anywhere}
+.tool-pick{max-block-size:45vh;overflow-y:auto;overflow-x:hidden;border:1px solid var(--border);padding:.4rem;gap:.3rem}
+#controller-details>.panel{margin-inline:0}
+.hint{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.review-head{display:flex;flex-wrap:wrap;gap:1rem;align-items:baseline;justify-content:space-between}
+.review-task{display:grid;gap:.75rem}
+.review-task table{inline-size:100%;border-collapse:collapse}
+.review-task th,.review-task td{padding:.4rem .6rem;text-align:start;border-block-end:1px solid var(--border);overflow-wrap:anywhere}
+.review-task pre.diff,pre.commands{max-block-size:28rem;overflow:auto;padding:.75rem;border-radius:var(--radius-sm);background:var(--code-bg);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
+pre.commands{max-block-size:none}
+@media (max-width:39.99rem){.button-link{flex:1 1 100%}.statement-actions .button-link{align-self:stretch}.request-card{padding:.75rem}}
+@media (prefers-contrast:more),(forced-colors:active){.answer,.request-card{border:1px solid currentColor}.button-link{border:2px solid currentColor}}
+
+/* FC-31.0 (D-087): the shell.  A sidebar on every page but sign-in (the brand, the pages, your projects, the person and Sign out), a bar for the menu on a narrow screen, the safety bar
+   under it, the page head (title, one line of state, the main actions at the top right), the page and a centered footer.  Under 900 px the sidebar is a menu that opens over the page. */
+.sidebar{position:fixed;inset-block:0;inset-inline-start:0;inline-size:16rem;display:flex;flex-direction:column;background:var(--surface);border-inline-end:1px solid var(--border);z-index:40}
+.content{margin-inline-start:16rem;min-block-size:100vh;min-inline-size:0;display:flex;flex-direction:column}
+.content>main{flex:1}
+.brand{display:flex;align-items:center;gap:.75rem;padding:1.5rem;min-block-size:44px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.02em}
+.brand-icon{display:block;block-size:40px;inline-size:auto;flex:none}
+.brand-text{display:grid;line-height:1.2;min-inline-size:0}
+.brand-name{font-size:1.125rem;font-weight:700;letter-spacing:0}
+.tagline{display:grid;margin-block-start:.1rem;font-size:.75rem;font-weight:400;letter-spacing:0;color:var(--text-2);line-height:1.3}
+.brand:hover .brand-name{color:var(--accent-text)}
+.nav{flex:1;padding:.5rem 1rem;overflow-y:auto}
+.nav a{display:flex;align-items:center;gap:.75rem;min-block-size:44px;padding:.65rem 1rem;margin-block-end:.25rem;border-radius:var(--radius-sm);color:var(--text-2);text-decoration:none;font-weight:500;transition:background .15s,color .15s}
+.nav a:visited{color:var(--text-2)}
+.nav a:hover{background:var(--raised);color:var(--text)}
+.nav a[aria-current]{background:color-mix(in srgb,var(--primary) 20%,transparent);color:var(--accent-text);font-weight:800}
+.nav a[aria-current]:hover{color:var(--accent-text)}
+.nav .label{flex:1;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav .ic,.ic{flex:none;display:block}
+.nav-projects{margin-block:.25rem .5rem}
+.group-label{margin:0;padding:.75rem 1rem .25rem;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.nav a.proj{min-block-size:44px;padding:.4rem .75rem .4rem 1.25rem;gap:.5rem;font-size:.9rem}
+.proj-state{display:inline-flex;flex:none}
+.proj-state-ok{color:var(--ok)}.proj-state-warn{color:var(--warn)}.proj-state-neutral{color:var(--neutral)}
+.proj-note{margin:0;padding:.25rem 1rem .5rem 1.25rem;font-size:.8125rem;color:var(--text-2)}
+.proj-note[data-level=error]{color:var(--bad-text)}
+.badge{min-inline-size:1.5rem;padding:.1rem .5rem;border-radius:999px;background:var(--primary);color:var(--on-primary);font-size:.75rem;font-weight:600;text-align:center}
+#review-badge{margin-inline-start:auto}.badge[hidden]{display:none}   /* FC-31.8d: the Review link's count */
+.userbox{padding:1rem;border-block-start:1px solid var(--border)}
+.who{display:flex;align-items:center;gap:.75rem;margin-block-end:.5rem}
+.avatar{display:grid;place-items:center;flex:none;inline-size:2rem;block-size:2rem;border-radius:50%;background:var(--raised);color:var(--text)}
+.who>div{min-inline-size:0}
+.who p{margin:0;font-size:.875rem;font-weight:500;color:var(--text);overflow-wrap:anywhere}
+.who small{display:block;font-size:.75rem;color:var(--text-2)}
+button.signout{display:flex;align-items:center;gap:.5rem;inline-size:100%;padding:.4rem 1rem;border-color:transparent;background:transparent;color:var(--text-2);font-size:.875rem;font-weight:500}
+button.signout:hover{background:var(--raised);border-color:transparent;color:var(--text)}
+.mobilebar{display:none}
+.scrim{display:none}
+button.icon-button{display:inline-flex;align-items:center;justify-content:center;padding:.4rem;border-color:transparent;background:transparent;color:var(--text-2)}
+button.icon-button:hover{background:var(--raised);border-color:transparent;color:var(--text)}
+@media (max-width:899px){
+.sidebar{inline-size:min(18rem,85vw);transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility 0s .2s}   /* (hidden once it has slid away, so the keyboard cannot reach it while it is folded) */
+body[data-nav=open] .sidebar{transform:none;visibility:visible;transition:transform .2s,visibility 0s;box-shadow:0 0 40px color-mix(in srgb,var(--bg) 70%,transparent)}   /* (visible at once, so focus can move in) */
+body[data-nav=open] .scrim{display:block;position:fixed;inset:0;z-index:39;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.content{margin-inline-start:0}
+.mobilebar{display:flex;align-items:center;gap:.75rem;position:sticky;inset-block-start:0;z-index:30;padding:.4rem 1rem;background:var(--surface);border-block-end:1px solid var(--border);color:var(--text)}
+.mobilebar b{font-weight:700}
+.mobilebar img{block-size:26px;inline-size:auto}
+html{scroll-padding-block-start:9rem}
+}
+
+/* Stage 16c (D-024): the safety bar on every page, the health rows.  State is always written in words, never colour alone. */
+.topbar{padding-block:.5rem;background:var(--bg)}
+.safety-bar,.topbar>.notice,.topbar>.sheet{inline-size:min(100% - 1.5rem,78rem);margin-inline:auto}
+.topbar-tools{display:flex;gap:.6rem;align-items:center}
+.safety-bar{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;margin-block:.4rem;padding:.4rem .75rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.bar-state{margin:0;font-weight:700;color:var(--text)}
+/* FC-37.1 (U2): the controller's mode, in words, next to its state.  A mark goes with the words (never colour alone): a check for shadow, a triangle when the mode is not known. */
+.bar-mode{margin:0;font-weight:600;color:var(--text-2);overflow-wrap:anywhere}
+.bar-mode[data-mode=shadow]{color:var(--ok)}
+.bar-mode[data-mode=unknown]{color:var(--warn)}
+.bar-mode[data-mode=shadow]::before{content:"\2713\00a0"}
+.bar-mode[data-mode=unknown]::before{content:"\25B2\00a0"}
+.bar-buttons{display:flex;flex-wrap:wrap;gap:.4rem}
+.bar-buttons button{padding:.4rem .8rem}
+button.danger{border-color:var(--bad);background:transparent;color:var(--bad-text)}
+button.danger:hover{background:var(--bad-hover);border-color:var(--bad)}
+.bar-health{margin-inline-start:auto;overflow-wrap:anywhere}
+.bar-health:not([href]){color:var(--text-2);text-decoration:none}
+.topbar>.notice{margin-block:.3rem}
+.topbar>.sheet{max-block-size:80vh;overflow:auto}
+.health-row{padding:.8rem}
+.health-row h3{margin-block:0}
+.item .sub{display:grid;gap:.2rem}
+.panel>.stack{margin-block-end:.75rem}
+@media (min-width:56.25rem){.topbar{position:sticky;inset-block-start:0;z-index:20}}
+@media (min-width:48rem){.safety-bar,.topbar>.notice,.topbar>.sheet{inline-size:min(100% - 3rem,78rem)}}
+@media (min-width:80rem){.safety-bar,.topbar>.notice,.topbar>.sheet{inline-size:min(100% - 6rem,112rem)}}
+/* FC-31.6e1a: on a phone the bar is compact: tighter padding and gaps, buttons as wide as their words, State and Mode share a line when they fit. */
+@media (max-width:39.99rem){.safety-bar{gap:.25rem .6rem;padding:.3rem .5rem}.bar-buttons{gap:.3rem}.bar-buttons button{min-block-size:2.25rem;min-inline-size:0;padding:.2rem .6rem}.bar-health{margin-inline-start:0}}
+@media (prefers-contrast:more),(forced-colors:active){.safety-bar,.health-row,.nav a[aria-current]{border:2px solid currentColor}button.danger{border:2px solid currentColor}}
+.bar-health[href]:visited{color:var(--accent-text)}
+.bar-health[href]{color:var(--accent-text)}
+/* the one-line health summary is a status pill: its glyph and its words (Healthy, Attention, Problem) beside the color */
+.safety-bar[data-level=ok] .bar-health,.safety-bar[data-level=amber] .bar-health,.safety-bar[data-level=red] .bar-health{padding:.15rem .75rem;border-radius:var(--radius);text-decoration:none;font-weight:600}
+/* the full pill only where the words stay on one line */
+@media (min-width:40rem){.safety-bar[data-level=ok] .bar-health,.safety-bar[data-level=amber] .bar-health,.safety-bar[data-level=red] .bar-health{border-radius:999px}}
+.safety-bar[data-level=ok] .bar-health{background:color-mix(in srgb,var(--ok) 15%,var(--surface));color:var(--ok)}
+.safety-bar[data-level=amber] .bar-health,.safety-bar[data-level=amber] .bar-health:visited{background:color-mix(in srgb,var(--warn) 15%,var(--surface));color:var(--warn)}
+.safety-bar[data-level=red] .bar-health,.safety-bar[data-level=red] .bar-health:visited{background:color-mix(in srgb,var(--bad) 18%,var(--surface));color:var(--bad-text)}
+.safety-bar[data-level=amber] .bar-health:hover,.safety-bar[data-level=red] .bar-health:hover{text-decoration:underline}
+
+/* Stage 16d (D-025), FC-31.0: the footer line, and a shape beside every status colour (the words are already there). */
+.brand-footer{margin-block:0}
+footer a{color:var(--text-2)}
+footer a:hover{color:var(--accent-text)}
+.safety-bar[data-level=ok] .bar-health::before,.health-row[data-level=ok]:not(.card) h3::before{content:"\2713\00a0";color:var(--ok)}
+.safety-bar[data-level=amber] .bar-health::before,.health-row[data-level=amber]:not(.card) h3::before{content:"\25B2\00a0";color:var(--warn)}
+.safety-bar[data-level=red] .bar-health::before,.health-row[data-level=red]:not(.card) h3::before{content:"\25A0\00a0";color:var(--bad-text)}
+/* Phone fix (2026-10-08): a card's single grid column never grows past the card, and long unbroken text (identifiers, lists) wraps inside it. */
+.item{grid-template-columns:minmax(0,1fr)}.item p,.item li,.item h3,.item dd{overflow-wrap:anywhere}.topbar-tools{flex-wrap:wrap;min-inline-size:0}
+.local-only-marker{margin-left:.4rem}
+.shared-marker{display:inline-block;margin:.25rem 0;padding:.15rem .7rem;border:1px solid transparent;border-radius:999px;background:color-mix(in srgb,var(--primary) 20%,var(--surface));color:var(--accent-text);font-size:.8rem;font-weight:600}
+
+/* FC-31.0: status pills.  A pill is always an icon or a word beside its color (the color alone never says the state): a status color at 15% over the surface, the color as the text. */
+.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.1rem .65rem;border-radius:999px;background:var(--raised);color:var(--neutral);font-size:.75rem;font-weight:600;white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--ok) 15%,var(--surface));color:var(--ok)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 15%,var(--surface));color:var(--warn)}
+.pill.info{background:color-mix(in srgb,var(--info) 15%,var(--surface));color:var(--info)}
+.pill.err{background:color-mix(in srgb,var(--bad) 18%,var(--surface));color:var(--bad-text)}
+.pill.act{background:color-mix(in srgb,var(--primary) 20%,var(--surface));color:var(--accent-text)}
+
+/* Stage 17a.2 (D-028): the Admin page. A new token is shown once as text and a QR code; the code is drawn dark on white by its own picture, whatever the theme. */
+.qr-box{display:inline-block;padding:.5rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)}
+.qr-box img{display:block;inline-size:min(18rem,100%);block-size:auto;image-rendering:pixelated}
+code.secret{display:block;padding:.6rem .75rem;border-radius:var(--radius-sm);background:var(--code-bg);color:var(--text);overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:.85rem;user-select:all}
+.item h4{margin:0;font-size:1rem}
+.item .buttons p{margin:0;flex:1 1 14rem}
+#admin-fields input[type=number],#admin-fields input[type=text]{max-inline-size:40rem}
+@media (max-width:39.99rem){#admin-fields input[type=number]{inline-size:100%}}
+input[type=number]{inline-size:100%;min-block-size:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--input-bg);color:var(--text);font:inherit}
+input[type=number]:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+input[type=checkbox]{inline-size:1.4rem;block-size:1.4rem;margin-inline-end:.5rem;accent-color:var(--primary)}
+
+fieldset.choice{border:1px solid var(--line);border-radius:var(--radius-sm);padding:.75rem;display:grid;gap:.5rem;max-inline-size:40rem;min-inline-size:0}
+fieldset.choice legend{font-weight:700;padding-inline:.25rem;color:var(--text)}
+fieldset.choice label.radio{text-transform:none;letter-spacing:0;font-size:1rem;font-weight:600;color:var(--text);display:flex;gap:.5rem;align-items:flex-start}
+input[type=radio]{inline-size:1.4rem;block-size:1.4rem;flex:none;accent-color:var(--primary)}
+input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.cloud-project{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.cloud-project p{margin:0;flex:1 1 14rem;overflow-wrap:anywhere}
+
+/* Stage 17c (D-036): long requests, attached documents and directions. State is written in words, never colour alone. */
+input[type=file]{inline-size:100%;min-block-size:44px;padding:.5rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--input-bg);color:var(--text);font:inherit}
+input[type=file]:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+ul.documents{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.5rem}
+ul.documents li{display:grid;gap:.25rem;padding:.5rem .75rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);overflow-wrap:anywhere}
+ul.documents li .buttons{margin-block-start:.1rem}
+.doc-findings{color:var(--warn);font-weight:700}
+.direction{display:grid;gap:.25rem;padding:.6rem .75rem;border-radius:var(--radius-sm);background:var(--raised)}
+.direction p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.request-text.long{max-block-size:24rem;overflow:auto}
+ul.documents label.radio{text-transform:none;letter-spacing:0;font-size:1rem;font-weight:600;color:var(--text);display:flex;align-items:center}
+.item .running-now{font-weight:700;color:var(--info)}.updated-line{margin-block-start:.1rem}
+
+/* Stage 18a (D-037): the live activity of a running step. Words, never colour alone; the list scrolls inside its own box and never widens the page. */
+.activity-panel{display:grid;gap:.4rem;margin-block-start:.4rem;padding:.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)}
+.activity-panel h4{margin-block:0}
+.feed-list{max-block-size:16rem;overflow:auto;margin:0;padding:.5rem .75rem;list-style:none;border-radius:var(--radius-sm);background:var(--code-bg)}
+.feed-event{display:grid;gap:.1rem;padding-block:.3rem;border-block-end:1px solid var(--border);overflow-wrap:anywhere}
+.feed-event:last-child{border-block-end:0}
+.feed-detail{white-space:pre-wrap;font-size:.875rem}
+.feed-command_started .feed-detail,.feed-check_result .feed-detail,.feed-file_changed .feed-detail{font-family:ui-monospace,monospace}
+.feed-cluster{display:grid;gap:.15rem;padding-block:.3rem;border-block-end:1px solid var(--border);overflow-wrap:anywhere}
+.feed-log{max-block-size:8rem;overflow:auto;margin:.2rem 0 0;font-family:ui-monospace,monospace;font-size:.8rem;white-space:pre-wrap}
+@media (prefers-contrast:more),(forced-colors:active){.activity-panel,.feed-list{border:1px solid currentColor}}
+
+/* F-098: the information button and the explanation behind it.  Every explanation starts closed; the button is a plain icon in the accent color, at least 44 x 44 px on a touch screen,
+   with the same visible focus ring as every control.  Nothing here keeps state. */
+.info-line{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .35rem;min-inline-size:0}
+.info-line>h1,.info-line>h2,.info-line>h3,.info-line>h4,.info-line>label,.info-line>legend,.info-line>p{min-inline-size:0}
+.info-line:has(>input[type=checkbox]){flex-wrap:nowrap}   /* a checkbox, its label and the information button stay on one line on a phone; a long label wraps inside itself */
+.info-line:has(>input[type=checkbox])>label{flex:1 1 auto}
+button.info-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;min-block-size:28px;min-inline-size:28px;padding:5px;border:0;border-radius:50%;background:transparent;color:var(--accent-text);font-weight:400;line-height:1}
+button.info-toggle:hover{background:var(--raised)}      /* ECO-D-540: every information icon stays orange in every state; hover and open show only the raised circle */
+button.info-toggle[aria-expanded=true]{background:var(--raised)}
+button.info-toggle:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+legend button.info-toggle{vertical-align:middle;margin-block:-6px;margin-inline-start:.15rem}   /* in a group's title line, after its text: no line of its own */
+.info-icon{display:block;inline-size:18px;block-size:18px;font-size:.9rem;font-style:italic;font-weight:700;text-align:center}
+@media (pointer:coarse){button.info-toggle{min-block-size:44px;min-inline-size:44px}}
+@media (pointer:coarse){legend button.info-toggle{margin-block:-14px}}
+/* R22-DASHBOARD-POLISH-1 (row 77): a state name inside a help sentence */
+.state-name{color:var(--accent-text);font-weight:700;font-style:italic}
+.info-text{margin-block:.35rem .6rem;padding:.6rem .75rem;border-radius:var(--radius-sm);background:var(--raised);color:var(--text);font-size:.9rem;max-inline-size:60rem;overflow-wrap:anywhere}
+.info-text[hidden]{display:none}
+.info-text p{margin-block:0}
+.info-text p+p{margin-block-start:.4rem}
+@media (prefers-contrast:more),(forced-colors:active){button.info-toggle{border:1px solid currentColor}.info-text{border:1px solid currentColor}}
+
+/* F-101: collapsible cards.  The header is one button inside the heading (title, one line of state, then the shared arrow at the start); the whole row is the target.  The state line carries the words
+   (never colour alone) and a shape beside them; something that needs the person is shown under the header while the card is collapsed.  Nothing here keeps state. */
+.card-heading{margin:0;min-inline-size:0;font-size:inherit}
+.panel>.card-heading,.panel>.info-line>.card-heading{font-size:clamp(1.1rem,4vw,1.25rem)}
+.info-line>.card-heading{flex:1 1 12rem}
+button.card-toggle{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .75rem;inline-size:100%;min-block-size:44px;padding:.4rem .5rem;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text);font:inherit;font-weight:600;text-align:start}
+button.card-toggle:hover{background:var(--raised);color:var(--text)}
+button.card-toggle:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+.card-title{max-inline-size:calc(100% - 1.5rem);overflow-wrap:anywhere}   /* FC-31.6h2b: a long title wraps beside the arrow (.5rem + .15rem margin + .75rem gap) instead of dropping under it */
+.card-summary{flex:1 1 8rem;min-inline-size:0;font-size:.9rem;font-weight:400;color:var(--text);overflow-wrap:anywhere}
+.card-summary[data-level=amber],.card-summary[data-level=red]{font-weight:600}
+.card-summary[data-level=ok]:not(:empty)::before{content:"\2713\00a0";color:var(--ok)}
+.card-summary[data-level=amber]:not(:empty)::before{content:"\25B2\00a0";color:var(--warn)}
+.card-summary[data-level=red]:not(:empty)::before{content:"\25A0\00a0";color:var(--bad-text)}
+.card-body{display:grid;gap:.3rem;grid-template-columns:minmax(0,1fr);min-inline-size:0;margin-block-start:.5rem}
+.panel>.card-body{gap:.65rem}
+.card-attention{display:grid;gap:.5rem;grid-template-columns:minmax(0,1fr);min-inline-size:0;margin-block-start:.5rem}
+.card-body[hidden],.card-attention[hidden],.card-anchor{display:none}
+.item.card{gap:0}
+@media (prefers-contrast:more),(forced-colors:active){button.card-toggle{border:1px solid currentColor}}
+
+/* F-102: who an item on the Work page needs */
+.item .needs-who{font-size:.875rem;font-weight:700}
+/* F-108: the work counts and work items that lead somewhere are visibly links */
+a.count-link,a.work-link{color:var(--accent-text);text-decoration:underline;text-underline-offset:.15em;font-weight:600;overflow-wrap:anywhere}
+a.work-link.task-id,span.task-id{white-space:nowrap}
+@media (max-width:39.99rem){a.work-link.task-id,span.task-id{white-space:normal;word-break:break-all}}
+a.count-link{display:inline-flex;align-items:center;min-block-size:44px;min-inline-size:44px}
+
+/* FC-31.0: the sign-in page.  No sidebar: one centered card with the logo, the product name and tagline, tabs for the ways to sign in, and the footer. */
+body.bare .content{margin-inline-start:0}
+.signin-wrap{flex:1;display:grid;place-items:center;align-content:center;padding:2rem 1rem}
+.signin{inline-size:min(100%,28rem)}
+.signin-brand{display:grid;justify-items:center;gap:.25rem;margin-block-end:1.5rem;text-align:center}
+.signin-brand img{display:block;block-size:80px;inline-size:auto;margin-block-end:.5rem}
+.signin-brand .product-name{margin:0;font-size:1.5rem;font-weight:700;color:var(--text)}
+.signin-brand .tagline{justify-items:center;font-size:.875rem}
+.signin-brand h1{margin:.75rem 0 0;font-size:1.875rem;font-weight:700;line-height:1.2}
+.signin .panel{margin-block:1rem}
+.signin .section-heading{margin-block-end:.75rem}
+.signin-wrap.statement{align-content:start}   /* FC-37.5c3: a statement page keeps its logo where the sign-in page has it, whatever its card holds */
+.statement-actions{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center}   /* the action row under a message card's text is a centred column, the link under the button (ECO-D-560, ECO-D-576); the text stays start-aligned and sign-in form buttons stay with their fields */
+.methods{display:flex;gap:.25rem;padding:.25rem;margin-block-end:.5rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg)}
+.methods button{flex:1;padding:.4rem .4rem;border-color:transparent;background:transparent;color:var(--text-2);font-size:.8125rem;font-weight:500}
+.methods button:hover{background:var(--raised);border-color:transparent;color:var(--text)}
+.methods button[aria-selected=true]{background:color-mix(in srgb,var(--primary) 20%,transparent);color:var(--accent-text);font-weight:700}
+@media (prefers-contrast:more),(forced-colors:active){.methods button[aria-selected=true]{border:2px solid currentColor}}
+
+/* FC-31.0: the show/hide button of a password field (44 px target; the icon says what pressing it does next; the state is also in aria-pressed and the label) */
+.pw{position:relative;display:block;min-inline-size:0}
+.pw input{padding-inline-end:3rem}
+button.eye{position:absolute;inset-block-start:0;inset-inline-end:0;display:grid;place-items:center;min-block-size:44px;min-inline-size:44px;padding:0;border-color:transparent;background:transparent;color:var(--text-2)}
+button.eye:hover{background:var(--raised);border-color:transparent;color:var(--text)}
+button.eye .eye-closed{display:none}
+button.eye[aria-pressed=true] .eye-open{display:none}
+button.eye[aria-pressed=true] .eye-closed{display:block}
+button.eye[aria-pressed=true]{color:var(--accent-text)}
+@media (prefers-contrast:more),(forced-colors:active){button.eye{border:1px solid currentColor}}
+
+/* FC-31.0: the Docs page.  A list of guides, the guide you chose, "On this page", and a search that runs in the page.  Under 1100 px "On this page" is dropped; under 900 px the list sits above the guide. */
+.searchbar{position:sticky;inset-block-start:0;z-index:10;margin-block-end:1rem;padding-block:.5rem;background:var(--bg)}
+.searchbar .box{position:relative}
+.searchbar input{padding-inline-end:4rem}
+.searchbar kbd{position:absolute;inset-block-start:50%;inset-inline-end:.75rem;transform:translateY(-50%);padding:.05rem .45rem;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:.7rem;color:var(--text-2)}
+.searchbar .quiet{margin-block:.35rem 0}
+.results{margin-block-start:.5rem;padding:.5rem;max-block-size:22rem;overflow:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.results h3{margin:.25rem .5rem;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.results p{margin:.25rem .5rem}
+.results a{display:block;padding:.5rem .6rem;border-radius:6px;color:var(--text);text-decoration:none;font-size:.9rem}
+.results a:hover,.results a:focus-visible{background:var(--raised)}
+.results a span{display:block;color:var(--text-2);font-size:.8125rem;overflow-wrap:anywhere}
+.item.results{max-block-size:none;overflow:visible}   /* the Fleet's activate card uses .results for its frame; it holds commands a person reads, so it grows with its message */
+mark.doc-hit{padding:0 1px;border-radius:2px;background:color-mix(in srgb,var(--primary) 35%,transparent);color:var(--text)}
+.docs{display:grid;grid-template-columns:14rem minmax(0,1fr) 12.5rem;gap:2rem;align-items:start}
+.chap,.toc{position:sticky;inset-block-start:6.5rem;max-block-size:calc(100vh - 8rem);overflow:auto}
+.chap-title,.toc-title{margin:.25rem .75rem .25rem;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.chap a,.toc a{display:block;padding:.45rem .75rem;border-radius:6px;color:var(--text-2);text-decoration:none;font-size:.875rem}
+.chap a:visited,.toc a:visited{color:var(--text-2)}
+.chap a:hover,.toc a:hover{background:var(--raised);color:var(--text)}
+.chap a[aria-current]{background:color-mix(in srgb,var(--primary) 20%,transparent);color:var(--accent-text);font-weight:700}
+.chap a:focus-visible,.toc a:focus-visible{outline-offset:-3px}
+.toc a[aria-current="location"]{background:color-mix(in srgb,var(--primary) 20%,transparent);color:var(--accent-text);font-weight:700}
+.toc{border-inline-start:1px solid var(--border)}
+.prose{min-inline-size:0;color:var(--text-2)}
+.prose h2{margin-block:0 .25rem;font-size:1.5rem;font-weight:700}
+.prose h3{margin-block:1.75rem .35rem;font-size:1.125rem}
+.prose p,.prose ul,.prose ol{margin-block:.5rem}
+.prose li{margin-block:.3rem;overflow-wrap:anywhere}
+.prose .note{padding:.6rem .85rem;border-radius:var(--radius-sm);background:var(--surface);color:var(--text)}
+.prose code,#docs-reference-list code{padding:.05rem .4rem;border-radius:4px;background:var(--raised);color:var(--text);font-size:.875em}
+.prose .code-block{margin-block:.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--code-bg)}
+.prose .code-head{display:flex;align-items:center;gap:.5rem;padding:.25rem .5rem 0 .75rem}
+.prose .code-lang{display:block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.prose .code-block{position:relative}
+.prose .code-tag{padding:0 .4rem;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.7rem;line-height:1.4}
+.prose .code-figure{margin-block:.75rem}.prose .code-figure>.code-block{margin-block:0}
+.prose .code-caption{margin:.3rem 0 0;font-size:.8125rem;color:var(--text-2)}
+.prose .code-copy{margin-inline-start:auto;min-block-size:32px;min-inline-size:44px;padding:.15rem .7rem;font-size:.8rem}
+@media (pointer:coarse){.prose .code-copy{min-block-size:44px}}
+@media (pointer:coarse){.prose .code-caption a{display:inline-block;padding-block:.7rem;margin-block:-.7rem}}
+.prose .code-block pre{margin:0;padding:.6rem .75rem .75rem;overflow-x:auto;white-space:pre;tab-size:4}
+/* RC-CODE-SCROLLBAR: a long command scrolls inside its box and the scrollbar uses the box's colors, while high contrast and forced colors keep the system one. */.prose .code-block pre{scrollbar-color:var(--line) var(--code-bg)}@media (prefers-contrast:more),(forced-colors:active){.prose .code-block pre{scrollbar-color:auto}}
+.prose .code-block code{padding:0;border-radius:0;background:none;font-family:ui-monospace,monospace;font-size:.85rem}
+.prose li>.code-block,.prose li>.code-figure,.prose li>.note,.prose li>p{margin-inline-start:0;min-inline-size:0}.prose li>.code-block,.prose li>.code-figure{max-inline-size:100%}
+.prose .table-wrap td code,.prose .table-wrap th code{padding:.05rem .4rem;border-radius:4px;background:var(--raised);color:var(--text);font-size:.875em}
+.prose img.doc-image{display:block;max-inline-size:100%;block-size:auto;margin-block:.75rem;border:1px solid var(--border);border-radius:var(--radius-sm)}
+.prose a.external{overflow-wrap:anywhere}
+.prose .table-wrap{margin-block:.75rem;overflow-x:auto}.prose .table-wrap th,.prose .table-wrap td{padding:.5rem .7rem}
+.prose:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+@media (max-width:1100px){.docs{grid-template-columns:14rem minmax(0,1fr)}.docs .toc{display:none}}
+@media (max-width:899px){.docs{grid-template-columns:minmax(0,1fr)}.chap{position:static;max-block-size:none}.searchbar{inset-block-start:3.25rem}}
+@media (prefers-contrast:more),(forced-colors:active){.chap a[aria-current]{border:2px solid currentColor}.results{border:1px solid currentColor}}
+
+/* FC-31.1 (D-088): the Work page, project view.  The greeting, the project header, the thread, the Queued box and the composer.  Tokens only (no loose colors); state is always a word, never color alone. */
+.greeting{margin-block:1.5rem .75rem;font-size:clamp(1.5rem,5vw,2rem);font-weight:700;color:var(--text);overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference){.greeting{animation:rise .8s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+.project-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding:.6rem 1rem}
+.project-status-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.project-status-row[hidden]{display:none}
+.title-row{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;min-inline-size:0}   /* FC-31.9d: the Work masthead's name and the project's state pills share one row (the pills wrap below the name on a narrow screen) */
+.title-row h1{min-inline-size:0;overflow-wrap:anywhere}
+.project-quiet-line{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;margin:0}
+.project-head .project-controls{margin-inline-start:auto}
+@media (max-width:899.98px){.project-head .project-controls{margin-inline-start:0;flex:1 1 100%}}
+.project-head .search-results{flex:1 1 100%}
+.project-meta #project-decisions{display:inline-flex;align-items:center;min-block-size:44px;padding-block:.6rem}
+.project-meta{display:grid;gap:.25rem;min-inline-size:0}
+.project-search{flex:1 1 18rem;max-inline-size:40rem;margin-inline-start:auto}
+.project-search-row{display:flex;gap:.5rem}
+.project-search-row input{flex:1 1 8rem;min-inline-size:0;min-block-size:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--input-bg);color:var(--text);font:inherit}
+.project-search-row input:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.search-results{display:grid;gap:.5rem}
+.results-list{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+button.result{display:grid;gap:.15rem;inline-size:100%;text-align:start;background:var(--raised);border-color:var(--border);color:var(--text);font-weight:400}
+button.result:hover{border-color:var(--text-2)}
+.result .msg-time{font-size:.75rem;color:var(--text-2)}
+.result-body{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}
+.thread-panel{margin-block:1rem}
+.thread-wrap{position:relative}
+/* HO-WEB-10 / UI-15: the project page is one column as tall as the window; the conversation takes what the heads above it and the message box below it leave (never less than 16rem, then the
+   page scrolls), so the newest message is never under the message box and the thread is not a fixed 12rem on a laptop-height window */
+#project-view:not([hidden]){display:flex;flex-direction:column;min-block-size:max(calc(100vh - 7rem),38rem);padding-block-end:0}
+#project-view:not([hidden])>*{flex:0 0 auto}
+#project-view:not([hidden])>.thread-panel{flex:1 1 auto;display:flex;flex-direction:column;min-block-size:0}
+.thread-panel>.thread-wrap{flex:1 1 auto;display:flex;flex-direction:column;min-block-size:16rem}
+.thread{flex:1 1 auto;min-block-size:16rem;overflow-y:auto;overscroll-behavior:contain;padding:1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.thread:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.thread-top{display:grid;justify-items:center;gap:.5rem;margin-block-end:.75rem}
+.thread-top .quiet{margin:0;text-align:center}
+.thread-items{display:flex;flex-direction:column}
+.thread .project-choices{display:grid;gap:.5rem;margin-block:.5rem;min-inline-size:0}.thread .project-choices[hidden]{display:none}
+.thread .project-choices>.stack{max-inline-size:85%;min-inline-size:0;overflow-wrap:anywhere;padding:.65rem .9rem;border:1px solid var(--primary);border-radius:var(--radius);border-end-start-radius:4px;background:var(--raised);color:var(--text)}
+.thread .project-choices h2{font-size:1rem;margin:0}
+@media (max-width:40rem){.thread .project-choices>.stack{max-inline-size:100%}}
+.msg{display:grid;gap:.25rem;max-inline-size:85%;margin-block:.5rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--raised);color:var(--text);content-visibility:auto;contain-intrinsic-size:auto 5rem;min-inline-size:0}
+.msg:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+.msg-person{align-self:flex-end;border-end-end-radius:4px;border-color:color-mix(in srgb,var(--primary) 40%,var(--bg));background:color-mix(in srgb,var(--primary) 20%,var(--surface))}
+.msg-controller{align-self:flex-start;border-end-start-radius:4px}
+.msg-decision{align-self:flex-start;border-color:var(--primary);background:var(--surface)}
+.msg-event{align-self:center;max-inline-size:100%;border-color:transparent;background:transparent;color:var(--text-2);font-size:.875rem;text-align:center}
+.msg-meta{display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:baseline;font-size:.75rem;color:var(--text-2)}
+.msg-event .msg-meta{justify-content:center}
+.msg-author{font-weight:600;color:var(--text)}
+.msg-event .msg-author{color:var(--text-2)}
+.msg-agent{padding:0 .5rem;border:1px solid var(--line);border-radius:999px;color:var(--text-2)}
+.msg-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+/* RC-ANSWER-IN-THREAD: an answer is a few blocks of text, not one pre-wrapped run; a code block scrolls sideways and does not wrap */
+.answer-body{display:grid;gap:.5rem;white-space:normal;min-inline-size:0}
+.answer-body .answer-p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer-body code{padding:0 .25rem;border-radius:4px;background:var(--code-bg);color:var(--text);font-size:.875em}
+.answer-list{margin:0;padding-inline-start:1.4rem}
+.answer-list li{overflow-wrap:anywhere}
+.answer-code{margin:0;padding:.6rem .75rem;overflow-x:auto;white-space:pre;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--code-bg);color:var(--text);tab-size:4}
+.answer-code code{padding:0;background:none;font-size:.875rem}
+.answer-cut{margin:.35rem 0 0}
+.msg-link{font-size:.875rem}
+/* FC-31.2 (D-090): the project controls, the Paused mark, a decision card, a linked message, the Copy link button.  Tokens only; a state is always a word as well as a mark. */
+.project-controls{display:flex;flex-wrap:wrap;gap:.5rem}
+.project-controls button{min-block-size:44px}
+.project-head .project-note{flex:1 1 100%;margin:0}
+.pill.paused::before{content:"\275A\00a0\275A\00a0";letter-spacing:-.1em}
+.msg-copy{order:2;margin-inline-start:auto;padding:.1rem .55rem;font-size:.75rem;min-block-size:28px}
+.msg-target{outline:3px solid var(--accent-text);outline-offset:2px;background:color-mix(in srgb,var(--primary) 12%,var(--surface))}
+.decision-card{display:grid;gap:.4rem;padding-block-start:.4rem;border-block-start:1px solid var(--border)}
+.decision-card .card-state{margin:0;font-weight:600}
+.decision-card .buttons{display:flex;flex-wrap:wrap;gap:.5rem}
+.decision-card .buttons button{min-block-size:44px}
+details.tech{margin-block-start:.4rem}
+/* FC-31.6f1 (D-126): the Technical details sit below a rule; long ids and digests wrap */
+.tech-rule{margin-block-start:.75rem;padding-block-start:.5rem;border-block-start:1px solid var(--border)}.tech-rule[hidden]{display:none}
+/* FC-31.6f2 (D-127): a line is compact: no raised block, no border (the high-contrast rule above does not bring one back), label and value on one line where they fit, wrapping where they do not */
+details.tech .item{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .6rem;padding:.2rem 0;border:0;border-radius:0;background:none;overflow-wrap:anywhere;min-inline-size:0}details.tech summary{cursor:pointer;min-block-size:44px;display:flex;align-items:center}
+/* The sticky dock (the Queued box and the message box) must never hide anything that can be acted on: the page and the thread leave room as tall as the dock really is (--dock-height, kept current by
+   dashboard.js through the style object, never an inline attribute), and whatever is scrolled into view stops above it. */
+#project-view{padding-block-end:var(--dock-height,0px)}
+.thread{scroll-padding-block-end:var(--dock-height,0px)}
+.project-controls button,.project-head .project-note,.project-meta #project-decisions,.msg,.decision-card,.decision-card .buttons button,.msg-copy{scroll-margin-block-end:calc(var(--dock-height,0px) + .75rem)}
+.newmsgs{position:absolute;inset-inline:0;inset-block-end:.75rem;display:flex;justify-content:center;pointer-events:none}
+.newmsgs button{pointer-events:auto;box-shadow:0 6px 18px var(--shadow)}
+.compose-area{position:sticky;inset-block-end:0;z-index:5;margin-block:1rem 0;padding-block-end:.25rem;background:var(--bg)}
+/* HO-WEB-10: on a window too short to hold the conversation and the box together the box is not stuck over the page: it sits after the conversation and covers nothing */
+@media (max-height:47.99rem){.compose-area{position:static}}
+/* FC-37.6c8 (option A): on a phone, a waiting question makes the dock too tall to float over the page, so while the answer strip shows the dock is not sticky; it sits
+   at the end of the page and covers nothing, and the room kept for it (--dock-height) goes to zero. Desktop, and a phone with no question, keep the sticky dock.
+   RC-DOCS-READER-2: a pending choice card (#project-choices) does the same, so the whole card stays above the box on a phone. */
+@media (max-width:39.99rem){#project-view:has(#answer-strip:not([hidden])){padding-block-end:0}#project-view:has(#answer-strip:not([hidden])) *{--dock-height:0px}#project-view:has(#answer-strip:not([hidden])) .compose-area{position:static}#project-view:has(#project-choices:not([hidden])){padding-block-end:0}#project-view:has(#project-choices:not([hidden])) *{--dock-height:0px}#project-view:has(#project-choices:not([hidden])) .compose-area{position:static}}
+/* RC-THREAD-SCROLL (issue 179): a project page is as tall as the window, so the conversation is its own scroll area.  The old rules only gave the project view a minimum height, so the column grew with
+   its messages, the conversation never overflowed (its wheel did nothing) and the page scrolled instead, with the sticky dock over the newest message.  While a project shows, the content column is
+   exactly one window tall (dvh, with vh as the fallback), the page's main part takes what the heads leave, the project view fills it, and the conversation takes what the project head and the dock
+   leave.  The conversation keeps a floor (12rem, 14rem on a phone): below that the page scrolls instead and the footer follows the project view.  A window that short cannot show the chrome, the head,
+   the conversation and the box together, so the dock then sits after the conversation (not stuck over it) and covers nothing. */
+.content:has(#project-view:not([hidden])){block-size:100vh;block-size:100dvh;min-block-size:0}
+.content:has(#project-view:not([hidden]))>main{flex:1 1 0;display:flex;flex-direction:column}
+#project-view:not([hidden]){flex:1 1 auto;min-block-size:0}
+#project-view:not([hidden])>.thread-panel{flex:1 1 0;min-block-size:12rem}
+#project-view:not([hidden]) .thread-panel>.thread-wrap,#project-view:not([hidden]) .thread{min-block-size:12rem}
+.thread{overscroll-behavior-y:contain}
+.thread-items>.msg:last-child{content-visibility:visible}      /* the newest message is always laid out whole, so scrolling to the end of the pane lands on its real bottom, not on a guessed height */
+@media (max-height:57.99rem){#project-view:not([hidden]) .compose-area{position:static}}
+@media (max-width:39.99rem){#project-view:not([hidden])>.thread-panel,#project-view:not([hidden]) .thread-panel>.thread-wrap,#project-view:not([hidden]) .thread{min-block-size:14rem}#project-view:not([hidden]) .compose-area{position:static}}
+.queued{border:1px solid var(--border);border-block-end:0;border-radius:var(--radius) var(--radius) 0 0;background:var(--surface)}
+/* FC-31.3 (D-091): the activity pill sits above the Queued box, built the same way (a header that stays put; the detail opens below it), and the + menu in the composer bar.  Tokens only; state is a word as well as a color. */
+.activity-box{border:1px solid var(--border);border-block-end:0;border-radius:var(--radius) var(--radius) 0 0;background:var(--surface)}
+.activity-box + .queued{border-radius:0}
+.activity-box + .queued .queued-toggle{border-radius:0}
+.activity-toggle .activity-blocked{color:var(--state-blocked);font-weight:700}
+.activity-toggle .activity-blocked::before{content:"\25B2\00a0"}
+.activity-detail{padding:0 .9rem .5rem;max-block-size:min(30vh,14rem);overflow-y:auto}
+.activity-filter{display:flex;align-items:center;gap:.5rem;margin-block-end:.4rem}
+.activity-filter select{min-inline-size:0;max-inline-size:100%}
+.activity-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+.activity-agent{padding:.5rem;border-radius:var(--radius-sm);background:var(--raised);min-inline-size:0}
+.activity-agent h3{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;margin:0 0 .25rem;font-size:.9375rem}
+.activity-agent h3 span{overflow-wrap:anywhere}
+.activity-task{margin:.25rem 0 0;color:var(--text);overflow-wrap:anywhere}
+.activity-task .quiet{display:block;font-size:.8125rem}
+.activity-events{margin:.25rem 0 0;padding-inline-start:1.1rem;font-size:.8125rem;color:var(--text-2);overflow-wrap:anywhere}
+.activity-empty{margin:0;font-size:.875rem}
+.plus-wrap{position:relative;flex:none}
+.plus-button{min-inline-size:44px;font-size:1.25rem;line-height:1;padding-inline:.7rem}
+.plus-menu{position:absolute;inset-inline-start:0;inset-block-end:calc(100% + .4rem);z-index:10;inline-size:min(22rem,calc(100vw - 2rem));max-block-size:min(50vh,22rem);overflow-y:auto;padding:.4rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--raised);box-shadow:0 6px 18px var(--shadow)}
+.plus-item{display:grid;gap:.1rem;margin:0}
+.plus-menu button[role=menuitem]{display:block;inline-size:100%;text-align:start;border:0;background:transparent;color:var(--text);font-weight:600}
+.plus-menu button[role=menuitem]:hover:not([aria-disabled=true]){background:color-mix(in srgb,var(--primary) 15%,var(--raised))}
+.plus-menu button[role=menuitem]:focus-visible{outline:3px solid var(--accent-text);outline-offset:-3px}
+.plus-menu button[role=menuitem][aria-disabled=true]{color:var(--text-2);cursor:default}
+.plus-reason{margin:0;padding:0 .7rem .4rem;font-size:.8125rem;overflow-wrap:anywhere}
+.plus-skills{margin:0;padding:0 0 .25rem .75rem}
+.plus-skills .plus-reason{padding-block-end:.2rem}
+.queued-toggle{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .75rem;inline-size:100%;padding:.4rem .9rem;border:0;border-radius:var(--radius) var(--radius) 0 0;background:transparent;color:var(--text);font-weight:600;text-align:start}
+.queued-toggle:hover:not([disabled]){background:var(--raised)}
+.queued-toggle[disabled]{opacity:1;cursor:default;color:var(--text-2)}
+.queued-toggle:focus-visible{outline:3px solid var(--accent-text);outline-offset:-3px}
+.queued-toggle .quiet{font-weight:400}
+.queued-list{list-style:none;margin:0;padding:0 .9rem .5rem;max-block-size:min(20vh,8rem);overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+.queued-item{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem;border-radius:var(--radius-sm);background:var(--raised);min-inline-size:0}
+.queued-pos{flex:none;min-inline-size:1.5rem;font-weight:700;color:var(--text)}
+.queued-main{flex:1 1 0;min-inline-size:0;display:flex;flex-direction:column;align-items:flex-start;gap:.25rem}
+.queued-text{align-self:stretch;margin:0;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.queued-text.clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.queued-meta{margin:0;font-size:.8125rem}
+.queued-problem{margin:0;font-size:.8125rem}
+.composer{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;padding:.75rem .9rem;border:1px solid var(--border);border-radius:0 0 var(--radius) var(--radius);background:var(--surface)}
+.composer textarea{resize:vertical;min-block-size:5rem;max-block-size:40vh}
+.composer p{margin:0}
+.composer-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
+.composer-bar .quiet{flex:1 1 auto;font-size:.8125rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--text-2);font-weight:500}
+.seg button[aria-pressed=true]{background:color-mix(in srgb,var(--primary) 20%,var(--surface));color:var(--accent-text);font-weight:700}
+.seg button[aria-pressed=true]::before{content:"\2713\00a0"}
+.seg button:focus-visible{outline:3px solid var(--accent-text);outline-offset:-3px}
+.mode-wrap .seg button:first-child{border-inline-end:1px solid var(--line)}      /* ECO-D-560 item 5: a one-pixel divider (on the first half's end edge; a guard test forbids any left edge), so the unpressed half reads as the other half of the same bordered control */
+.answer-strip{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;min-inline-size:0;max-inline-size:100%;contain:inline-size;padding:.5rem .65rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--raised)}      /* (FC-33.4 R8: the strip takes the width the composer has and adds none: its own content size is not counted) */
+.answer-strip p{margin:0;min-inline-size:0;overflow-wrap:anywhere}
+.answer-line{font-weight:600;color:var(--text)}
+.answer-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;min-inline-size:0}
+.answer-tools select{inline-size:auto;flex:1 1 12rem;min-inline-size:0;max-inline-size:100%}
+.answer-tools button{flex:0 1 auto;min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+.composer-bar #msg-send{margin-inline-start:auto}
+.composer-bar .plus-wrap{order:-1}
+/* RC-COMPOSER: the information icon sits directly above the count in a small group. From 40rem up it is laid over the free space above the count (the count does not move); on a phone it is in flow above the count. */
+.composer-bar .count-group{position:relative;flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;min-inline-size:0}
+.composer-bar .count-group:has(>.info-toggle:not([hidden])){align-self:stretch;justify-content:flex-end}
+.composer-bar .count-group:has(>.info-toggle:not([hidden]))>.quiet{flex:none}      /* ECO-D-540: with the icon the group is as tall as the switch row; the count sits on its bottom edge (the switch's bottom) and the icon is centred in the space above the count, from the switch's top, its glyph on the count's left edge */
+button.info-toggle[hidden]{display:none}
+.composer-bar .count-group .info-toggle{position:relative;flex:1 1 auto;display:flex;align-items:flex-end;justify-content:flex-start;margin-block:0;margin-inline-start:-1px;inline-size:20px;block-size:auto;min-inline-size:20px;min-block-size:20px;padding:1px;border-radius:10px}      /* ECO-D-560 item 4: one rule at every width. The box grows to fill the space above the count, so its top is the switch's top and it touches the count; the glyph sits on the bottom of the box, directly above the count */
+.composer-bar .count-group .info-toggle::before{content:"";position:absolute;inset:-2px}      /* the target stays 24 px though the icon is 20 */
+@media (pointer:coarse){
+  .composer-bar .count-group .info-toggle::before{inset:auto;inset-block-start:0;inset-inline-start:-5px;inline-size:44px;block-size:44px}      /* touch: the 44 px target hangs from the top of the box, so the box itself stays as tall as the space above the count */
+}
+/* RC-COMPOSER: the explanation is a full-width row of its own in the bar, under the switch row. ECO-D-560 item 6: it runs from the + button's left edge to Send's right edge at every width (no inset on either side). */
+.composer-bar #mode-help{flex:1 1 100%;order:5;margin-block:0;margin-inline:0;max-inline-size:none;min-inline-size:0}
+/* RC-COMPOSER: the two buttons show from 40rem up; below that one native select does the same job (keyboard and screen reader ready, and it cannot squeeze or overlap). */
+#mode-select{display:none;inline-size:auto;min-inline-size:8rem;flex:none}
+@media (max-width:39.99rem){
+  .thread{min-block-size:14rem;padding:.6rem}
+  .msg{max-inline-size:94%}
+  .composer{padding:.6rem}
+  .composer textarea{min-block-size:3.5rem;block-size:3.5rem}
+  .composer textarea:focus{block-size:6rem}      /* two rows until it is used (FC-31.2: the dock stays small on a phone) */
+  .composer-bar{flex-wrap:wrap;gap:.4rem}      /* RC-COMPOSER: controls wrap as whole controls; the count takes the free space and Send sits at the right end after it, so they share a row when the switch fills row one */
+  .composer-bar #msg-send{flex:none;order:4}
+  .composer-bar .quiet{flex:1 1 auto;order:3;min-inline-size:0;font-size:.75rem;white-space:nowrap}
+  .seg button{flex:none;white-space:nowrap}
+  #msg-hint,#composer-note:empty{font-size:.75rem}
+  .answer-strip{padding:.4rem .5rem}
+  .answer-tools{gap:.3rem}
+  .answer-tools button{padding-inline:.6rem}      /* RC-COMPOSER: "Send as a new instruction instead" fits one line at 360 px */
+  .composer-bar #msg-send{min-inline-size:5.5rem;white-space:nowrap}      /* RC-COMPOSER: the label stays on one line ("Answer" and "Choose above" too); Send wraps whole to the next row when it does not fit */
+  .queued-list{max-block-size:5.5rem}
+  .queued-item{flex-wrap:wrap}
+  .mode-wrap .seg,.mode-wrap .seg button{display:none}
+  .mode-wrap #mode-select{display:block}
+  .composer-bar .mode-wrap{flex:none}      /* ECO-D-560 item 4: the select takes only its own width, so the icon and count column sits beside it in row one */
+  .composer-bar #mode-select{min-inline-size:0}
+  .composer-bar .count-group{display:contents}      /* no icon (nothing running): the count and Send are items of the bar */
+  .composer-bar .count-group:has(>.info-toggle:not([hidden])){display:flex}      /* with the icon: a real column (icon above count) as tall as the select, so the pair keeps the one rule of the wider layouts and the explanation never separates them */
+  .composer-bar #mode-help{order:2}      /* on a phone the explanation has its own row above Send, the full width of the bar */
+}
+@media (prefers-contrast:more),(forced-colors:active){.msg,.queued,.activity-box,.plus-menu,.composer,.thread,.answer-strip{border:1px solid currentColor}.seg button[aria-pressed=true]{border:2px solid currentColor}}
+/* FC-32.1a (D-092): a project row in the sidebar is the link and a "more" button; the button opens a menu of what the person's role allows, and a project of several members says "Shared".  Archived projects sit under a
+   collapsed heading, recently deleted ones under another.  The sharing and confirming window is an ordinary sheet at the top of the page.  Tokens only. */
+.proj-row{position:relative;display:flex;align-items:center;gap:.25rem;margin-block-end:.25rem}
+.nav .proj-row a.proj{flex:1 1 auto;min-inline-size:0;margin-block-end:0}
+.proj-shared{flex:none;padding:.05rem .45rem;border:1px solid var(--line);border-radius:999px;font-size:.6875rem;font-weight:600;color:var(--text-2)}
+button.proj-menu{flex:none;display:inline-flex;align-items:center;justify-content:center;min-inline-size:44px;padding:.4rem;border-color:transparent;background:transparent;color:var(--text-2);font-size:1.125rem;line-height:1}
+.limit-line{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+button.proj-menu:hover,button.proj-menu[aria-expanded=true]{background:var(--raised);border-color:transparent;color:var(--text)}
+.proj-popup{position:absolute;inset-inline-end:.25rem;inset-block-start:100%;z-index:60;display:flex;flex-direction:column;min-inline-size:11rem;padding:.25rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--raised);box-shadow:0 8px 24px color-mix(in srgb,var(--bg) 60%,transparent)}
+.proj-popup button{justify-content:flex-start;text-align:start;border-color:transparent;background:transparent;color:var(--text);font-weight:500}
+.proj-popup button:hover,.proj-popup button:focus-visible{background:var(--surface);border-color:transparent}
+.proj-popup button.danger{color:var(--bad-text)}
+.proj-rename{display:flex;flex:1 1 auto;flex-wrap:wrap;gap:.25rem;padding:.25rem .5rem}
+.proj-rename input{flex:1 1 8rem;min-inline-size:0}
+.proj-rename .buttons{display:flex;gap:.25rem}
+.proj-group{margin-block:.25rem}
+.proj-group>summary{min-block-size:44px;display:flex;align-items:center;padding:.4rem 1rem;color:var(--text-2);font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.proj-deleted{padding:.25rem .5rem .5rem 1.25rem;font-size:.8125rem;color:var(--text-2)}
+.proj-deleted .proj-row{flex-wrap:wrap}
+.proj-deleted p{margin:0;flex:1 1 auto;min-inline-size:0;overflow-wrap:anywhere}
+.proj-sheet[hidden]{display:none}
+.proj-sheet .member-list{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
+.proj-sheet .member-list li{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem;border-radius:var(--radius-sm);background:var(--raised)}
+.proj-sheet .member-list .who-name{flex:1 1 10rem;min-inline-size:0;overflow-wrap:anywhere;color:var(--text);font-weight:600}
+.proj-sheet select{inline-size:auto;min-inline-size:9rem}
+.proj-sheet .add-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.5rem}
+.proj-sheet .add-row .stack{flex:1 1 12rem}
+.proj-sheet .proj-end-offer{display:grid;gap:.6rem;margin-block-start:.75rem;padding-block-start:.75rem;border-block-start:1px solid var(--border)}
+.proj-sheet .proj-end-offer p{margin:0;overflow-wrap:anywhere}
+.proj-sheet .proj-end-offer>button{justify-self:start;min-block-size:44px}
+.proj-sheet:focus-visible,.proj-sheet h3:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+@media (max-width:39.99rem){.proj-popup{inset-inline-end:0;inline-size:100%}.proj-sheet .member-list li{flex-direction:column;align-items:stretch}.proj-sheet select{inline-size:100%}}
+@media (max-width:39.99rem){.proj-sheet .proj-end-offer>button{inline-size:100%;justify-self:stretch}}
+@media (prefers-contrast:more),(forced-colors:active){.proj-popup,.proj-shared{border:2px solid currentColor}}
+/* FC-32.1b (D-093): a person's own folders in the sidebar.  A folder is a collapsible section with a "more" button of its own beside its heading; "New folder" follows the live projects.  Tokens only. */
+.proj-folder{position:relative}
+.proj-folder>.proj-menu{position:absolute;inset-block-start:0;inset-inline-end:0;min-block-size:44px}
+.proj-folder>.proj-group>summary{padding-inline-end:3.25rem}
+.proj-folder .proj-popup{inset-inline-end:.25rem;inset-block-start:2.75rem}
+button.proj-new-folder{display:block;inline-size:calc(100% - 1rem);margin:.25rem .5rem;min-block-size:44px;text-align:start}
+.proj-sheet .member-list button{inline-size:100%;justify-content:flex-start;text-align:start}
+@media (prefers-contrast:more),(forced-colors:active){.proj-folder .proj-popup,button.proj-new-folder{border:2px solid currentColor}}
+
+/* FC-32.2: the directories agents of a project may read (a list in the header; the sheet that stops sharing one is the shared action sheet) */
+.project-dirs{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.project-dirs .queued-toggle{border-radius:var(--radius)}
+.dirs-detail{display:grid;gap:.5rem;padding:.25rem .9rem .75rem}
+.dirs-item{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;padding:.4rem .6rem;border:1px solid var(--border);border-radius:var(--radius)}
+.dirs-item .dirs-path{overflow-wrap:anywhere;font-weight:600;color:var(--text)}
+.dirs-item button{min-block-size:44px}
+.dirs-item .quiet{flex:1 1 100%}
+/* FC-32.1d: the "Your projects" heading is a button that collapses and expands the whole list.  While it is collapsed a badge counts the projects with decisions waiting.  Tokens only; the arrow does not turn under reduced motion. */
+.nav-projects>.group-label{padding:.25rem 0 0}
+button.projects-toggle{display:flex;align-items:center;gap:.5rem;inline-size:100%;min-inline-size:0;padding:.4rem 1rem;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-2);font:inherit;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-align:start;text-transform:uppercase}
+button.projects-toggle:hover{background:var(--raised);color:var(--text)}
+button.projects-toggle:focus-visible{outline:3px solid var(--accent-text);outline-offset:-3px}
+.projects-name{flex:1 1 auto;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.projects-badge{flex:none}
+.projects-badge[hidden],#nav-project-list[hidden]{display:none}
+@media (prefers-contrast:more),(forced-colors:active){button.projects-toggle{border:1px solid currentColor}}
+
+/* FC-32.3: files and pictures in a message: the chips under the message box, the same list in the thread and in the Queued box */
+.msg-files{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.msg-files[hidden]{display:none}
+.msg-file{display:grid;gap:.2rem;padding:.4rem .6rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--raised);overflow-wrap:anywhere;min-inline-size:0}
+.msg-file .buttons{margin:0}
+.msg-file .doc-findings{color:var(--warn-text)}
+.msg-file label.radio{text-transform:none;letter-spacing:0;font-size:.9375rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:.4rem}
+ul.msg-files.plain{padding-inline-start:0;margin-block-start:.35rem}
+.msg .msg-files .msg-file{background:transparent}
+@media (max-width:480px){.msg-file{padding:.35rem .5rem}.msg-file .buttons button{min-block-size:2.5rem}}
+
+/* FC-31.5 (D-108): the Work start view is the "New project" chat screen: the headline, three ideas, the two collapsed lists, and the same message box a project has, docked at the bottom.  Tokens only; a state is a word as well as a mark.
+   The composer is the project's own (it is moved into the dock by the script), so its look is shared; here it only gets the start view's frame. */
+.composer-box{display:contents}      /* in a project the wrapper adds nothing */
+.start-new{display:flex;flex-direction:column;min-block-size:calc(100vh - 27rem);min-inline-size:0}
+.start-hero{display:grid;justify-items:center;gap:.5rem;padding-block:clamp(.25rem,2vh,1.5rem) .5rem;text-align:center;min-inline-size:0}
+.start-hero .greeting{margin-block:0;max-inline-size:100%}
+.start-lead-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.15rem .35rem;min-inline-size:0;max-inline-size:100%}
+.start-lead{margin:0;min-inline-size:0;overflow-wrap:anywhere;color:var(--text-2)}
+.start-hero .info-text{max-inline-size:40rem;text-align:start}
+.start-hero .notice{max-inline-size:40rem;text-align:start}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;min-inline-size:0;max-inline-size:100%;margin-block-start:.25rem}
+.chips button{min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;font-weight:500}
+.start-card{margin-block:.35rem;padding:.15rem .5rem}
+.start-card .card-body{padding-block-end:.5rem}
+.start-card .card-toggle .card-summary{flex:1 1 8rem}
+#start-new>#action-status:empty{display:none}
+.start-dock{margin-block:auto 0;padding-block:.75rem .25rem;border-block-start:1px solid var(--border)}
+.start-dock>*{max-inline-size:51rem;margin-inline:auto}
+.start-dock .composer{border:0;background:transparent;padding:0;grid-template-columns:minmax(0,1fr);min-inline-size:0}
+.start-dock .composer-box{display:grid;grid-template-columns:minmax(0,1fr);min-inline-size:0;gap:.5rem;padding:.6rem .75rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.start-dock .composer-box:focus-within{border-color:var(--primary);outline:3px solid var(--accent-text);outline-offset:2px}      /* the box's own focus ring (the text area draws none inside it) */
+.start-dock .composer textarea{inline-size:100%;min-inline-size:0;border-color:transparent;background:transparent;min-block-size:3.5rem;resize:none}
+.start-dock .composer textarea:focus-visible{outline:none}
+.start-dock .composer-bar #msg-send{margin-inline-start:auto}
+.start-dock .composer-bar .count-group{display:contents}      /* RC-COMPOSER: the start page has no switch and no icon, so the count sits in the bar as before */
+.start-options{margin-block:.25rem 0}
+.start-options summary{min-block-size:40px;flex-wrap:wrap;gap:.15rem .5rem}
+.start-options-body{max-block-size:min(32vh,17rem);overflow-y:auto;padding-block-end:.5rem;min-inline-size:0;max-inline-size:100%}
+.start-options-body select{max-inline-size:min(100%,26rem);min-inline-size:0;text-overflow:ellipsis}
+.start-options-body input[type=text],#work-folder-result,.start-options summary .quiet{min-inline-size:0;max-inline-size:min(100%,40rem);overflow-wrap:anywhere}      /* FC-37.13c3: a long path or file name wraps inside the panel */
+.start-dock .warning{margin:.25rem 0 0}
+#start-view :is(.card-toggle,.request-card button,.request-card a,.buttons button,.item button,.item a,select){scroll-margin-block-end:calc(var(--dock-height,0px) + .75rem)}
+@media (max-width:39.99rem){
+  .start-dock{position:static}      /* on a phone the page reads in order (headline, ideas, the two lines, the box); a docked box would lie over the headline */
+  .start-new{min-block-size:calc(100vh - 20rem)}
+  .start-hero .greeting{font-size:1.5rem}
+  .start-dock .composer-box{padding:.5rem}
+  .start-dock .composer-bar{flex-wrap:wrap}
+  .start-dock .composer-bar #msg-send{flex:none;min-inline-size:5.5rem;white-space:nowrap;overflow-wrap:normal}      /* "Send" stays one word on one line */
+  .start-dock #msg-count{position:absolute;inline-size:1px;block-size:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}      /* the count is still read aloud; on a phone the row has no room for it */
+}
+@media (max-height:34rem){.start-dock{position:static}}      /* a short screen (a phone held sideways) has no room to keep the box docked over the page */
+@media (prefers-contrast:more),(forced-colors:active){.start-dock .composer-box{border:1px solid currentColor}}
+
+/* FC-37.6a (D-111): a confirmation sheet is a modal dialog, as in the approved prototype (a dimmed backdrop over the page and a centred panel, at most 520 px wide, scrolling inside).  The shell's modal helper
+   (shell.js) sets aria-modal on the open sheet and data-sheet="open" on the body; everything else here is look.  The page behind is dimmed by the backdrop and inert; the safety bar, which is the one part
+   that stays live, is above the backdrop and the sheet keeps clear of it.  On a wide screen (900 px and up) the bar is the page's own sticky bar.  Under 900 px the bar scrolls with the page, so while a
+   sheet is open its controls (not its state, mode and health lines) are pinned as an opaque strip at the top of the screen, whatever the scroll position, and the sheet sits below the strip (8rem at a
+   phone's width, where the widest set, Pause, Drain and Emergency stop, takes two rows; 5.5rem from 640 px, where one row does); a person who sees no control gets no strip.  The page behind does not
+   scroll while a sheet is open (its scrollbar space is kept, so nothing shifts).  Colours are the product's tokens, including the warning border. */
+body[data-sheet=open]{overflow:hidden}
+html:has(body[data-sheet=open]){scrollbar-gutter:stable}
+body[data-sheet=open]::before{content:"";position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 72%,transparent)}
+body .sheet[aria-modal="true"]{position:fixed;inset-block:7rem 1.5rem;inset-inline:0;z-index:85;box-sizing:border-box;inline-size:min(100% - 2rem,32.5rem);max-inline-size:none;block-size:fit-content;max-block-size:calc(100vh - 8.5rem);margin:auto;padding:1.5rem;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 40px color-mix(in srgb,var(--bg) 70%,transparent)}
+body .sheet[aria-modal="true"] .buttons{justify-content:flex-end;margin-block-start:1.25rem}
+/* The decision window (Review page): a three-row grid.  The title and intro, then the summary (the only part that scrolls), then the field, the error line and the buttons, which stay in view. */
+body #action-sheet[aria-modal="true"]:has(>.sheet-foot){display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.75rem;overflow:visible}
+#action-sheet>.sheet-head,#action-sheet>.sheet-foot{min-inline-size:0}
+#action-sheet>#sheet-body{min-block-size:0;overflow-y:auto;overscroll-behavior:contain;padding:.25rem}
+#action-sheet>.sheet-foot{display:grid;gap:.5rem;align-content:start}
+#action-sheet .sheet-more{margin-block-start:.25rem}
+#action-sheet .sheet-more>summary{cursor:pointer;min-block-size:44px;display:flex;align-items:center;font-weight:600}
+#action-sheet .sheet-more>.collection{margin-block-start:.5rem}
+body .sheet[aria-modal="true"] .stack{max-inline-size:none}
+body #action-sheet[aria-modal="true"],body #admin-sheet[aria-modal="true"]{inline-size:min(100% - 2rem,42rem)}      /* (the sheets whose real content is long: the changed-files, checks and diff of an approval, and the preview of an administrator's change) */
+@media (forced-colors:active){body[data-sheet=open]::before{forced-color-adjust:none}}
+@media (min-width:56.25rem){body[data-sheet=open] .topbar{position:sticky;z-index:90;background:transparent}}
+@media (min-width:56.25rem){body .sheet[aria-modal="true"]{inset-block-start:var(--sheet-top,12rem);max-block-size:calc(100vh - var(--sheet-top,12rem) - 1.5rem)}}      /* (the bar wraps to as much as 11 rem on a narrow desktop window; the shell measures it) */
+@media (max-width:56.24rem){
+body[data-sheet=open] .bar-buttons{position:fixed;inset-block-start:0;inset-inline:0;z-index:90;box-sizing:border-box;padding:.5rem .75rem;background:var(--surface);border-block-end:1px solid var(--border)}
+body[data-sheet=open] .bar-buttons:not(:has(button:not([hidden]))){display:none}
+body .sheet[aria-modal="true"]{inset-block:5.5rem 1rem;max-block-size:calc(100vh - 6.5rem)}
+}
+@media (max-width:39.99rem){
+body .sheet[aria-modal="true"],body #action-sheet[aria-modal="true"],body #admin-sheet[aria-modal="true"]{inline-size:calc(100% - 1rem);padding:1rem;inset-block-start:8rem;max-block-size:calc(100vh - 9rem)}
+}
+/* FC-37.6c1 (D-113): the line a page shows when scripting is off (it appears nowhere else) */
+.noscript-line{position:relative;z-index:100;margin:0;padding:.75rem 1rem;color:var(--warn-text);background:var(--warn-bg);border-block-end:1px solid var(--warn);font-weight:600}
+/* FC-37.6c2 (D-113): while the credential is refused (shell.js sets data-refused on the page root, only after a person was seen on this load), what was drawn for that person is veiled, not removed; the token form and the status lines stay */
+html[data-refused] main[data-personal]>:not(#token-panel):not([role="status"]){display:none}
+/* FC-37.12: every dropdown shows the same arrow, at the start of its row, pointing at the words when closed and down when open.  Drawn here once; it is decoration, so nothing is added for a screen reader. */
+summary{display:flex;align-items:center;gap:.6rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+button.fold-toggle{display:inline-flex;align-items:center;gap:.5rem}
+:is(summary,button.card-toggle,button.projects-toggle,.queued-toggle:not([disabled]),button.fold-toggle)::before{content:"";flex:none;align-self:center;box-sizing:border-box;inline-size:.5rem;block-size:.5rem;margin-inline-end:.15rem;border-inline-end:2px solid currentColor;border-block-end:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+:is(details[open]>summary,button[aria-expanded=true].card-toggle,button[aria-expanded=true].projects-toggle,.queued-toggle[aria-expanded=true]:not([disabled]),button[aria-expanded=true].fold-toggle)::before{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){:is(summary,button.card-toggle,button.projects-toggle,.queued-toggle,button.fold-toggle)::before{transition:none}}
+
+/* FC-31.6a: the four count cards at the top of Status: a row of four at wide widths, one column at phone width; existing tokens only. */
+.count-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:0 0 1rem}
+.count-card{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"icon label" "num num" "act act";gap:.35rem .6rem;align-items:center;min-inline-size:0;padding:1rem;border-radius:var(--radius);background:var(--surface);color:var(--text);text-decoration:none;border:1px solid var(--border)}
+.count-card:hover,.count-card:focus-visible{border-color:var(--accent-text)}
+.count-icon{grid-area:icon;color:var(--text-2)}.count-card-label{grid-area:label;font-size:.875rem;font-weight:600;color:var(--text-2)}
+.count-card-number{grid-area:num;font-size:2rem;font-weight:600;line-height:1.1;overflow-wrap:anywhere}.count-card-action{grid-area:act;font-size:.875rem;color:var(--accent-text);text-decoration:none}
+.count-card:hover .count-card-action,.count-card:focus-visible .count-card-action{text-decoration:underline}
+/* FC-31.6d (D-120): the Health row, three cards (Controller, Workers, Models), each a pill and a sentence; one column on a phone */
+.health-cards{margin:0 0 1rem}.health-cards h2{margin:0 0 .5rem;font-size:1.125rem}
+.health-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.health-card{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;min-inline-size:0;padding:1.25rem;border-radius:var(--radius);background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.health-card-head,.pill-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.health-card h3{margin:0;font-size:1.125rem;font-weight:700;color:var(--text);min-inline-size:0;overflow-wrap:anywhere}.health-card-text{margin:0;color:var(--text-2);overflow-wrap:anywhere}.health-card-link{align-self:flex-start;font-size:.875rem;color:var(--accent-text)}
+.pill-icon:empty{display:none}
+.pills{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.5rem;min-width:0;max-width:100%}
+.pills .pill{white-space:normal;overflow-wrap:anywhere;max-width:100%;border-radius:.75rem}
+.health-others{margin:.75rem 0 0;overflow-wrap:anywhere}
+.health-others button{min-block-size:2.25rem;padding:.35rem .8rem;font-size:.875rem}
+@media (max-width:560px){.health-grid{grid-template-columns:1fr}}
+@media (prefers-contrast:more),(forced-colors:active){.health-card{border-color:currentColor}}
+@media (max-width:900px){.count-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.count-cards{grid-template-columns:1fr}}
+@media (prefers-contrast:more),(forced-colors:active){.count-card{border-color:currentColor}}
+.masthead #map-state:empty,.masthead #state:empty,.masthead #docs-state:empty{position:absolute;inline-size:1px;block-size:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}   /* FC-31.6e1: an empty status line takes no height and no grid gap, and stays a live region */
+/* FC-31.7b: the decision card is a radio group.  Whole rows are targets of at least 44 px; nothing is chosen for the person. */
+.decision-card[data-form]{gap:.7rem;padding:.9rem 1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.decision-card .card-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
+.decision-card .card-title{font-size:1rem}
+.decision-card .card-options{display:grid;gap:.6rem;margin:0;padding:0;border:0;min-inline-size:0}
+.decision-card .card-prompt{padding:0;margin-block-end:.2rem;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere}
+.decision-card .card-blocks,.decision-card .card-note,.decision-card .card-why{margin:0}
+.decision-card .card-option{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .7rem;align-items:start;min-block-size:44px;padding:.65rem .8rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);cursor:pointer}
+.decision-card .card-option input{margin:.2rem 0 0;inline-size:1.1rem;block-size:1.1rem;accent-color:var(--primary)}
+.decision-card .card-option.selected{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,var(--surface))}
+.decision-card .card-option:focus-within{outline:2px solid var(--accent-text);outline-offset:2px}
+.decision-card .card-option[aria-disabled=true]{cursor:not-allowed;opacity:.8}
+.decision-card .opt-body{display:grid;gap:.2rem;min-inline-size:0}
+.decision-card .opt-head{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}
+.decision-card .opt-label{font-weight:600;overflow-wrap:anywhere}
+.decision-card .opt-desc{color:var(--text-2);overflow-wrap:anywhere}
+.decision-card .card-text{display:grid;gap:.3rem}
+.decision-card .card-text[hidden]{display:none}
+.decision-card .card-text textarea{inline-size:100%;box-sizing:border-box}
+.decision-card .card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.decision-card .card-actions button{min-block-size:44px}
+.decision-card .card-error{margin:0;color:var(--bad-text)}
+@media (max-width:39.99rem){.decision-card .card-actions button{flex:1 1 100%}}
+.msg-decision:has(.decision-card[data-form]){align-self:stretch;max-inline-size:100%}
+/* RC-ANSWER-IN-THREAD (issue 182): the plan above the options of a plan card; a long list shows five rows and a button for the rest */
+.decision-card .plan-block{display:grid;gap:.45rem;min-inline-size:0;padding:.7rem .8rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--raised)}
+.decision-card .plan-title{color:var(--text)}
+.decision-card .plan-line,.decision-card .plan-note,.decision-card .plan-part>.plan-label{margin:0;overflow-wrap:anywhere}
+.decision-card .plan-label{font-weight:600;color:var(--text)}
+.decision-card .plan-part{display:grid;gap:.25rem;min-inline-size:0}
+.decision-card .plan-list{margin:0;padding-inline-start:1.3rem;display:grid;gap:.3rem}
+.decision-card .plan-list li{overflow-wrap:anywhere}
+.decision-card .plan-list li[hidden]{display:none}
+.decision-card .plan-task-title{font-weight:600;color:var(--text)}
+.decision-card .plan-more{justify-self:start;min-block-size:44px}
+@media (max-width:39.99rem){.decision-card[data-form]{padding:.7rem}.decision-card .card-option{gap:.2rem .55rem;padding:.55rem .6rem}}
+/* FC-31.7d (C4.1): the working icon (decorative) and the waiting pill at the right end; the icon turns only when the reader has not asked for less motion. */
+.activity-toggle .activity-icon{display:inline-block;flex:none;inline-size:.8rem;block-size:.8rem;margin-inline-end:.4rem;vertical-align:-.1rem;box-sizing:border-box;border:2px solid var(--border);border-block-start-color:var(--accent-text);border-radius:50%}
+.activity-toggle .activity-newest{font-weight:400}
+.activity-toggle .activity-waiting{margin-inline-start:auto}
+.activity-toggle .activity-waiting:empty{display:none}
+@media (prefers-reduced-motion:no-preference){.activity-toggle .activity-icon{animation:activity-spin 1.2s linear infinite}@keyframes activity-spin{to{transform:rotate(360deg)}}}
+/* FC-31.8b: the Review list page (/review): one card per request waiting for review, the title and the pills on one row that wraps under the title on a phone. */
+.review-cards{display:grid;gap:1rem}
+.review-card{display:grid;gap:.6rem;min-inline-size:0}
+.review-card-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.5rem 1rem}
+.review-card-titles{flex:1 1 14rem;min-inline-size:0}
+.review-card-title{margin:0;font-size:1.05rem;overflow-wrap:anywhere}
+.review-card-project{margin:.15rem 0 0;overflow-wrap:anywhere}
+.review-section{display:grid;gap:.15rem}
+.review-label{font-size:.8rem;font-weight:600;color:var(--text-2)}
+.review-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-block-size:14rem;overflow:auto}
+.review-tech>summary{cursor:pointer;min-block-size:44px;display:flex;align-items:center;font-weight:600;color:var(--text-2)}
+.review-tech .collection{margin-block-start:.5rem}
+.review-empty{display:grid;gap:.75rem;justify-items:start}
+.review-empty .empty{inline-size:100%;box-sizing:border-box}
+/* FC-31.9b (FC-31.9 D2, D3, D10): the Admin page's tabs, in the same quiet look as the card headers: an underline marks the chosen tab, a count badge says how many of its cards need you. */
+.admin-tabs{display:flex;flex-wrap:wrap;gap:0 .25rem;margin-block:1rem;border-block-end:1px solid var(--border)}
+.admin-tabs .admin-tab{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .9rem;margin-block-end:-1px;border:0;border-block-end:2px solid transparent;border-radius:0;background:transparent;color:var(--text-2);font-weight:500}
+.admin-tabs .admin-tab:hover{background:transparent;color:var(--text)}
+.admin-tabs .admin-tab[aria-selected=true]{color:var(--accent-text);border-block-end-color:var(--accent-text)}
+.admin-tabs .admin-tab:focus-visible{outline:3px solid var(--accent-text);outline-offset:-3px}
+.admin-tab-badge{padding-block:.05rem}
+@media (forced-colors:active){.admin-tabs .admin-tab[aria-selected=true]{border-block-end-color:Highlight;text-decoration:underline}}
+@media (min-width:56.25rem){.admin-tabs,.admin-tabpanel>.card{scroll-margin-block-start:2rem}}   /* where the bar is sticky (900 px and up) it is taller than the page's scroll-padding (7rem); the page script also measures it (clearStickyBar) because its text wraps on a narrower window */
+
+/* FC-31.9g2-r3: the dock is compact. The two toggle rows are slimmer on a fine pointer (a coarse pointer keeps the 44px target), a waiting question and its controls share a row where there is room (the question
+   truncates with an ellipsis; its full text is the title and is still read through aria-describedby), and the steer reason and the Enter hint share one wrapping row. Nothing is removed. */
+.composer-notes{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .75rem;min-inline-size:0}
+.composer-notes p{min-inline-size:0;overflow-wrap:anywhere}
+.composer-notes .info-text{flex:1 1 100%}
+.mode-wrap{display:inline-flex;align-items:center;gap:.25rem;flex:none}
+.mode-wrap[hidden]{display:none}
+@media not (pointer:coarse){.compose-area .queued-toggle{min-block-size:32px;padding-block:.15rem}}
+@media (min-width:56.25rem){
+  .answer-strip{grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;column-gap:.75rem}
+  .answer-strip .answer-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .answer-strip #answer-note{grid-column:1/-1}
+  .answer-strip .answer-tools{flex-wrap:nowrap}
+  .answer-strip .answer-tools select{flex:0 1 16rem}
+  .answer-strip .answer-tools button{white-space:nowrap}
+}
+/* FC-PX-9 W3: a part of an environment (Environments page): its state colour on the left edge, as on the Status page */
+
+#add-project-plan fieldset.choice,#add-project-plan fieldset.choice>*{min-inline-size:0;max-inline-size:100%}#add-project-plan pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:.5rem;background:var(--code-bg);border-radius:var(--radius-sm)}#add-project-plan fieldset.choice p{margin:0;overflow-wrap:anywhere}   /* PX1h-3b-iii: the two options fit a 360 px screen */
+
+/* L-WEB-a: the page does not shift when its scrollbar appears, the project list keeps its height while it loads, and a short window gets tighter sidebar items so the menu does not scroll (a touch screen keeps the 44 px targets). */
+html{scrollbar-gutter:stable}
+#nav-project-list{min-block-size:2.5rem}
+.bar-state,.bar-mode{min-block-size:1.4em}
+@media (max-height:46rem) and (pointer:fine){.brand{padding-block:.75rem}.nav a{min-block-size:34px;padding-block:.3rem;margin-block-end:.1rem}}
+@media (pointer:coarse){.msg-copy,.msg-file button,.start-options summary{min-block-size:44px}}
+.emergency-note{margin-block-start:.75rem}.emergency-note summary{min-block-size:44px;display:flex;align-items:center;cursor:pointer}
+#env-message,#queue-words,#draft-error,#edit-error,#confirm-error,#queue-error,.env-id{overflow-wrap:anywhere;min-inline-size:0}
+#env-list>p.quiet{padding-inline:.75rem}
+
+/* ECO-D-567: an orange glow and a faint grid behind the page, the sign-in screen and empty boxes. Nothing else changes. */
+:root{--glow-1:rgb(247 148 29 / .10);--glow-2:rgb(247 148 29 / .16);--glow-map:rgb(247 148 29 / .07);--grid-line:rgb(255 255 255 / .035)}
+.content{background:radial-gradient(60rem 22rem at 18% -6rem,var(--glow-1),transparent 70%) no-repeat}
+body.bare .content{background:none}
+.signin-wrap{position:relative;isolation:isolate}
+.signin-wrap::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(42rem 26rem at 50% 0,var(--glow-2),transparent 70%),
+             linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0 / 64px 64px,
+             linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0 / 64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 30%,black 35%,transparent 85%);mask-image:radial-gradient(ellipse 75% 65% at 50% 30%,black 35%,transparent 85%)}
+.empty{position:relative;isolation:isolate}
+.empty::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:var(--radius-sm);
+  background:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0 / 32px 32px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0 / 32px 32px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 120% at 0 50%,black 20%,transparent 80%);mask-image:radial-gradient(ellipse 80% 120% at 0 50%,black 20%,transparent 80%)}
+@media (prefers-contrast:more),(forced-colors:active),print{.content{background:none}.signin-wrap::after,.empty::after{display:none}}

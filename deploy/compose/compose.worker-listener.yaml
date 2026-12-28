@@ -1,0 +1,21 @@
+# Optional overlay: let the machine that runs your model server reach this controller (the worker listener).
+#   FORGECOMMAND_WORKER_PUBLISH_ADDRESS=10.0.0.20 docker compose -f deploy/compose/compose.yaml -f deploy/compose/compose.worker-listener.yaml up -d
+#
+# What this opens: a second network listener on this host.  Machines you have enrolled connect out to it over TLS 1.3 with a client certificate
+# (one-time enrollment code first, your approval after); anything else is refused.  Nothing listens until you add this file, and the listener
+# stays off for everyone who does not.
+#
+# FORGECOMMAND_WORKER_PUBLISH_ADDRESS is required and has no default.  Name the address of THIS host that the model server's machine reaches
+# (for example 10.0.0.20), so the port is published on that one address only.  Do not use 0.0.0.0 unless the network is isolated: it would
+# publish the port on every network this host is on.  FORGECOMMAND_WORKER_PUBLISH_PORT changes the host port (default 9443).
+# The controller's certificate carries that address (FORGECOMMAND_WORKER_NAMES; a space-separated list, set it to add a host name workers use instead).
+# This file only adds the listener: everything compose.yaml sets (non-root, read-only root, all capabilities dropped, no-new-privileges) stays as it is.
+services:
+  forgecommand:
+    ports:
+      - "${FORGECOMMAND_WORKER_PUBLISH_ADDRESS:?name the host address workers connect to}:${FORGECOMMAND_WORKER_PUBLISH_PORT:-9443}:9443"
+    environment:
+      FORGECOMMAND_WORKER_LISTEN: 0.0.0.0:9443
+      FORGECOMMAND_WORKER_ALLOW_UNSPECIFIED_BIND: "1"
+      FORGECOMMAND_WORKER_NAMES: ${FORGECOMMAND_WORKER_NAMES:-${FORGECOMMAND_WORKER_PUBLISH_ADDRESS}}
+      FORGECOMMAND_WORKER_ADDRESS: ${FORGECOMMAND_WORKER_PUBLISH_ADDRESS}:${FORGECOMMAND_WORKER_PUBLISH_PORT:-9443}

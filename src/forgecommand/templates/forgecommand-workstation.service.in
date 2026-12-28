@@ -1,0 +1,19 @@
+[Unit]
+Description=ForgeCommand (loopback)
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=@LAUNCHER@ --root @CONTROLLER_ROOT@ serve --host 127.0.0.1 --port 8765 --desktop-notifications --desktop-state-root @STATE_ROOT@ --control-socket @CONTROLLER_ROOT@/.runtime/state/control.sock
+# A systemd user manager can provide PrivateTmp/ProtectSystem/ProtectHome only by running the service
+# inside a user namespace.  Hosts that restrict unprivileged user namespaces then confine the whole
+# service and forbid the nested sandbox that isolates every controller check, so verification would
+# always fail closed.  Untrusted worker-authored code is isolated per check instead; the trusted
+# controller keeps NoNewPrivileges.  Do not add PrivateTmp, ProtectSystem, ProtectHome or ReadWritePaths.
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

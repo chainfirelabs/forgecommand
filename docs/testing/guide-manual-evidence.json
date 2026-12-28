@@ -1,0 +1,2151 @@
+[
+  {
+    "digest": "6271943bbc62bbfa7681e17013f296549cfd1a5f55d5f08d8c82a85a99fa2579",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "12e301ecf2cd4fab5b6ed5396632560604f5d66094f3154668dbcdba7c36f103",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "eb2537576e0862b5a4d02fe27bf5f98da216b976f7be8d6d08918edca20e5407",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "aab5b1478bc19c228105a7b1998856d13fa4408a1edfb09d89234667978dd252",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "4467c9defdd1e352eef02f196ee21872042ab8cc58dc62c66b79c1478c7d9581",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "1b07d19880eb835a52528adab18b80482a06477a0c9de692ab91e479c843704c",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "1e38dd61251684d243104c5f20dac4543653c29c42ca7b5453e4cde9dd16b629",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "28c947e23cb9bc27a62c4310cab68b00e8fbec088bd476fef332f2b5562e44a7",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "33cd74275ef2edf9942bbb2c9ff9b2d6f76b3fb7b06532ad36a9fd16859bf837",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "56a76e7a838562ac1cf9943bfa88c74f331de820cd38e2bd6529e60417a9eae3",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "745b40b620a43aaad99384e917258b4cccb2717396b91d09f7e1d0c74660cb0a",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "794ddea8203893017978957517b773f6bcf2dfa2698dda053e7947c02642f6f0",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "a7b5db2d6d094013d5e41f3964ad0ac32be31eb862939cafd3a3a9fcb397840f",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b9140e7bcc8b22a2115efc5b7049287a9fc5fd22c24369b3754fe1778506c6cc",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "35167452a1499ceb76961083e1329a05567e02a8ae1784cf9c30c18127e6a8d4",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "48a7ac3b15b9125c828718bd9d5d4cec49e8f6cebf40c16a1cf6ab7f578e03da",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "4e980cd4684c228ad0cf6ce3a5d08e337516c7141fd63bc625159fbc2ac48512",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b37af6d8416ca2c4e181ab1a54eb585dc885064056bdd16305a341a5d58ba228",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b1, built image forgecommand:k1b1 (second build k1b1b for the upgrade), local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "146914bc5d8cd7dccb97dcc3f52488e95f3d1a4b8347e9b7ffd07a4e853f4e32",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "dc84ccb9c3d26ea2a024c47043e7c87e887a77f0dcfe5dc58bd87a6a6e604e2a",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "df575288a8a9bef47a370d0f26b564804d1ec7d393c76fb4e5992b638ea3d011",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "813211e9bd43bdc0896a6eeb1ba1930891dc816b536fae34d84ac62b55aa40df",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "53c8a8aae7b54e4120ed678bdbfaeb1de56bf2ff37387c2c7bd28af30d2bc064",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "3e65dc7ac2da13c297cae9e5f0c2ff3af532f2238ce95545ef8716afdd33b2f9",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "1cbe298c7a6470fefd744cde17146d31a40f86dac006b4c1329863e56a5b59ef",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "560009845632315956c7e98b8fd7b966e1a90721c23c0f1826a35e6f44621b06",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "2cb2625f9506d461cf28635a6c3911e3f864333d7a27d298ef9b838aac0ba22c",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "878f43bf7545fc7cb8d31d75422281635d4fe9b6baea04b41b6465ac1ec7cc0a",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "38ead6b91ae920410f19a8c3c7246474a2e54ce4cb3ed9674290c450d21599b9",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c69d8530908a050864d4f8940dbcf50865cc544971bedebef1c434938d6498d5",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "cf36bb43c12bf3936f710f8d8660795e15cdbe03592b796dfa4e968a9060bc22",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b2, built image forgecommand:k1b2, local registry",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "163786673bcc0d61e65902fa3077c211099ef7235161912141c5bab84af8f442",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; doctor ended 'readiness: blocked' with exit status 1, as the text says for a new install",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "697601262ef5704d45251cbc37ac86f4836382c36ac736d3d6363e317f651a0d",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; the block was run in a container with its own network namespace (the host's port 8765 was not touched) and the page answered",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "38216af7388cf61c677ce5e5705fbc37544c133b22d85d8943adb459cbdaba0b",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; run with a pseudo-terminal: steps 1-3 done, stopped at step 4 (agent program) with 'Needs you' and exit status 1, as the page describes; the wizard did not reach Complete on kind (the pod cannot start an agent)",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f7501cc9240347a843620a0b1a4342cf4fec3146a43eff900016e2d9fa01fc95",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; run with a pseudo-terminal: same stop at step 4 with 'Needs you' and exit status 1; did not reach Complete on kind",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "888e905e0b1774f6dfea47d50fa723e43891915ffbd6448eadfc8a0298dd2aab",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; empty answers file, Job fallback enabled: steps 1-3 done, stopped at step 4 with the reason and exit status 1; the model connection step was not reached",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "8ee54d34abba9a0cf211ffe2739f061e5f3ed0cd3a85d1bb3b57a50dc4d371f1",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; fake key file",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "974548167406aebb299a0b4d6e4d50fc591b191b3adbda8da1f31b8d98d2bd79",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; fake key file; no connection used the key, so the provider proof call was not exercised",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "6f5ac642039b39a7e3284319682480bb9dc4d28664e0c61c2d1c9957419a317a",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; removed the connection and key added by the guide's own blocks",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "6ad3933a234267730c2c6e2ed00bde63c0023a2c1a632a57670e5d15db5e2652",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; fixture model server (a pod serving /v1/models); the plan exits with status 4 as the text says",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "51b59ade880009a768e2020280bc12e73c8153cc3cf824472e13e285e02e72da",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; fixture model server; confirmed with the plan's digest",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "67fb0983c706da6f39fbfa629ed32b1b9fc0c6c92c955ce7be3cdd99d6ceee5b",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3; connection to a hosted-API address with a fake stored key; nothing contacted the address",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ee33f8a6515eafe26d60f05083239d6c1da72eb2033340fffb16dcbc9910fb12",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f1ed569e59af581ddfb46b1beb48bca6e86ef28358c7ff45c1a6623fcff3cbed",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "66dee8314cdd3ab6e3ea28f83736a79d0e415c13d7f480ad84161e3471cc8f46",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "8f2bdcd4a5c0a026a8624df77ef3bacae1e1f37a100d44ef9013ebd8b56ab4c3",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "fd81c0f7ce65e794e0e753a5fbe404ecbc1ed16b79262a29c8e5c6d824f03cab",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "994d60fdbac23673b8b68b106f89ec1071b9f4c529746c185353bbc45cf928f9",
+    "environment": "kind v0.33.0, scratch cluster fc-c-k1b3, image forgecommand:k1b3 via local registry, namespace fc-k1b3",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d8dc924c2e735e8dba191586feebfe4ca944ead24cba0610bc472bb7a8053c2b",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "59e72d08110c19507d7372ca4a9adb8296de0e5a261f8f9400cba622787efa29",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "752f0ade904f6ff3af2d1f6923a873bdbbb7a08770de4fe19250e99d6577f7a6",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "a3c14fc0a2d4444a4562b3bdc38e5142b7dc507c2b4fab7bfe4c7e9ff8779b2e",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "db5308c8d26a7f32c3da35b027d375eb91e6da1db9fec348ec16e6a29da383e3",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "8a0c93b7fa2cf20a99591bee92048170dab5638371036d3ada4caff68257ce0a",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c0f3ba843dc3ea581dd77a9a9ef9a257d64967ef13a6e889133893d41398e0f3",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b88bc514f62d1d63be0143693656a031a52c4699b6a51c9c79dde1dddd2380b8",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "fa85d3bb4eeb0a19716b26a53f4e1f5b15f12c6d13ff6620cfdda122d39cb342",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "2548df3e64a82f4b941566943e59c545b2caf734701e16e84e677aec39021ac3",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d68cb77b019e632a8bfe7edd0a2ce11fdc05c5463a1f3fe5c4611fd2894d1b16",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b3068f661a7112301567125c28d39b3f2d7bc608fe70ff76a478d19fc8e11778",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "5f5fe4833e495b9b4820e3c2d4bb92f111f6192a94f1b2710b5d35d8a1d71fa9",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "468c061cf04ebec80a1cd0fc5025f8bda3b689fb1ae0f6a3fc6c0f7cfe113813",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ce34bd1f5e708f599578c1dc8f8a3bd9fc7444f132dcbc9014e027828315c0f7",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "7cc5cae08925bffe4ec3070ea49a1690844d525a26ca6f34af793e71f10e0147",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "bf592a4a02daffe1a43a5284beff92a7b351fee42f0c15eeefd85111807b8674",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "e4bc6f7a9d6032514324d3efd64cf076f0135c6e6fbe7fabbd4d92c08b1ad1dc",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "105deda27c73db1bdc6782b358e6ca50a686a44b2c6738f8c5cbd5a4ca72a5f2",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c128d8dab96085347af025fc85c785b62470a8c7f2166b6dc0e0f9ecfa2fbbdc",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "fb60eb847be84de152cf6e57431b7fb5b33df87a1f0a27777e1d8f4bee5ff7e8",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "748269ae83c9e630d1093d84cd572980542908a61d9b6d9c8874caf4a87c7885",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "2c36bc770c4cd04676d816ad007469020563ac9f0d08c3269f537872c1d30247",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "52944c6cbb989cede10410060ec4e80de9991b2584f11f0300b913b9f2f2f0df",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "a5f04b3ea7de9be338b4570360173cf643c8c4c21980eb6d7db9ca689ba1faee",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "40c9542a4bc95ad0f739361d57ee01e2cdc2244b00653e9b7b7fdcac6951e27c",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d46533d8b93ace786333d6bbf8031f0fa84719cef06291294aed779317d51ebe",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b6c4a975a8baad0dd6a87fc5e1b884817b098f6264baa3be274f3f6ee15122ab",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c89669e93477f063c25194821500f69b804421de9beddb87eaa02f1e1a22be64",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "044418922585df0620bd1ffdbdbbc273074583fd1422d4e1c955fbf1f9046bc6",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "10bc33d9e2eb5f4d0b11d83abfc1fe5df911a208bdc82ebcaac7b9e604368499",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "4e5224bc7990114c0f8936e71f0aec35ca2c4d4c1fba70ae45090248cee654e7",
+    "environment": "Docker Compose, scratch project fc-c-k2b, image forgecommand:k2b built from this tree, published port 8794, fixture model server container on the project network; scratch compose.agent.yaml also carried the check-sandbox seccomp profile with AppArmor unconfined",
+    "date": "2026-11-16",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ae556b178c652c56a9546778224fd583699dd1ab6c8d0d9b937dbafb9a49c17f",
+    "environment": "kind cluster fc-c-k4, bundle A built from this tree and bundle B from a throwaway commit that differs by one comment line in src/forgecommand/__init__.py (different image digest); prompts answered through a pseudo-terminal; placeholders filled with the scratch bundle paths and digests",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b6e9422bb7e6a5f9c52918fc7ef3ba90b23e02d7908a3f569674a0f024d6613b",
+    "environment": "kind cluster fc-c-k4, bundle A built from this tree and bundle B from a throwaway commit that differs by one comment line in src/forgecommand/__init__.py (different image digest); prompts answered through a pseudo-terminal; placeholders filled with the scratch bundle paths and digests",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "decee8693c3a8e4c2655ac3d50f1fce2d7565e58b75eddb7a9c96a3c1c11deac",
+    "environment": "run from a clean checkout with the two scratch folders substituted for /path/to/...: the container bundle built by build_offline_bundle.py (Docker, --build-network host), the install bundle built from it; the result installed on kind (see the install-kubernetes bundle entries)",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "6c872b052ab323365f723aa4e17b11041c93a297e4265b5028a41fd2cc07c3a8",
+    "environment": "authentik 2026.5.8 in Docker (digest-pinned images, its test certificate authority, TLS), scratch controller on 127.0.0.1:8794 started like tests/authentik_world.py; the block run exactly as written with placeholders filled (provider address, client id, groups, secret directory, the secret and CA files the provider gave) through a shell, prompts answered through a pseudo-terminal; the opt-in tests/test_authentik_sign_in also passed once (8 tests); every container and network of the run removed afterwards (configure: the secret copied with install -m 600, tested and saved, version 0 to 1; alice in the admin group then signed in as Admin)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "311973abdc5d44c9a53d0d8a8d7d2cec0afe4941b4f4979b53d6719af04a5a27",
+    "environment": "authentik 2026.5.8 in Docker (digest-pinned images, its test certificate authority, TLS), scratch controller on 127.0.0.1:8794 started like tests/authentik_world.py; the block run exactly as written with placeholders filled (provider address, client id, groups, secret directory, the secret and CA files the provider gave) through a shell, prompts answered through a pseudo-terminal; the opt-in tests/test_authentik_sign_in also passed once (8 tests); every container and network of the run removed afterwards (test: passed with the saved setting; nothing saved)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "56aff02b965d1fcbf59f8e87f3ee47921fbb234d4962fc96ae8dcacc665d4dd5",
+    "environment": "authentik 2026.5.8 in Docker (digest-pinned images, its test certificate authority, TLS), scratch controller on 127.0.0.1:8794 started like tests/authentik_world.py; the block run exactly as written with placeholders filled (provider address, client id, groups, secret directory, the secret and CA files the provider gave) through a shell, prompts answered through a pseudo-terminal; the opt-in tests/test_authentik_sign_in also passed once (8 tests); every container and network of the run removed afterwards (groups: the operator group replaced, show confirmed the new list while the admin group stayed)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "5c00be12f65069bf666776c23f87d799955095a486287bd17cd62490cac35db0",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program), authentik 2026.5.8 in Docker (digest-pinned images, a scratch private CA, TLS) on a Docker network the controller container was joined to, reached by name over HTTPS; the block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; every container, volume and network of the run removed afterwards (show: sign-in is off, prints the secret directory /var/lib/forgecommand/.runtime/state/oidc)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "adccf45db39ee9e8a373c36d0d4e1d65ce9efab3244528e4e0032c61945da84b",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program), authentik 2026.5.8 in Docker (digest-pinned images, a scratch private CA, TLS) on a Docker network the controller container was joined to, reached by name over HTTPS; the block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; every container, volume and network of the run removed afterwards (install -d: directory made, owner 10001 mode 700)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "fcb0d2268a3974b5943dcb6382c8f01fa17e1d249ff3069ed2435c9fd6a51544",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program), authentik 2026.5.8 in Docker (digest-pinned images, a scratch private CA, TLS) on a Docker network the controller container was joined to, reached by name over HTTPS; the block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; every container, volume and network of the run removed afterwards (client secret with `exec -T ... install ... < file` standard input: file owner 10001 mode 600; docker compose cp was tried first and left the file owned by uid 1000, so it was not used)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "bc0507772922012e9f2846a5b00905589d9ed93eea1c26115ad70ad958f09e68",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program), authentik 2026.5.8 in Docker (digest-pinned images, a scratch private CA, TLS) on a Docker network the controller container was joined to, reached by name over HTTPS; the block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; every container, volume and network of the run removed afterwards (CA file with `exec -T ... install ... < file` standard input: owner 10001 mode 644)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "434a8eb864a06b7c1a3092480d9894cddb6a5611d9e0c981af91bd8464eeb0ad",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program), authentik 2026.5.8 in Docker (digest-pinned images, a scratch private CA, TLS) on a Docker network the controller container was joined to, reached by name over HTTPS; the block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; every container, volume and network of the run removed afterwards (configure: tested and saved, version 0 to 1; a person in the admin group then signed in as admin and a person in no mapped group was refused with the plain message (scripted HTTP as tests/test_authentik_sign_in does))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "4e30c310b4d702a469c95636485caad37b7ae55649d0a659d87afc6bfe9b0cb8",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program), authentik 2026.5.8 in Docker (digest-pinned images, a scratch private CA, TLS) on a Docker network the controller container was joined to, reached by name over HTTPS; the block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; every container, volume and network of the run removed afterwards (test: passed with the saved setting, nothing saved, printed the return address http://127.0.0.1:8794/sign-in)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c65383b4abd87b7db45de02771c2b2565099971c88427df664568a5d36b84972",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program), authentik 2026.5.8 in Docker (digest-pinned images, a scratch private CA, TLS) on a Docker network the controller container was joined to, reached by name over HTTPS; the block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; every container, volume and network of the run removed afterwards (doctor: sign in.oidc healthy with the CA file passing and the last sign-in time (the command exits 1 on a new install, an existing gap))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "83c9715bbc2750ad31a5f35c7dc715c3e188113f5d6ec0238f5d01f88eaf7fdd",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program), authentik 2026.5.8 in Docker (digest-pinned images, a scratch private CA, TLS) on a Docker network the controller container was joined to, reached by name over HTTPS; the block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; every container, volume and network of the run removed afterwards (disable: provider sign-ins ended (1), setting off, show confirms it is off)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "3c455974ca59e4c718035b551b28b22000196113911e4538cf3fa0fc8315ab58",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program), authentik 2026.5.8 in Docker (digest-pinned images, a scratch private CA, TLS) on a Docker network the controller container was joined to, reached by name over HTTPS; the block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; every container, volume and network of the run removed afterwards (setup setting api_allow_origins --add shows the plan (exit 4, nothing changed) and prints the confirm command with its digest; FORGECOMMAND_API_ALLOW_ORIGIN not set)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "5d1aa415898489c7e9dd9d79a03c58ce295edc96fc9568a1113bf31ea14457ab",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program), authentik 2026.5.8 in Docker (digest-pinned images, a scratch private CA, TLS) on a Docker network the controller container was joined to, reached by name over HTTPS; the block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; every container, volume and network of the run removed afterwards (the confirm form saved the address (api_allow_origins lists it); with FORGECOMMAND_API_ALLOW_ORIGIN unset, the next steps (secret files, configure, test) printed 'Register this return address with the provider: <address>/sign-in' and one admin-group sign-in through that address succeeded; FORGECOMMAND_API_ALLOW_ORIGIN not set)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "21335ddd7c282bcd660ed55e246363b190020e5c02a9dde02496b463716e8930",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "dcd74bbb0b7499bda53457b7da235b429a7b09dc41e238f245030316a43ec0e9",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards Port-forward run with the local port 8794 in place of 8766 (8766 on this machine is another service); the listener refused a request whose Host named another port (as the guide says), so the sign-in client sent the Host 127.0.0.1:8766.",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "71ecd7bc61132b6796dbc76f0e8b9fa026b03bd92fe3a0acc511b2a0db1b882e",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "cb89a52e04c1aa3845f1844547766ae79b33aa0dabca3d3ea5fef76f8ad61899",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "76aa70a1c5b83316d3c7a6b2ecd1d25a10e7f68c49acec95deac0a4655993318",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "71b20b28ea2cc5dfb2da5d53447f20359acccaab9de2fcca94a05f59b9e4c9cd",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "50b09f883e17fcf1b2915cdd293bd1407f9e554da9b349026d4fc2829ca0cdf7",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "39c6c8419e80a8cd456db44538becfee21924791d3af93a2feda70df1022cf16",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "5f06b0a56602948e82c67a8f40e13ce87bb4287ea192d3ee61ae31ccad32b7d9",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f9b0ae50a2f67d9fedbe68c75c1c942addd45d539dc8c35e6c83788b5d57d994",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d09a391b34910ba5111ae803f7262e6ce779c8d324bd4639d3a17d4d4b1de4fb",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b9e4ad9a570c7214c61053fc5a601d3b85acb71294c1ba019f4c13d46c3e8995",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b (helm install as the guide's #install says, image forgecommand:k1b1b from a scratch registry, check profile as installed), authentik 2026.5.8 in Docker (digest-pinned, scratch private CA, TLS) joined to the kind Docker network with the name id.example.test so the pod reaches it by name over HTTPS; block run exactly as written with placeholders filled, prompts answered through a pseudo-terminal; one mapped user signed in and signed out (the disable block), one unmapped user refused; cluster, containers and networks removed afterwards",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "bf9f5710d58a0c4d1372998d466af268658ab3a0914a5cb5dccbe31fb7e2c719",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b2 (helm install as the guide's #install says, image forgecommand:k1b1b loaded with kind load docker-image, no digest pin, check profile as installed); block run exactly as written with the placeholder replaced by forgecommand-listener-tokens; secret created.",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "eafd8d9fbebdccc08e870570029e33fe4eb75876a0ae4740414188396682a6b0",
+    "environment": "kind v0.33.0, scratch cluster fc-c-i2b2 (helm install as the guide's #install says, image forgecommand:k1b1b loaded with kind load docker-image, no digest pin, check profile as installed); block run exactly as written with the placeholder replaced by forgecommand-listener-tokens; run after the token issue block; the pod became Ready (1/1 Running, no restart) and the listener answered through a port-forward (400 for a Host naming another port, as the guide says); cluster and network removed afterwards.",
+    "date": "2026-11-17",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "9460d2565f8924616e68674b8f517f9f1a693d0aabe3c0a7f17f8bba1b57d702",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file for the Git url rewrite; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (repo list on a new container: no repositories, exit 0; again after the start, it lists example/example-project)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "2d798298aa2bd4018a03af33b1926be4352587dbce52833bbdde62be882581d2",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file for the Git url rewrite; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (repo show printed the repository, provider github, remote, checkout, default branch and Paused: 0)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "db175965696b3073df3fb8b6df94737a36b3b514f2a72ff3f182ffc555a980f0",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file for the Git url rewrite; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (git clone ran as the controller's user into the projects volume (a git daemon on the host stood behind the address through a Git url rewrite set in the container's environment by a scratch override file, so no hand edit of the checkout))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f88e5056ac9a5b45c5e117c5e995ab9cfcf8c3d59123f61c9e4af197728055d2",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file for the Git url rewrite; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (plan exited 4, printed the entry and a digest, wrote nothing)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "96bd6c07f73a380198c43c852d3bfff78f7bad504f95b05d317884eec9cc7ba1",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file for the Git url rewrite; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (the container stopped; run once before it, `repo add --confirm` from `exec` was refused because the controller held the lock)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "1bbf52992ec602b5aef973f4c5de13ab1cd247a53f17693ce36d0bde6aaac937",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file for the Git url rewrite; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (the one-off container (docker compose run --rm, entry point runs the command, no forgecommand-entrypoint word) wrote the entry: exit 0, Backup written to and Record printed, repositories.json holds example/example-project, the one-off container removed)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "107802e86e04e563c50e76ef79db6c65d44157aaed69cab3a5da49072c45e3cc",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file for the Git url rewrite; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (the controller started and became healthy; repo list then showed the new repository)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "6f1f7f9dc1a6307ff7847b48c95f093594e63c7b7c2708f0c6a9cfc942a0bf77",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file for the Git url rewrite; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (repo pause printed Paused: example/example-project and its intent succeeded)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "3e1e304b357fdb3d485cd7420bf622b60314b6680aa93d96c8a9e7a888b0749f",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file for the Git url rewrite; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (repo resume printed Resumed: example/example-project and its intent succeeded)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "33a9cf77c9734d1453593f48231ab380e6ca3fe2537b8d76d76cccd3cb1b9c53",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install and the one-off pod name the image by tag, not by digest), plus a scratch Git url rewrite set in the pod's environment (a git daemon on the host stood behind the address) so no hand edit of the checkout; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster and git daemon removed afterwards (repo list on a new release: no repositories, exit 0; again after the start it lists example/example-project)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "eb02b0c138108311bcb0692fbc2738518a359cfd98fa44225a9203c82df20ac9",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install and the one-off pod name the image by tag, not by digest), plus a scratch Git url rewrite set in the pod's environment (a git daemon on the host stood behind the address) so no hand edit of the checkout; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster and git daemon removed afterwards (repo show printed the repository, provider github, remote, checkout, default branch and Paused: 0)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "7684ce8a54556ef259e1826370297c17cab0ff0b380e93c8492913d073e8888a",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install and the one-off pod name the image by tag, not by digest), plus a scratch Git url rewrite set in the pod's environment (a git daemon on the host stood behind the address) so no hand edit of the checkout; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster and git daemon removed afterwards (git clone ran as the controller's user into the projects claim, exit 0)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ef9e3842316ba2af234b459b99a3f4b7594fb3ba94ddb185bf5e209d31ec3944",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install and the one-off pod name the image by tag, not by digest), plus a scratch Git url rewrite set in the pod's environment (a git daemon on the host stood behind the address) so no hand edit of the checkout; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster and git daemon removed afterwards (plan exited 4, printed the entry and a digest, wrote nothing)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "28c947e23cb9bc27a62c4310cab68b00e8fbec088bd476fef332f2b5562e44a7",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install and the one-off pod name the image by tag, not by digest), plus a scratch Git url rewrite set in the pod's environment (a git daemon on the host stood behind the address) so no hand edit of the checkout; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster and git daemon removed afterwards (statefulset scaled to zero and pod forgecommand-0 deleted)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f248b9a69854aab25818ff8cd8eaf3afa706807789227b0e9243deb3831b273b",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install and the one-off pod name the image by tag, not by digest), plus a scratch Git url rewrite set in the pod's environment (a git daemon on the host stood behind the address) so no hand edit of the checkout; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster and git daemon removed afterwards (the one-off pod mounting the state and projects claims wrote the entry: exit 0, Status ADDED, Backup written to and Record printed, pod removed)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "bd31d4d7ec938784e0ac5e3aa870522c8bff89d88df42cbf00f7ad9422ed0fc9",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install and the one-off pod name the image by tag, not by digest), plus a scratch Git url rewrite set in the pod's environment (a git daemon on the host stood behind the address) so no hand edit of the checkout; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster and git daemon removed afterwards (statefulset scaled to one and pod forgecommand-0 ready; repo list then showed the new repository)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "179d432a6847018a7c4339f779ffdcce9e8f2862eedadcbe305d54b11f7e8cdb",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install and the one-off pod name the image by tag, not by digest), plus a scratch Git url rewrite set in the pod's environment (a git daemon on the host stood behind the address) so no hand edit of the checkout; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster and git daemon removed afterwards (repo pause printed Paused: example/example-project and its intent succeeded)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "5ad9d3fb878c8055ebc479e7b680277c681dee8f98b2475850c09da62d077c5f",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install and the one-off pod name the image by tag, not by digest), plus a scratch Git url rewrite set in the pod's environment (a git daemon on the host stood behind the address) so no hand edit of the checkout; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster and git daemon removed afterwards (repo resume printed Resumed: example/example-project and its intent succeeded)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "8f9ee597b2695cf6250e571e36f255f6613313d4b205d6c73ff6e7f93d52f995",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (stored the key bound to assess.example.test (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "000f0b17a5fcae799f43cc51108302eee1ddbb4700b971fdf925c48f2d40ca28",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (the profile file was written into the state volume (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "3ab480b471662ebd4804852798566324fbf397267605993a6dc5fb16879da1e3",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "006fa99208185a98844f5e5aba2629f996a05dd6fd1f74e539be085bd6779eb7",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (connection assess-one registered (exit 0, intent succeeded))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b0a48cdfd3c991287664dbc2a801f805d6e5e257e831069031314a3dc7c98def",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (list showed assess-one registered, one profile quick-scan, no key)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b66af52951ce55b867df144ef19c8f4aa82525d5c0205af9bf24059686c0f52e",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (inspect showed the address, key name, 2 targets, profile and status registered)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d815545b768a9b7690cd7e2855d93df1a767086d8e3eb5cb00b2cabc400f9c2c",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (edit plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "114640c302228bfbeafb62d3e04a614bea3127206208e285f9fb6dbed4ffc360",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (edit confirmed (exit 0, intent succeeded))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "7b5e7e57567ceba535a36db50d20f8a1e3f08db67c408a94f83ea57abe2fb779",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (enable plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "db66c26b5d68c21080af9d93caa663839a485a4fb8b47824a699cd795a5a5832",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (enable confirmed, status enabled (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "bb4b85aa4f8f6c469d03b82bce7c899bda1ec2a23c3d2f4717aaf47b262ec66f",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (probe plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "2d41fc83bc52240c19777d492fc65fc0be5a5b6f6de6a668849035fb82802e6f",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (probe answered: API version 2.1.0, 1 of the 2 targets exist, 1 missing, 2 scanners (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "36134df63c4eb89dd19a4e23c4eb1e0607447b90f1905ae00d983fabda86a746",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (disable plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f0aa81094e7041f26a799e6277ed9bd695c299bfd622a7af1468421d6472c2ec",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (disable confirmed, status disabled (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "9db8f6df7c0e0eefaf3473a8d8aded4ee40d691e148c2b533c0f8e2fc4da0a15",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (remove plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "1b11df7a808f084c69d5737f4422f7dbfd6e39ec64597181b30ab2b38d3cd8ac",
+    "environment": "Docker Compose (project name ending -c, a locally built image of this source, seccomp and AppArmor unconfined: the profile needs root) running the guide's container with deploy/compose/compose.yaml and compose.agent.yaml (a dummy agent program) plus a scratch override file that maps the name assess.example.test to the container's own loopback address, where a scratch fake assessment service (API version 2.1.0, one target, two scanners) listened; the block run exactly as written with placeholders filled, output read, in the order of the guide; every container, volume and network of the run removed afterwards (remove confirmed, connection gone (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "46cfdaaef64f38ba51bc7a78563bc61ed284281f82e7536eb36728202b6c4c21",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (stored the key bound to assess.example.test (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "9805e1704326cb9b6818ea3f4747164507590a4be49b6abf56428a370395cacb",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (the profile file was written into the state volume (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c1c7e8c366e4c4c382caf01e810d7fce365782b95f415ee5548280e52e3d1890",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "07c8121c79356f2505338a0cd16fdd04beec69d931dfc6ba8cb5735a9226e963",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (connection assess-one registered (exit 0, intent succeeded))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "09231275117be9aff3567269977d809bae60d8516f3c134ffd8445c427e7872d",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (list showed assess-one registered, one profile quick-scan, no key)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ab40e474109eb7adad30c3936bb9dfc9e52b5458b53090879b8e597cc49701d4",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (inspect showed the address, key name, 2 targets, profile and status registered)",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "bf1632bfaa82d0037b5bd8dad6066f0351347144c7733c11aa34d91ec1ad7b49",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (edit plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "7e94769189cf6c15181245fc313f04707ec634a0de848120846eb1e2ad3accaf",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (edit confirmed (exit 0, intent succeeded))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "9984ec8b1d007289949fa1f18a60dfa15da62e5bedd45e36f3081cfebc64312d",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (enable plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "baaa37623628deaaa952dab10ee8574a328e9495c39e0b0f560bfa7395ef9e95",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (enable confirmed, status enabled (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c52c001ee734344d84652b6b4263d983511b88c73910964caf4b648aac35c028",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (probe plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "69a04cc82113e599e1a8caee67ce7da12c645c7b9369b8be1992970f86ba79c5",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (probe answered: API version 2.1.0, 1 of the 2 targets exist, 1 missing, 2 scanners (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d002dac4395d35b84ac472b141bb3dedf2a0dc171c212751f8c0028891d43c0c",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (disable plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "407a7fb766918f7a12750cd6a6465f37bd367798161f5cec9ed1858ff8eba475",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (disable confirmed, status disabled (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "000732cb3caeabea75afabdd5e0ca257369bd2d677c7052151bec051509d96f5",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (remove plan printed a digest (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "6db8466e05645346e2b784494af47de356c72b93f851d315dc8b76db5f5a3bff",
+    "environment": "kind cluster (a kind node image, one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section with a locally built image of this source loaded into the node (a kind-loaded image has no registry digest, so the install names the image by tag, not by digest), plus scratch proof-only scaffolding kept out of the guide: a scratch fake assessment service (API version 2.1.0, one target, two scanners) started inside the pod on 127.0.0.1:9000, and a scratch hostAliases patch on the StatefulSet mapping the name assess.example.test to 127.0.0.1; the block run exactly as written with placeholders filled, output read, in the order of the guide; cluster removed afterwards (remove confirmed, connection gone (exit 0))",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f8f460d2fa615437307d44f6e827e57d56e5ea83260a565d229ae848e301ed8b",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "44be7822dc19f55b32b5c0769bcbc1edcbe54058d3bae73fda94b8a4e55f047e",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "9460d2565f8924616e68674b8f517f9f1a693d0aabe3c0a7f17f8bba1b57d702",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "188b4f01b6d0e91e5968cb6c0337f30a20dc6b292599d1991a66173087a06e5a",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "e10126972cd895d62c437d74d2fd7c58d9eeee18a76eba661c4f47c4034088b5",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "704a4ed2a9bf4e173a43c97eaa1bf40598ec1bd80de04b33c71560d11b1e7c58",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "7219cda1ba9f91000f3413206ba24e96bc8837bc37984c90c76f960e1cd37e5d",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d193a5353711992ea6cf54b55308bc7fcadd1bb1e8b697f232b812ef68d152c9",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "78318f9a5d7018b027dbd11ea401f7367efcead5e5e4cac4d44efd34424ebebd",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "8c8e97da75d345b2f79aa123be309e2e165bf5194e5c492e99aa2d663183d088",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "1dee6eb717c8da9ae914114801c931c9f577c4c20578395588cbc36d890b0fe5",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f9966e6bf19f91a0dfc5f38e6bf9a02cee6229f8495d8a53f3c6265590f5731b",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "9e676aaac5e600a932f15785fc2a729a41165a8b1aae3290e7bb7c7400f8dfa5",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d8fc46886149dfb6027200d34c90907ce58513f0f5bc9db76ebb3008352703fb",
+    "environment": "real Docker (Compose plugin) running this source's image, built from the repository Dockerfile with the controller-package install step run without bytecode compilation (see the run result), started with deploy/compose/compose.yaml plus compose.agent.yaml under a scratch Compose project and a stand-in agent program, one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; scratch project and volumes removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "60700f278988ff59bb2b8bda1ceb39cca1c71600948530bcfc990346d4c0c93f",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "8930b867bc6e3876852b780702d70478cef9d290147bb17834069b232cbca91d",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "33a9cf77c9734d1453593f48231ab380e6ca3fe2537b8d76d76cccd3cb1b9c53",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "6bcf2f87d0c4f6492c165512a841f534295224423a70fcc87e36a7bea6bfc76d",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "62bf50c1c2225d53c2961f7f4c05e1f58b7ab45f17cd3fda9822ea608a98beb0",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "cc3e5918d944fd10a74d5b048a2482f10d8aa89e3c2ae94af8ce3ca23ff78054",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "44480299d5985dfabd0a087664f8ec9e137c02afad4466a0d0d1f48da984f427",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c28072090dbde1b9eafda3ba93286543c44037ec15760475fc20ebd4a4ced867",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "fe34980dad2d0de06a1a5e390e589cd875858dfa0b9fe649605479ed3259f877",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "2c6124aca649463bd67ed5402e73fadf3e72be94d75b48816f22401ca6b97917",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "60958550c29e0e917230502973dae158351658ffcf342b224505cc749729c8be",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f57682c013b720eac5da18730fa4d2977de4bacc81dd494b9c9641c89b84be20",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "dd2b884b9d8497da7b7f7075cb2a3653c40e0914249f7995fd0ff96e77f911f5",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "0d4f86d0edd5f2a345c5ef5b57f9d8c3b0478e4d44c32a52bf8577e3c6c0e33c",
+    "environment": "kind cluster (one node) running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "60700f278988ff59bb2b8bda1ceb39cca1c71600948530bcfc990346d4c0c93f",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "8930b867bc6e3876852b780702d70478cef9d290147bb17834069b232cbca91d",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "33a9cf77c9734d1453593f48231ab380e6ca3fe2537b8d76d76cccd3cb1b9c53",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "6bcf2f87d0c4f6492c165512a841f534295224423a70fcc87e36a7bea6bfc76d",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "62bf50c1c2225d53c2961f7f4c05e1f58b7ab45f17cd3fda9822ea608a98beb0",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "cc3e5918d944fd10a74d5b048a2482f10d8aa89e3c2ae94af8ce3ca23ff78054",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "44480299d5985dfabd0a087664f8ec9e137c02afad4466a0d0d1f48da984f427",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c28072090dbde1b9eafda3ba93286543c44037ec15760475fc20ebd4a4ced867",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "fe34980dad2d0de06a1a5e390e589cd875858dfa0b9fe649605479ed3259f877",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "2c6124aca649463bd67ed5402e73fadf3e72be94d75b48816f22401ca6b97917",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "60958550c29e0e917230502973dae158351658ffcf342b224505cc749729c8be",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f57682c013b720eac5da18730fa4d2977de4bacc81dd494b9c9641c89b84be20",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "dd2b884b9d8497da7b7f7075cb2a3653c40e0914249f7995fd0ff96e77f911f5",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "0d4f86d0edd5f2a345c5ef5b57f9d8c3b0478e4d44c32a52bf8577e3c6c0e33c",
+    "environment": "kind, stock Dockerfile image (compiled), FC-45-fix; one-node kind cluster running the guide's chart deploy/helm/forgecommand, installed as in the install section from a locally built image of this source pulled by digest through a scratch registry, with one scratch repository registered as in the repositories section; each skill block run exactly as written with placeholders filled, in the order of the guide; cluster and registry removed afterwards",
+    "date": "2026-11-17",
+    "who": "lane C worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "74dbb6e033adabbc216424ffd39a235bd39f141269194765fc2803aabb3ddaee",
+    "environment": "source install from phase4/fc-40.2 1098b38b (PYTHONPATH=src), scratch root forgecommand-temp/fc-c-rerun-prep, controller on 127.0.0.1:8794, throwaway git repo registered as example/app; both commands run as written, confirm digest from the plan",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ec02db13fdcd871ea803771ecc268eac0bc148a10710946fe8cda12572458115",
+    "environment": "source install from phase4/fc-40.2 1098b38b (PYTHONPATH=src), scratch root forgecommand-temp/fc-c-rerun-prep, controller on 127.0.0.1:8794; ran as an ordinary user with no sudo (--plan writes nothing; exit 4 as plans do), folder and account id placeholders replaced by a scratch folder and the local account id",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "6eda5ba61dca48b3891dc6a93efd238b4d34c2412c2c308a9510b7b442c8f119",
+    "environment": "source install from phase4/fc-40.2 1098b38b (PYTHONPATH=src), scratch root forgecommand-temp/fc-c-rerun-prep, controller on 127.0.0.1:8794; piped --yes form with fake key text, host example.test",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "2e47e2d5cfa7203b7dfa603ee0ad2da5f0ad6ffba260ef942402bdc08ce0a175",
+    "environment": "source install from phase4/fc-40.2 1098b38b (PYTHONPATH=src), scratch root forgecommand-temp/fc-c-rerun-prep, controller on 127.0.0.1:8794; run under a pty (script -qec) answering y at the prompt, profile personal_private used in place of the placeholder example-profile, which the scratch install does not have",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "63b2dbb759955b2abeae171d887acdcb213ef3d80b0645d5eb7cf27182d2ebc2",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); path = bundle images/forgecommand_rc-9fc244b6.tar",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "fa2f6ec6cd07781d637f2a910772204091eb67e62859e876b352309442512bc3",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); agent program = a stub executable file; image forgecommand:rc-9fc244b6; .env pre-seeded with COMPOSE_PROJECT_NAME=fc-rerun-c and FORGECOMMAND_PUBLISH_PORT=8794; exit 4 with plan digest as stated",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "cc9f86684cf4fc2f0acfae8b48445b58a2da8cb99c32827625feaa9dbfc04940",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); same placeholders as the plan",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "a85582fce181499ad428506269a3e7984bfc56090dd141a57e2ca0765445b83b",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); controller started, rollout=SHADOW, ps healthy",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "dc3995f377c932e809680207ffb8329b1648c4d3057ceee9e0c116ffdfc29237",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); --apparmor unconfined as written",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "5eafdb0228458c6f8f109acfdc9d31f3fdad7a5483bb749a026b90ccd1685cab",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); exit status 1 only because the stub agent tool is unqualified and no model is set; the 'sandbox.controller checks' line reads healthy as the guide requires",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f9554b10f701d5708ed258acab0ef722bc0ac5cb15abe3f16a652034ddfdab1a",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); rollout SHADOW, cloud off as stated",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f91e641ede8ea00af4c7eb8f8460854f3455577ccd0f6666184d1349cbf6e5f2",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); account-name=ops-reader; listen 0.0.0.0:8766 as written (container side); host 127.0.0.1:8794 returned 200 with the token, 401 without",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "4c847d760c91bdcfd69ddcec660398a87b8633d7d101a6f9db8e746cf26fde8c",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); answers.json = minimal file",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "315f886d301a195dfd7f9dd0f634a6abf58545888afa10763a1ebdd6f7739628",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "093aa0a571ec9a144f79d7d67a9ba3a2f4f626e6c5529e059d7b1c6aee82b3cd",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "bb91a46f07f21ade320425550a00102461a2d786cbb0f069d26f28cbec086f2a",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "db3fa7871c2bfee5edd6e9fee5406c0211e62fc956af0ffe5adaf427f823dd8b",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ae1d2ceb261552cd26f161affb953bdf5f5ee25a90d0abe44dd3fe3ef323f247",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); token-id = the reader-phone token id from the previous block",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "9aa343d6063906a9c507837f5800c5b1130ee932693c4dbc0ee9943aa27ddc3c",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "0f940b8868ac82c5494296c02b7fcd9a61365e6b5fc6c2338c31b2c4100480ae",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); key.txt = dummy value",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "7749369f52d368ada2baa942aebd5c419adb32990722e26e3cc7025b68af6704",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f6a7fd9cc45ec059ac0c27c5ab4242a31059b04c2099f3b8689b829e3f53a5c2",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); new-key.txt = dummy value",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "bb69987360039d7922fe3d2ec1fac41862fe3ab1b003f541146a4caac3da36c8",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); run after the models add (models block 2), as the guide says the connection must exist; both removed cleanly",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "0cecbe409ba14a763564de11095442fd6cc55b6da9a137502e4597062c08cc7e",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); dashboard-address=http://127.0.0.1:8794; printed plan digest",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "4c04868958a8f401e62d45795315cfa519c713cc7aede235f50c0ffca57cca32",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); confirm with the digest from the plan",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "72fe5cb3ba3b5820ec7344d5a01b16bf412bbbc459f039d9ac9907fefb88f603",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); printed secret directory /var/lib/forgecommand/.runtime/state/oidc and return address http://127.0.0.1:8794/sign-in",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "3c04a34b647b1bc7d811fa8bf32c17a3ee5cb4d2e6386da87ca1aef2948b21a3",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); client-secret.txt = dummy",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "1fef2c628684896e7718568e34f9a7eb38a2544d6ee444ac85723e82ea1ec2a2",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); provider-ca.pem = throwaway self-signed certificate",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "65534197fb728bc1b48becfd3614dd89d66a7802319c1e6a4c96861ce3ed9a18",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); model-name=example-model; key hosted-one stored earlier",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "8ab29336144292f6a3eb6c54822353ebf9038148350982ea57df9f1b8be5c4e8",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "dab5db7432c7a38a58680f311689ab2c727499068c3e5a40c0546a868b6f652b",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); empty list before add; also covers the identical skills block 2 (repo list)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "1b528e8dd9e02ee3e9d66c92fab60bb502476cce372bc2bb2fd78b5f49323873",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); project-id=example/proj (after repo add)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "fefac4949c33640005e6e68831ddb0d05d42df28e7eac1b6b12fce1402effa77",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); repository-address = a local bare repository inside the container, checkout-name=proj; the origin was then pointed at https://gitlab.com/example/proj.git with git remote set-url because repo add refuses local-path remotes (see defects)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "4ff794b6c7fa486cfeb002109caef2e3048e366e295eb93384957a79d5a7a3db",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); checkout-name=proj",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "e7451dc29a05a5fd2d6c9a8134c8c1140dbd3482b91f3d409b1c282b6c178de8",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); digest from plan",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "e9cf4f95f793bb2b5d0035ce0c29f10b0c5583ef87a5a8d10c64df1afb99671a",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); project-id=example/proj",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "0cbdd7083ff77e514b86c27f75fdcfe2c15352011bfc4f4931d50deb4a9be5d7",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); project-id=example/proj",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "448394a32fd10ae0d1b3f1797b9e481f2e619289f0be2fac6727423acdcea446",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); service-host=assess.example.test, key.txt dummy",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "5f96e7c86716ac1a31799dd482e187d2f21bc10dfc24ffad11cd191e6c9efbf7",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); quick-scan.json = the guide's profile",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d1c7c8cb36cd94b9cf8ec9f9c3933422aca837a30a5b112c6a7e4391df5b3ec9",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); service-address=https://assess.example.test/api",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "7fb0f2507122c19c90de1acf1aed12d50f23b5051c302909475c2d9878c9fc83",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); digest from plan",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ddd3234b6348af92dd6e80c48b041b1affb4d10964823911a02269f35a362a76",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "7bb991e59165e88527275ca014bf9ffbe6c5fbe7f2ae91167a3ebd49ffb55813",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b96b430ccddd73b4595a3973eb28fbaed25b9d02d6b85b06660faf6efcce8e0d",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "e0297510f5e2f2859ace3cfbf8e3bae6553f87e8f995614ea0fce7233c3c32d6",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "32fd47b920250466b2306859a90ca636596e56976eb93a31eedf1401872b0186",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "6372934860e4105b81ee1f2dcf2304fa8fcdc34b2d71760809d5e537835147d2",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "419576f9434180aab44deef69d1fff0161b7aae0a2b959a6a4be27864cc4eed7",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); plan only for probe; plan printed and exited 4",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c456f7c5871b7484582aa7de3b8a7d7b35b9a265934d767897de3049bf309cac",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "beb2b77acadf854940eb3fde7461b82789aab751d5a00cb9bb33b797315cbac2",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b2a35cb74bdc94965814f5781e1283e4157204b1b5b8416ca92c331e5039dd68",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b4a7192c749eaf7c8f623102892c3bdeee2b4862e323537af2c954bed7834da9",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "4b8f86bbabed9ecb8191c8ac4b6c5fbf65aee44dd6a6202eea3d8811b5faebd6",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "cec5ce78795a344443af4cf6d1372425fc3c6b9d7a452dadd9ffa8f88cdeb91d",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "2e2b9076c2bcff151420b72c1a78d5450b1e09aa1a7f8615190e4d58a8a5ebba",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); project-id=example/proj",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "424013889ceead3ab6c9afd10dc0faaa343d22164c2ff1346f17aa3ae65d4a55",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "7dda2f3b771f91081d0a4a1da63ae44613504b9e0a40526ca7db483f3ae79f1b",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c54e8a4a8b39053b00263f0ec563f077e2fa2c0af9ec924f48d1838c1c5201e9",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "032c9050ea56a413d0ea3910ebcf213170921b89384302eae221dd712ebe8d20",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b6a9d2af8004331ed039fed319bd814804bd4980ad820251343cd5ea171a9733",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "21e28afaa642c37c461d19c473d7f5c6ee71260eda22fbf9be967ad4c8521980",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "90a11ddd1507e8654f629b80b800ac8af864fe4be35850ade85ff008bf7ccc9a",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "55a2254f45a4c03e591efa714c4e8086aaec2a7e8a1fe100b363ab46d52f5781",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d89bcf225d3f8cc0f1ecff436b20799399a8243378ffd6a05261ef8b2294addb",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "49b38fe9a199e3500512f954de4cc6f8bc44b1b0880141a2bdfb4763b16eb446",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "d9a8feb77b971cd23c5bba2e07d343ff8b7d0e21b2f4cb26d7b5b38b649728da",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b49e9232c4fa3c12c2b388bda21f617754a5b31a5ee336ab37e27cb01f585998",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "4d238587b8742830e876f0f39ac38ae48052c692659bc189fcb588acfa29e80e",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); DASHBOARD_ADDRESS=http://127.0.0.1:8794",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "02018ff7da0ec139ad69b01b4d95732c16faa9a88e24ba56927c48e374579ea0",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); runbook.md = small example; 1 document loaded",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "8af9c689f86566156bffe890fa70e836b1d4013f91ff501e494b9b9fe07becff",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); image=forgecommand:rc-9fc244b6 (same image, no migration: schema 90 -> 90)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "2b4b0469ae38fae3d43c04085c175c77ea18d27df37a390efe50a86a68614135",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "95d647ed58ab1e02a79c3b12716048622441a1dfd748977ef147ffba3539e72f",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "7e3e1e27a2dbd488cc7ab4c6a62380db1caee14acdf7045a0d0aff53ae1997e5",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ca3734075becc0de988e0efb2820dfb030d2bb7278329e552893a6fc0469c463",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "1c1f2d71e0b9ca0ba9180ff3d2b9471917b8d8523c9eb0e707edf7aeed37b1f1",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "5c2d28c8bd3f6d67473dd914433189331cb872bedd83d1c05cbef731cf816bce",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); volume-name=fc-rerun-c_forgecommand-state (the original)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "4b5962624777bb215d337876acd34995efdd0ab9711e7b6fbf93e879fac3c9ea",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); also covers the identical container-guide block (not separately run)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "da9733804fecd124fda8dd500a05a5e2376147eea1c126d10c07188c2dfcf3e4",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); also covers the identical container-guide block; remaining restored volume removed by hand",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "3f1756484566f7781e6c9b1c000923d3e9013f55c5afd2f95386fd836ec34a32",
+    "environment": "Docker 29.10.0, Compose v5.7.1 project fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, the guide's own Compose files, port 8794; unconfined (seccomp/AppArmor not loaded; needs root); DASHBOARD_ADDRESS=http://127.0.0.1:8794; the y/N confirmation answered by a copy of the bounded driver that answers one '[y/N]' prompt (original only answers 'Type yes to')",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "acf9de78fe1e0fbf861e592e78058fda868456689310e2b04ce0cc7195c3d157",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; run after 'token issue' (emergency-link block 0); no other substitution",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "55117654dbf1da9b6ea3ed38900bb965e437ad261227165c585bc3fdd99e9b13",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; client-secret.txt holds the placeholder 'example-client-secret'",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "3c20585bf16736ab1ae3dc758656b5e1d66a746d2c57f2a0aff3bd5fc8f82fdc",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; provider-ca.pem is a throwaway self-signed cert CN=example.test",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "198165c149c5fab4b33b271176b868f0d61ef196791b062023b89c7fe7f3c101",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; <checkout-name>=example-checkout, a git repo made inside the pod with a github.com-style origin URL (never contacted) and refs/remotes/origin/HEAD set; <plan-digest> from the plan run",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "c7830ed86664c43c3089404413eb1c20ec9898828feb4b4c8676439c6ce047f8",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; <account-name>=alex",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "e7f62bff83c23c8dc104a05125c79ac1d3eb7bfab32bdeca78fa70183c2fedcb",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; no substitution",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "e2e4f97485979d597bd624bdc41a5b45a3d1ba6ac0e5b5003c20ae5cd5d0bd70",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; local port 8796 (forwarded to 8766) instead of 8766:8766; port-forward held 25 s while the one-time link was redeemed by curl (POST /api/v1/sign-in/emergency-link, Host 127.0.0.1:8766) as the browser step",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "f41d42185347117eba05a10bee43ae899682da86dce5cb8e3cd101869cc532ed",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; run after the link was redeemed through the port-forward (before redemption it refuses: no emergency administrator set up)",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "fabc2912051e2455392b1a08749324af16bef760dc630d46ab63be052cd824dc",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; DASHBOARD_ADDRESS=http://127.0.0.1:8766; link redeemed by curl through port-forward 8796:8766",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ef1ffe785abb5a83618b8fd6bd264d12648e8790899b113b8591373121a92f37",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; <path-to-backup>=.runtime/backups/forgecommand-backup_2026-11-19_04-49-42 (relative to the volume, as BACKUP_PATH); <digest>=e22cc26d..f0232 from 'backup create'; run with --plain --state-root <scratch> through bounded driver p1104-driver.py (5 yes answers); ended Complete, restored release revision 1, old release uninstalled",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "e0d85d972fb5ac6fd1077e3b25a7e660a240144e0d9eab4e47cca6f57463a9a1",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; host commands with FORGECOMMAND_ROOT=scratch root (copy of candidate config/, omp_executable=/bin/true); cluster 'example-cluster' made with 'cluster add --config' from 'cluster example'; model-server-1.pem is a throwaway cert with IP SAN 10.0.0.20; <digest> from the plan run. Plans exit 4, confirm stores version 2; no kubectl involved",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "3dc1bd87903ae8afc9264fb76f1ac9fe47d17a236ab9331b58b436d1b0ce54e8",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-c, image forgecommand:rc-9fc244b6 (0f0cabff9061) from phase4/m2-final 9fc244b6, chart from 9fc244b6; namespace fc-rerun; private-ca.pem is a throwaway self-signed cert; pod ready after upgrade",
+    "date": "2026-11-18",
+    "who": "fc-opus-11 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "ddf42de6ed109494c87fd586cfa301e33644c1805d25f132b87cd4f459f29952",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-g, candidate 9fc244b6 image forgecommand:rc-9fc244b6 (image digest sha256:0f0cabff90619a0f866a3f768416e2405eb29bdc5364c8f8d2eb1c8600bdb41f) pushed to a local registry:2 container (kind-registry:5000), digest line run against the pushed image; only image.repository, tag and namespace substituted; secret forgecommand-github made first; pod Ready, running image digest equals IMAGE_DIGEST",
+    "date": "2026-11-18",
+    "who": "fc-rc-guide-fix worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "b4535ada71eeab24b5e06db1a51d34dc9166fb297fa98b4fd92ba91f72f1cff1",
+    "environment": "kind v0.33.0, scratch cluster fc-rel040-a, candidate 64be136f image forgecommand:0.4.0 (image digest sha256:5d28d9ef596af8cdf5ca5871be6e84518e547b79aa00e3402aa96ab82b9a5d6d, built with docker build --pull=false --network host) pushed to a local registry:2 container (host localhost:5002, reached by the node through a containerd hosts.toml), digest line run against the pushed image; block run as the guide says with only image.repository (localhost:5002/forgecommand) and namespace substituted, image.tag=0.4.0 as written; secret forgecommand-github made first (from a scratch profile directory); pod forgecommand-0 Ready, running imageID digest equals IMAGE_DIGEST",
+    "date": "2026-11-27",
+    "who": "fc-opus-09 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "59f9ab6e6f0f84c856e8b1e9d310f31d6c4975065b2d221e256fca88d0f36701",
+    "environment": "kind v0.33.0 (node kindest/node v1.37.0), helm v4.3.0, kubectl v1.37.1, Docker 29.10.2, scratch cluster fc-rel100-a, candidate image forgecommand:1.0.0 (image digest sha256:071666adef1e6fe1dc19d972943deb80bb117a36e4a6ed9b02fa262d1a749046, built with docker build --pull=false --network host) pushed to a local registry:2 container (host localhost:5002, reached by the node through a containerd hosts.toml), digest line run against the image; block run as the guide says with only image.repository (localhost:5002/forgecommand) and namespace substituted, image.tag=1.0.0 as written; secret forgecommand-github made first from a scratch profile directory; pod forgecommand-0 1/1 Ready, running imageID digest equals IMAGE_DIGEST",
+    "date": "2026-12-11",
+    "who": "fc-opus-09 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "742553dbe91ae7e9841266538d6c6503771259223d8ec716291a555275da7c32",
+    "environment": "Docker 29.10.2 with Compose, scratch Compose project named forgecommand, compose file deploy/compose/compose.yaml, candidate image forgecommand:1.0.0 (image digest sha256:071666adef1e6fe1dc19d972943deb80bb117a36e4a6ed9b02fa262d1a749046, built with docker build --pull=false --network host); stack started first so the state volume forgecommand_forgecommand-state existed, then the block run as written (stop, chown -R 10001:10001 in a throwaway container, up -d); chown exited 0, controller restarted and reported healthy; host publish port set to 18766 through FORGECOMMAND_PUBLISH_PORT; project and both volumes removed afterwards",
+    "date": "2026-12-11",
+    "who": "fc-opus-09 lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "99f561389c0b4b77e9a914c84f2ee9e2c24abe4fd9f0e986d57acc21b9445222",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-g, candidate 9fc244b6 image forgecommand:rc-9fc244b6 (image digest sha256:0f0cabff90619a0f866a3f768416e2405eb29bdc5364c8f8d2eb1c8600bdb41f) pushed to a local registry:2 container (kind-registry:5000), digest line run against the pushed image; only image.repository, tag and namespace substituted; pod Ready, running image digest equals IMAGE_DIGEST",
+    "date": "2026-11-18",
+    "who": "fc-rc-guide-fix worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "46b32de3ca3b11a10e907e2329dbde88302762350976070cff8862ff70442866",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-g, candidate 9fc244b6 image forgecommand:rc-9fc244b6 (image digest sha256:0f0cabff90619a0f866a3f768416e2405eb29bdc5364c8f8d2eb1c8600bdb41f) pushed to a local registry:2 container (kind-registry:5000), digest line run against the pushed image; only image.repository, tag and namespace substituted; pod Ready, backup CronJob made, running image digest equals IMAGE_DIGEST",
+    "date": "2026-11-18",
+    "who": "fc-rc-guide-fix worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "719d1f4c4f7cfd77153017fe633f53e1c00f3d64516f288164b253c80b110b89",
+    "environment": "kind v0.33.0, scratch cluster fc-rerun-g, host CLI from the candidate worktree with scratch HOME and state root, image from a local registry (kind-registry:5000); answers file as in the guide's example; ended exit 1 at the repository step (step 6 of 19) with the --resume line, no Needs you before it (the guide's 'any other N' branch); Complete (0) and exit 3 not reached",
+    "date": "2026-11-18",
+    "who": "fc-rc-guide-fix worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "5e0599dd309f7faef0e3eec181554fc614ae14f2ee14bb6259a1ec5a5d28fac4",
+    "environment": "kind v0.33.0 (node v1.37.0), scratch cluster fc-p409-c, release installed by the wizard on image rc-9fc244b6 then upgraded by the wizard to rc-6b4646a3, local registry fc-p409-reg; run from postm2/fc-p4-09 b96a3ac2 (on postm2/fc-p4-08 29dfd513) as an ordinary user; both #docs blocks run: runbook.md copied in and docs sync (1 document loaded), then the --reuse-values helm upgrade with docs.extraSource on a claim named example-docs (docs sync then: 1 document loaded, 1 unchanged, 1 from the mounted folder); image, backup-off and check-job settings kept",
+    "date": "2026-11-19",
+    "who": "fc-sonnet lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "430bf0b5f3934b257b7b2174bab040b4c0cd61282236eee5399e70ac9c43d9c4",
+    "environment": "kind v0.33.0 (node v1.37.0), scratch cluster fc-p409-c, release installed by the wizard on image rc-9fc244b6 then upgraded by the wizard to rc-6b4646a3, local registry fc-p409-reg; run from postm2/fc-p4-09 b96a3ac2 (on postm2/fc-p4-08 29dfd513) as an ordinary user; helm upgrade --reuse-values with backup.enabled and backup.schedule: revision made, CronJob forgecommand-backup with schedule 17 3 * * *, pod ready on the same image digest, earlier docs.extraSource option kept",
+    "date": "2026-11-19",
+    "who": "fc-sonnet lane worker",
+    "result": "PASS"
+  },
+  {
+    "digest": "57ce06c8b888166cd2b1a4ff9d679bad1c02ad06a38495d70797950c5951bf0e",
+    "environment": "kind v0.33.0 (node v1.37.0), scratch cluster fc-p409b-c (deleted), local registry fc-p409b-reg; release installed by hand with this branch's chart (postm2/fc-p4-09b) on image rc-6b4646a3 (schema 90), upgraded by hand to a build of this worktree (schema 91, migration 091); run as an ordinary user, scratch kubeconfig, no port-forward; guide step 1 pause and drain block run as written on the running controller: 'Paused: yes', 'Workers draining: yes'. Same text in docs/kubernetes-guide.md and docs/guides/install-kubernetes.md #upgrade.",
+    "date": "2026-11-19",
+    "who": "fc-sonnet lane worker (fc-p4-09b)",
+    "result": "PASS"
+  },
+  {
+    "digest": "4507564427a8adfd79966da53aaee2b3b4ec048e9edf69656f23e3aadcfdb47d",
+    "environment": "kind v0.33.0 (node v1.37.0), scratch cluster fc-p409b-c (deleted), local registry fc-p409b-reg; release installed by hand with this branch's chart (postm2/fc-p4-09b) on image rc-6b4646a3 (schema 90), upgraded by hand to a build of this worktree (schema 91, migration 091); run as an ordinary user, scratch kubeconfig, no port-forward; guide status block run as written: grep printed active_worker_count 0, paused true, workers_drain true (after the pause) and paused false, workers_drain false (after resume). Same text in both guides.",
+    "date": "2026-11-19",
+    "who": "fc-sonnet lane worker (fc-p4-09b)",
+    "result": "PASS"
+  },
+  {
+    "digest": "b3134c71cc62010d80dff785d2d2577f82955a780eb05e35631b8f54793af516",
+    "environment": "kind v0.33.0 (node v1.37.0), scratch cluster fc-p409b-c (deleted), local registry fc-p409b-reg; release installed by hand with this branch's chart (postm2/fc-p4-09b) on image rc-6b4646a3 (schema 90), upgraded by hand to a build of this worktree (schema 91, migration 091); run as an ordinary user, scratch kubeconfig, no port-forward; guide step 2 plan block (now with --override-type=strategic and -- --json upgrade plan) run as written with NEW_IMAGE replaced: UPGRADE_REQUIRED 90 to 91, one migration (091), quiesced true after step 1 and false without it. The earlier text, without --override-type=strategic, dropped the plan arguments and the pod refused to start on the old database.",
+    "date": "2026-11-19",
+    "who": "fc-sonnet lane worker (fc-p4-09b)",
+    "result": "PASS"
+  },
+  {
+    "digest": "51a1de6d8ed425fbf3f95fdc4f70d088dc0f37bf19be9ac2268851a119a52467",
+    "environment": "kind v0.33.0 (node v1.37.0), scratch cluster fc-p409b-c (deleted), local registry fc-p409b-reg; release installed by hand with this branch's chart (postm2/fc-p4-09b) on image rc-6b4646a3 (schema 90), upgraded by hand to a build of this worktree (schema 91, migration 091); run as an ordinary user, scratch kubeconfig, no port-forward; guide step 5 resume block run as written after the upgrade: 'Paused: no', 'Workers draining: no'. Same text in both guides. Whole sequence (pause, drain, status, plan, helm upgrade with the plan digest, rollout, migrate log 'Status: APPLIED From schema: 90 To schema: 91', health ok schema 91, resume) PASS; the same helm upgrade without the pause was refused by the init container ('The controller is not quiesced ... Nothing was changed') and recovered with helm rollback, deleting the stuck pod, pause and drain, plan and upgrade.",
+    "date": "2026-11-19",
+    "who": "fc-sonnet lane worker (fc-p4-09b)",
+    "result": "PASS"
+  },
+  {
+    "digest": "e62022f73eaaf964b78cc746f3899a8928bf4cdafe5523b713ffb77eb2b14286",
+    "environment": "Linux workstation, git 2.x, empty scratch folder (git init, then git commit --allow-empty; the commit used one-time -c user.name/user.email because the scratch shell has no git identity)",
+    "date": "2026-12-16",
+    "who": "coordinator r76",
+    "result": "PASS"
+  }
+]

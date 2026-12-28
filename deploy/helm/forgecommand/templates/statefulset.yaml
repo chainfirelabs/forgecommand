@@ -1,0 +1,323 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "forgecommand.fullname" . }}
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+spec:
+  # One controller, one state volume.  The schema rejects any other value.
+  replicas: 1
+  serviceName: {{ include "forgecommand.fullname" . }}-headless
+  podManagementPolicy: OrderedReady
+  updateStrategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      {{- include "forgecommand.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "forgecommand.selectorLabels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      serviceAccountName: {{ include "forgecommand.controllerServiceAccount" . }}
+      # No Kubernetes API token is mounted by default.  With the Job fallback only the controller container gets a projected one (below).
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- if .Values.security.checkSandbox.profile }}
+      # procMount: Unmasked (controller container) needs the pod to run in its own user namespace.
+      hostUsers: false
+      {{- end }}
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
+      securityContext:
+        {{- include "forgecommand.podSecurityContext" . | nindent 8 }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      initContainers:
+        {{- if include "forgecommand.extraCertificates" . }}
+        # trust-bundle: builds the one file the controller container trusts for outbound https: the image's own certificate authorities PLUS the extra
+        # authority from trust.extraCertificates (so public endpoints keep working).  Same image, same restricted context, no network use, no Kubernetes token.
+        # The extra file is public certificate text.  A file with no certificate in it stops the pod here instead of leaving the system authorities alone.
+        - name: trust-bundle
+          image: {{ include "forgecommand.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -eu
+              umask 022
+              if ! grep -q 'BEGIN CERTIFICATE' /etc/forgecommand/trust-input/extra-ca.pem; then
+                echo "trust.extraCertificates: the Secret key holds no PEM certificate (no BEGIN CERTIFICATE line). Put the authority's public certificate in it, then upgrade the release." >&2
+                exit 1
+              fi
+              { cat /etc/ssl/certs/ca-certificates.crt; printf '\n'; cat /etc/forgecommand/trust-input/extra-ca.pem; printf '\n'; } > {{ include "forgecommand.trustBundlePath" . }}
+          securityContext:
+            {{- include "forgecommand.containerSecurityContext" . | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: trust-input
+              mountPath: /etc/forgecommand/trust-input
+              readOnly: true
+            - name: trust-bundle
+              mountPath: /var/run/forgecommand/trust
+        {{- end }}
+        # upgrade-apply: controller lock, application backup, migration runner, verification, upgrade record.
+        # migrate-with-backup (legacy): lock, then the migration runner with its pre-migration backup.
+        - name: migrate
+          image: {{ include "forgecommand.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- if eq .Values.migration.mode "upgrade-apply" }}
+          # The previous pod is gone before this runs (one writer), and the lock proves no controller is running.
+          # A schema change also needs the controller to have been paused and drained before it stopped (the switches are in the database); migration.forceQuiesce skips that check.
+          args:
+            - upgrade
+            - apply
+            {{- if .Values.migration.forceQuiesce }}
+            - --force-quiesce
+            {{- end }}
+            {{- if .Values.migration.planDigest }}
+            - --confirm
+            - {{ .Values.migration.planDigest | quote }}
+            {{- end }}
+          {{- else }}
+          args: ["migrate-with-backup"]
+          {{- end }}
+          env:
+            # This container runs first and seeds the configuration, so it carries the Kubernetes signal too; without it the entrypoint keeps
+            # the image's agent path and the controller's agent is never the pod's agent program (AP1).
+            - name: FORGECOMMAND_KUBERNETES
+              value: "1"
+          securityContext:
+            {{- include "forgecommand.containerSecurityContext" . | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: state
+              mountPath: /var/lib/forgecommand
+            - name: tmp
+              mountPath: /tmp
+      containers:
+        - name: forgecommand
+          image: {{ include "forgecommand.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            - serve
+            {{- if .Values.listener.enabled }}
+            - --api-listen
+            - {{ printf "0.0.0.0:%d" (int .Values.listener.port) | quote }}
+            # Binding every address is confined to the pod network namespace; exposure is
+            # governed by the Service and the NetworkPolicy, so the opt-in is explicit here.
+            - --api-allow-unspecified-bind
+            {{- range .Values.listener.allowHosts }}
+            - --api-allow-host
+            - {{ . | quote }}
+            {{- end }}
+            {{- range .Values.listener.allowOrigins }}
+            - --api-allow-origin
+            - {{ . | quote }}
+            {{- end }}
+            {{- range .Values.listener.trustedProxies }}
+            - --api-trusted-proxy
+            - {{ . | quote }}
+            {{- end }}
+            {{- end }}
+          env:
+            {{- if .Values.listener.allowPlainHttp }}
+            # The explicit plain-http opt-in for a listener whose TLS an Ingress or proxy ends.  Always the environment variable, never the flag.
+            - name: FORGECOMMAND_API_ALLOW_PLAIN_HTTP
+              value: "1"
+            {{- end }}
+            # The one explicit signal that this is the Kubernetes install, plus the non-secret names the wizard in the pod shows the person.
+            # Only the exact value 1 counts.  Nothing here is a secret or an address.
+            - name: FORGECOMMAND_KUBERNETES
+              value: "1"
+            - name: FORGECOMMAND_KUBERNETES_RELEASE
+              value: {{ .Release.Name | quote }}
+            - name: FORGECOMMAND_KUBERNETES_NAMESPACE
+              value: {{ .Release.Namespace | quote }}
+            - name: FORGECOMMAND_KUBERNETES_STATEFULSET
+              value: {{ include "forgecommand.fullname" . | quote }}
+            - name: FORGECOMMAND_KUBERNETES_POD
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            {{- if include "forgecommand.extraCertificates" . }}
+            # Outbound https trusts this combined file (system authorities plus trust.extraCertificates), through the process's standard trust variable.
+            - name: SSL_CERT_FILE
+              value: {{ include "forgecommand.trustBundlePath" . | quote }}
+            {{- end }}
+            {{- if .Values.docs.extraSource.enabled }}
+            # The folder the documents sync reads as the administrator-provisioned mounted source (see docs.extraSource).
+            - name: FORGECOMMAND_DOCS_EXTRA_DIR
+              value: {{ .Values.docs.extraSource.mountPath | quote }}
+            {{- end }}
+            {{- if .Values.verification.jobFallback.enabled }}
+            # Chart-rendered, non-secret settings for running each check as a Job (see verification.jobFallback).
+            - name: FORGECOMMAND_CHECK_JOBS_CONFIG
+              value: {{ include "forgecommand.checkJobsConfig" . | quote }}
+            {{- end }}
+            {{- if .Values.workerListener.enabled }}
+            - name: FORGECOMMAND_POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            # The worker listener (mutual TLS 1.3) is switched on through the image entrypoint, which turns these variables into --worker-listen, --worker-name and
+            # --worker-allow-unspecified-bind on `serve` (so the chart passes no such arguments).  FORGECOMMAND_WORKER_LISTEN is the real bind HOST:PORT: the pod's own
+            # address (expanded by Kubernetes, so it must stay after FORGECOMMAND_POD_IP), or every interface only when asked for.  The wizard in the pod reads the
+            # same variable only to see that the listener is on.  Nothing here is a secret.  The machine authority lives in the state volume, so a restart keeps it.
+            - name: FORGECOMMAND_WORKER_LISTEN
+              value: {{ printf "%s:%d" (ternary "0.0.0.0" "$(FORGECOMMAND_POD_IP)" .Values.workerListener.bindAllInterfaces) (int .Values.workerListener.port) | quote }}
+            # The names the worker certificate must carry, separated by single spaces (the schema allows no space inside a name).
+            - name: FORGECOMMAND_WORKER_NAMES
+              value: {{ join " " .Values.workerListener.names | quote }}
+            {{- if .Values.workerListener.bindAllInterfaces }}
+            - name: FORGECOMMAND_WORKER_ALLOW_UNSPECIFIED_BIND
+              value: "1"
+            {{- end }}
+            - name: FORGECOMMAND_WORKER_ADDRESS
+              value: {{ $first := index .Values.workerListener.names 0 }}{{ $port := int .Values.workerListener.port }}{{ if eq .Values.workerListener.service.type "NodePort" }}{{ $port = int (required "workerListener.service.nodePort is required when workerListener.service.type is NodePort: it is the port on every node that machines connect to (Kubernetes' usual range is 30000-32767)" .Values.workerListener.service.nodePort) }}{{ end }}{{ printf "%s:%d" (ternary (printf "[%s]" $first) $first (contains ":" $first)) $port | quote }}
+            {{- end }}
+          securityContext:
+            {{- include "forgecommand.controllerSecurityContext" . | nindent 12 }}
+          {{- if or .Values.listener.enabled .Values.workerListener.enabled }}
+          ports:
+            {{- if .Values.listener.enabled }}
+            - name: api
+              containerPort: {{ .Values.listener.port }}
+              protocol: TCP
+            {{- end }}
+            {{- if .Values.workerListener.enabled }}
+            - name: worker
+              containerPort: {{ .Values.workerListener.port }}
+              protocol: TCP
+            {{- end }}
+          {{- end }}
+          startupProbe:
+            {{- include "forgecommand.healthExec" . | nindent 12 }}
+            {{- toYaml .Values.probes.startup | nindent 12 }}
+          livenessProbe:
+            {{- include "forgecommand.healthExec" . | nindent 12 }}
+            {{- toYaml .Values.probes.liveness | nindent 12 }}
+          readinessProbe:
+            {{- include "forgecommand.healthExec" . | nindent 12 }}
+            {{- toYaml .Values.probes.readiness | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: state
+              mountPath: /var/lib/forgecommand
+            - name: tmp
+              mountPath: /tmp
+            - name: projects
+              mountPath: /var/lib/forgecommand-projects
+            {{- if include "forgecommand.callsKubernetes" . }}
+            - name: kube-api
+              mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              readOnly: true
+            {{- end }}
+            {{- range .Values.credentials }}
+            - name: credential-{{ .name }}
+              mountPath: /var/run/secrets/forgecommand/credentials/{{ .name }}
+              readOnly: true
+            {{- end }}
+            {{- if .Values.docs.extraSource.enabled }}
+            - name: docs-extra
+              mountPath: {{ .Values.docs.extraSource.mountPath }}
+              readOnly: true
+            {{- end }}
+            {{- if include "forgecommand.extraCertificates" . }}
+            - name: trust-bundle
+              mountPath: /var/run/forgecommand/trust
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: projects
+          persistentVolumeClaim:
+            claimName: {{ include "forgecommand.projectsClaim" . }}
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi
+        {{- if and .Values.verification.jobFallback.enabled (not .Values.networkPolicy.enabled) }}
+        {{- fail "verification.jobFallback.enabled requires networkPolicy.enabled=true: the check pods have no network only because a NetworkPolicy denies all of their traffic" }}
+        {{- end }}
+        {{- if include "forgecommand.callsKubernetes" . }}
+        # The Kubernetes API credentials for the controller container only (not the init container, not the check pods or worker pods):
+        # a short-lived, audience-bound token, the cluster CA bundle, and the namespace.
+        - name: kube-api
+          projected:
+            defaultMode: 0444
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  expirationSeconds: 3600
+              - configMap:
+                  name: kube-root-ca.crt
+                  items:
+                    - key: ca.crt
+                      path: ca.crt
+              - downwardAPI:
+                  items:
+                    - path: namespace
+                      fieldRef:
+                        fieldPath: metadata.namespace
+        {{- end }}
+        {{- range .Values.credentials }}
+        - name: credential-{{ .name }}
+          secret:
+            secretName: {{ .existingSecret }}
+            defaultMode: 0400
+        {{- end }}
+        {{- if include "forgecommand.extraCertificates" . }}
+        # The extra certificate authority (public certificate text) from an existing Secret that the chart never creates; only the one named key is projected.
+        - name: trust-input
+          secret:
+            secretName: {{ .Values.trust.extraCertificates.existingSecret }}
+            defaultMode: 0444
+            items:
+              - key: {{ .Values.trust.extraCertificates.key | quote }}
+                path: extra-ca.pem
+        - name: trust-bundle
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Mi
+        {{- end }}
+        {{- if .Values.docs.extraSource.enabled }}
+        {{- $docsPath := .Values.docs.extraSource.mountPath }}
+        {{- if or (eq $docsPath "/var/lib/forgecommand") (hasPrefix "/var/lib/forgecommand/" $docsPath) (eq $docsPath "/tmp") (hasPrefix "/tmp/" $docsPath) }}
+        {{- fail "docs.extraSource.mountPath must not be /tmp or lie inside the state volume (/var/lib/forgecommand)" }}
+        {{- end }}
+        - name: docs-extra
+          persistentVolumeClaim:
+            claimName: {{ required "docs.extraSource.existingClaim is required when docs.extraSource.enabled is true" .Values.docs.extraSource.existingClaim }}
+            readOnly: true
+        {{- end }}
+  volumeClaimTemplates:
+    - metadata:
+        name: state
+      spec:
+        accessModes:
+          {{- toYaml .Values.persistence.accessModes | nindent 10 }}
+        {{- if .Values.persistence.storageClassName }}
+        storageClassName: {{ .Values.persistence.storageClassName | quote }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ .Values.persistence.size }}

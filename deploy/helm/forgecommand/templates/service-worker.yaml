@@ -1,0 +1,23 @@
+{{- if .Values.workerListener.enabled }}
+{{- $_ := required "workerListener.names must list the host names or addresses workers connect to (the listener's certificate carries them)" (first .Values.workerListener.names) }}
+# The worker listener (Stage 18a): enrolled machines and Kubernetes pods connect out to it over mutual TLS 1.3.  A Service only (no Ingress): the
+# listener authenticates by client certificate, so it must never be proxied or terminated in front of the controller.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "forgecommand.fullname" . }}-worker
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.workerListener.service.type }}
+  selector:
+    {{- include "forgecommand.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: worker
+      port: {{ .Values.workerListener.port }}
+      {{- if eq .Values.workerListener.service.type "NodePort" }}
+      nodePort: {{ required "workerListener.service.nodePort is required when workerListener.service.type is NodePort: it is the port on every node that machines connect to (Kubernetes' usual range is 30000-32767)" .Values.workerListener.service.nodePort }}
+      {{- end }}
+      targetPort: worker
+      protocol: TCP
+{{- end }}

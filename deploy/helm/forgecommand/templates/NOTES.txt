@@ -1,0 +1,102 @@
+ForgeCommand {{ .Chart.AppVersion }} is installed as release "{{ .Release.Name }}" (one controller, one state volume).
+
+Reach the dashboard and read API without opening any network path.  The controller listens on
+the pod's loopback, so port-forward to the pod:
+
+  kubectl --namespace {{ .Release.Namespace }} port-forward pod/{{ include "forgecommand.fullname" . }}-0 8765:8765
+  then open http://127.0.0.1:8765
+
+Check health at any time:
+
+  kubectl --namespace {{ .Release.Namespace }} exec {{ include "forgecommand.fullname" . }}-0 -- forgecommand --root /var/lib/forgecommand health --probe --require-controller
+{{ if .Values.listener.enabled }}
+The authenticated listener is ON at port {{ .Values.listener.port }} (Service {{ include "forgecommand.fullname" . }}-api).
+{{- if .Values.listener.allowPlainHttp }}
+Plain HTTP is allowed (listener.allowPlainHttp=true): TLS must be terminated by the Ingress or proxy in front of it.
+{{- else }}
+CLOSED until opened: a listener that is not on the loopback needs TLS. Set web_tls in the controller's configuration, or set
+listener.allowPlainHttp=true if an Ingress or proxy in front ends the TLS. Until then the controller refuses the bind and keeps running.
+{{- end }}
+It serves reads and intents only to bearer tokens. It starts listening once the first token is issued
+(until then nothing is bound and the controller runs normally). Issue one inside the pod:
+
+  kubectl --namespace {{ .Release.Namespace }} exec {{ include "forgecommand.fullname" . }}-0 -- forgecommand --root /var/lib/forgecommand token issue --principal <name> --kind human --scope read --expires-in 12h
+{{ else }}
+The authenticated listener Service is OFF (listener.enabled=false), and NetworkPolicy denies all ingress.
+{{ end }}
+{{ if .Values.workerListener.enabled }}
+The WORKER LISTENER is ON at port {{ .Values.workerListener.port }} (Service {{ include "forgecommand.fullname" . }}-worker, type {{ .Values.workerListener.service.type }}; there is no Ingress, because the listener is mutual TLS and must never be proxied).
+Its certificate carries: {{ join ", " .Values.workerListener.names }}. The machine authority is kept in the state volume, so a restart keeps it.
+Make an enrollment code for a machine inside the pod:
+
+  kubectl --namespace {{ .Release.Namespace }} exec {{ include "forgecommand.fullname" . }}-0 -- forgecommand --root /var/lib/forgecommand machine code create --machine-id example-machine
+{{- else }}
+The worker listener is OFF (workerListener.enabled=false).
+{{- end }}
+{{- if .Values.kubernetesWorkers.enabled }}
+
+AGENTS AS KUBERNETES PODS is ON (kubernetesWorkers.enabled=true). The controller's service account "{{ include "forgecommand.controllerServiceAccount" . }}" may create and
+delete Jobs, read pods, their logs and events, and read network policies in namespace "{{ include "forgecommand.workersNamespace" . }}" only (the permissions that
+`forgecommand cluster rbac --print` lists). It cannot read Secrets, change roles or network policies, or reach any other namespace.
+
+This chart does NOT create the worker pods' NetworkPolicy. The cluster's operator applies it, and the controller verifies it before every pod. Then:
+
+  1. Add the cluster (edit cluster.json first: set "access" to {"mode": "in-cluster"}, the namespace, the image pinned by digest, the model servers):
+       kubectl --namespace {{ .Release.Namespace }} exec -i {{ include "forgecommand.fullname" . }}-0 -- forgecommand --root /var/lib/forgecommand cluster add --cluster-id example-cluster --config - < cluster.json
+  2. Print the network policy and have the cluster's operator apply it in namespace "{{ include "forgecommand.workersNamespace" . }}":
+       kubectl --namespace {{ .Release.Namespace }} exec {{ include "forgecommand.fullname" . }}-0 -- forgecommand --root /var/lib/forgecommand cluster policy --print --cluster-id example-cluster
+  3. Check it (permissions, the policy, and a probe pod that proves the pods are cut off), then approve it as the output says:
+       kubectl --namespace {{ .Release.Namespace }} exec {{ include "forgecommand.fullname" . }}-0 -- forgecommand --root /var/lib/forgecommand cluster check --cluster-id example-cluster
+{{- if .Values.networkPolicy.egress.restrict }}
+  NOTE: networkPolicy.egress.restrict is true. Allow the controller to reach the Kubernetes API server in networkPolicy.egress.rules, or the cluster check cannot run.
+{{- end }}
+{{- end }}
+{{ if not .Values.image.digest }}
+WARNING: image.digest is not set, so the image "{{ include "forgecommand.image" . }}" is resolved from a tag, and a tag can be moved to
+different content. Pin the exact image with image.digest=sha256:<64 hex> (the digest of the image you tested and approved).
+{{ end }}
+UPGRADES AND ROLLBACK
+  Every start runs the init container "migrate" first. In upgrade-apply mode it runs
+  `forgecommand upgrade apply`: it takes the controller lock, writes a verified application backup
+  (.runtime/backups/forgecommand-backup-*), migrates, verifies, and appends an upgrade record. An existing
+  database that needs upgrading requires migration.planDigest, the digest printed by `forgecommand upgrade plan`.
+  `helm rollback` after a migration is UNSAFE: the older image cannot read a newer schema. To go back,
+  restore the pre-upgrade backup into a fresh volume instead (restore.* values); do not roll the release
+  back over a migrated database.
+{{ if not .Values.backup.enabled }}
+Backups are not scheduled (backup.enabled=false). Take one before upgrading:
+  kubectl --namespace {{ .Release.Namespace }} exec {{ include "forgecommand.fullname" . }}-0 -- forgecommand --root /var/lib/forgecommand backup create --include-config
+{{ end }}
+Controller-owned required checks run only in isolation, never without it. A default restricted pod cannot create the
+bubblewrap sandbox, so by default those checks fail closed ("sandbox.controller_checks" in `forgecommand doctor`).
+{{- if .Values.verification.jobFallback.enabled }}
+CHECK JOB FALLBACK is ON (verification.jobFallback.enabled=true): when the in-process sandbox cannot start, each check runs as
+a short-lived Job in namespace "{{ .Release.Namespace }}" (no network, non-root, read-only root, limits, a deadline). The controller's
+service account "{{ include "forgecommand.controllerServiceAccount" . }}" can create, read and delete Jobs and read their pods and logs in this namespace only.
+The check Jobs run only a digest-pinned image: without image.digest (or verification.jobFallback.image ending in @sha256:<64 hex>) they are stopped and the chart refuses to render.
+The controller also refuses any result whose pod did not run that digest.
+Confirm the path in use:
+  kubectl --namespace {{ .Release.Namespace }} exec {{ include "forgecommand.fullname" . }}-0 -- forgecommand --root /var/lib/forgecommand doctor --json
+{{- if .Values.networkPolicy.egress.restrict }}
+  NOTE: networkPolicy.egress.restrict is true. The controller must be allowed to reach the Kubernetes API server
+  (add a rule in networkPolicy.egress.rules), or the fallback reports "unavailable" and checks fail closed.
+{{- end }}
+{{- else }}
+To run checks on Kubernetes, enable the Job fallback (verification.jobFallback.enabled=true) or, on a cluster that supports it,
+the pod profile (security.checkSandbox.profile). See the Kubernetes guide.
+{{- end }}
+{{- if .Values.security.checkSandbox.profile }}
+The controller container uses the seccomp profile "{{ .Values.security.checkSandbox.profile }}" from each node's kubelet seccomp directory
+and runs in its own user namespace with an unmasked /proc. The profile file must exist on every node that can run this pod.
+{{- end }}
+{{ if .Values.restore.enabled }}
+RESTORE JOB
+  The restore Job writes into the fresh claim "{{ .Values.restore.targetClaim }}" and the restored controller starts emergency-stopped.
+{{- if .Values.restore.acceptUnauthenticated }}
+  WARNING: restore.acceptUnauthenticated=true. The Job restores WITHOUT checking the backup's authentication code
+  (--accept-unauthenticated). Anyone who could write to the source claim could have altered the backup. Proceed only if
+  you verified the backup another way{{ if .Values.restore.expectedSha256 }}; the expected database SHA-256 is still checked{{ end }}.
+{{- else }}
+  The backup's database must match restore.expectedSha256, the SHA-256 you recorded when the backup was made.
+{{- end }}
+{{ end }}

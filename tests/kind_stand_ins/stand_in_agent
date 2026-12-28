@@ -1,0 +1,41 @@
+#!/usr/local/bin/python3
+"""Stand-in agent program for fc-46i (ACP over stdin/stdout): does what qualification's implementation case asks, through the supervisor's mediated file callbacks."""
+import json, sys
+if "--version" in sys.argv[1:] and "acp" not in sys.argv[1:]:
+    print("omp/18.0.6"); sys.exit(0)
+def send(m):
+    sys.stdout.write(json.dumps(m) + "\n"); sys.stdout.flush()
+def read():
+    line = sys.stdin.readline()
+    return json.loads(line) if line else None
+def call(i, method, params):
+    send({"jsonrpc": "2.0", "id": i, "method": method, "params": params})
+    while True:
+        m = read()
+        if m is None: sys.exit(3)
+        if m.get("id") == i: return m
+sid = "stand-in"
+while True:
+    m = read()
+    if m is None: sys.exit(0)
+    method, ident = m.get("method"), m.get("id")
+    if method == "initialize":
+        send({"jsonrpc": "2.0", "id": ident, "result": {"protocolVersion": 1}})
+    elif method == "session/new":
+        send({"jsonrpc": "2.0", "id": ident, "result": {"sessionId": sid}})
+    elif method == "session/prompt":
+        text = m["params"]["prompt"][0]["text"]
+        marker = "Worker completion is not acceptance.\n"
+        task = json.loads(text[text.index(marker) + len(marker):])
+        objective = str(task.get("objective"))
+        import re
+        found = re.search(r"reading:\s*(.*?\.)(\s|$)", objective)
+        line = found.group(1) if found else "Stand-in line."
+        got = call("r1", "fs/read_text_file", {"sessionId": sid, "path": "/workspace/NOTES.md"})
+        old = (got.get("result") or {}).get("content", "")
+        if old and not old.endswith("\n"): old += "\n"
+        call("w1", "fs/write_text_file", {"sessionId": sid, "path": "/workspace/NOTES.md", "content": old + line + "\n"})
+        result = dict(task["result_template"]); result.update(status="SUCCESS", summary="stand-in agent appended the line", changed_files=["NOTES.md"])
+        call("w2", "fs/write_text_file", {"sessionId": sid, "path": task["result_path"], "content": json.dumps(result)})
+        send({"jsonrpc": "2.0", "id": ident, "result": {"stopReason": "end_turn"}})
+        sys.exit(0)

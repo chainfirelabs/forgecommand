@@ -1,0 +1,18 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"job-result-v1","title":"Result of a job submitted by an automation principal","type":"object","additionalProperties":false,
+ "required":["schema_version","contract_version","job_id","correlation_id","status","final","summary","files_changed","files_truncated","checks","decisions","risks","artifacts","preserved"],
+ "properties":{
+  "schema_version":{"const":"1.0"},
+  "contract_version":{"const":"1"},
+  "job_id":{"type":"string","pattern":"^job-[0-9a-f]{16}$"},
+  "correlation_id":{"type":["string","null"],"maxLength":128,"pattern":"^[A-Za-z0-9._:-]+$"},
+  "status":{"enum":["QUEUED","PLANNING","NEEDS_HUMAN","RUNNING","SUCCEEDED","FAILED","CANCELLED","BLOCKED","UNKNOWN"]},
+  "final":{"type":"boolean"},
+  "summary":{"type":"string","maxLength":2000},
+  "files_changed":{"type":"array","maxItems":500,"items":{"type":"object","additionalProperties":false,"required":["path","change"],"properties":{"path":{"type":"string","maxLength":300},"change":{"enum":["ADDED","MODIFIED","DELETED","CHANGED"]}}}},
+  "files_truncated":{"type":"boolean"},
+  "checks":{"type":"array","maxItems":200,"items":{"type":"object","additionalProperties":false,"required":["name","outcome"],"properties":{"name":{"type":"string","maxLength":300},"outcome":{"enum":["PASSED","FAILED","NOT_RUN","UNKNOWN"]}}}},
+  "decisions":{"type":"array","maxItems":50,"items":{"type":"object","additionalProperties":false,"required":["kind","by","at","words"],"properties":{"kind":{"type":"string"},"by":{"type":"string","maxLength":128},"at":{"type":"string"},"words":{"type":"string","maxLength":600}}}},
+  "risks":{"type":"array","maxItems":50,"items":{"type":"string","maxLength":400}},
+  "artifacts":{"type":"array","maxItems":600,"items":{"type":"object","additionalProperties":false,"required":["kind","ref","sha256"],"properties":{"kind":{"enum":["commit","document","log"]},"ref":{"type":"string"},"sha256":{"type":["string","null"],"pattern":"^[0-9a-f]{64}$"}}}},
+  "preserved":{"type":["object","null"],"additionalProperties":false,"required":["tasks","attempts","commits"],"properties":{"tasks":{"type":"array","items":{"type":"string"}},"attempts":{"type":"array","items":{"type":"string"}},"commits":{"type":"array","items":{"type":"string"}}}}
+ }}

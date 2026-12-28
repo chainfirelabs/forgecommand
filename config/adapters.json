@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "implementations": [
+    {
+      "implementation_id": "codex-cli-v1",
+      "module": "forgecommand.adapter_builtins",
+      "attribute": "CODEX_CLI_V1",
+      "module_sha256": null,
+      "profile_type": "assistant",
+      "adapter_kind": "codex-cli",
+      "protocol": "herdr-structured-assistant-v1",
+      "operations": [
+        "complete",
+        "cancel",
+        "telemetry"
+      ]
+    },
+    {
+      "implementation_id": "omp-acp-v1",
+      "module": "forgecommand.adapter_builtins",
+      "attribute": "OMP_ACP_V1",
+      "module_sha256": null,
+      "profile_type": "runtime",
+      "adapter_kind": "omp-acp",
+      "protocol": "acp-1",
+      "operations": [
+        "validate",
+        "discover",
+        "readiness",
+        "prepare",
+        "start",
+        "deliver",
+        "observe",
+        "cancel",
+        "reconcile",
+        "result",
+        "usage"
+      ]
+    }
+  ]
+}

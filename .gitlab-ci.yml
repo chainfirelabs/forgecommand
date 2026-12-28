@@ -1,0 +1,53 @@
+# ForgeCommand continuous integration: the full deterministic test gate and a scan of the locked packages.
+# Both jobs run on a pipeline schedule, by hand (a web pipeline) and by trigger, never on a push.  A person creates
+# the daily schedule in GitLab (CI/CD, Schedules).  CI is secondary evidence: it never blocks a merge, a push or a release.
+# The gate needs a job build volume on ext4, XFS or Btrfs.  See "Continuous integration" in docs/testing/README.md.
+
+stages: [gate, scan]
+
+# Site settings.  These describe one site's runner; another site overrides them here or in
+# the project's CI/CD variables.  Nothing else in this repository depends on them.
+# A runner whose jobs reach the internet only through a proxy sets HTTP_PROXY and HTTPS_PROXY as
+# project CI/CD variables (Settings, CI/CD, Variables); the tool install uses them and the tests unset them.
+variables:
+  CI_PYTHON_IMAGE: ociproxy.example.test/dockerhub/library/python:3.12   # site setting: image through a pull-through proxy
+  NO_PROXY: gitlab.example.test,localhost,127.0.0.1,.svc,.cluster.local    # site setting
+  SCAN_IMAGE: ""                                                           # site setting: image reference for the scan job to read (empty: the locks only)
+
+gate:
+  stage: gate
+  image: $CI_PYTHON_IMAGE
+  interruptible: true
+  timeout: 120m
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_PIPELINE_SOURCE == "trigger"'
+  script:
+    - bash scripts/ci/gate.sh
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - gate.log
+
+# Vulnerability scan of the locked Python packages (and the image named in SCAN_IMAGE, when a site sets one).
+# Runs on a pipeline schedule (create a daily one), by hand and by trigger; never on a push.  No image builder
+# is available in this job, so the image is read from where it is published rather than built here.
+scan:
+  stage: scan
+  image: $CI_PYTHON_IMAGE
+  needs: []
+  timeout: 20m
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_PIPELINE_SOURCE == "trigger"'
+  script:
+    - python3 scripts/ci/scan.py --out . ${SCAN_IMAGE:+--image "$SCAN_IMAGE"}
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - scan-report.md
+      - scan-report.json

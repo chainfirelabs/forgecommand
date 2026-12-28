@@ -1,0 +1,21 @@
+# Optional override: give this container an agent program (the product image ships none).
+#   FORGECOMMAND_AGENT_PROGRAM=/absolute/path/to/agent docker compose -f deploy/compose/compose.yaml -f deploy/compose/compose.agent.yaml up -d
+#
+# FORGECOMMAND_AGENT_PROGRAM is required and has no default.  It must be the absolute path of a regular file that is one
+# self-contained program.  It is mounted read-only at /usr/local/bin/omp, the path the image's seed configuration uses.
+# Read-only stops the container changing the file; it does not stop the host replacing it.  The program runs as the
+# controller's user (10001) with the controller's state volume visible to it, so use only a program you trust.
+# This file only adds the volume: everything compose.yaml sets (non-root, read-only root, all capabilities dropped,
+# no-new-privileges, loopback-only ports) stays as it is.  Add compose.check-sandbox.yaml as well if you need the check sandbox.
+services:
+  forgecommand:
+    environment:
+      # FC-41.3d9: lets the wizard's printed host commands keep this overlay (the value is the host path; the container only tests that it is set).
+      FORGECOMMAND_AGENT_PROGRAM: ${FORGECOMMAND_AGENT_PROGRAM}
+    volumes:
+      - type: bind
+        source: ${FORGECOMMAND_AGENT_PROGRAM:?FORGECOMMAND_AGENT_PROGRAM must be set to the absolute path of a regular file (your self-contained agent program)}
+        target: /usr/local/bin/omp
+        read_only: true
+        bind:
+          create_host_path: false

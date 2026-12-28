@@ -1,0 +1,72 @@
+{{- if .Values.backup.enabled }}
+# Backups run beside the controller (same node, because the claim is ReadWriteOnce) and write under
+# the state volume with `forgecommand backup create --include-config` (online backup API, verified,
+# manifest with digests, secrets never included).  A backup on the same volume is not a
+# disaster-recovery copy: copy it off the cluster as well.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "forgecommand.fullname" . }}-backup
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.backup.schedule | quote }}
+  suspend: {{ .Values.backup.suspend }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: {{ .Values.backup.successfulJobsHistoryLimit }}
+  failedJobsHistoryLimit: {{ .Values.backup.failedJobsHistoryLimit }}
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: {{ include "forgecommand.name" . }}-backup
+            app.kubernetes.io/instance: {{ .Release.Name }}
+        spec:
+          restartPolicy: Never
+          serviceAccountName: {{ include "forgecommand.fullname" . }}
+          automountServiceAccountToken: false
+          securityContext:
+            {{- include "forgecommand.podSecurityContext" . | nindent 12 }}
+          {{- with .Values.imagePullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - topologyKey: kubernetes.io/hostname
+                  labelSelector:
+                    matchLabels:
+                      {{- include "forgecommand.selectorLabels" . | nindent 22 }}
+          containers:
+            - name: backup
+              image: {{ include "forgecommand.image" . | quote }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              args:
+                {{- if .Values.backup.command }}
+                {{- toYaml .Values.backup.command | nindent 16 }}
+                {{- else }}
+                - backup
+                - create
+                - --include-config
+                {{- end }}
+              securityContext:
+                {{- include "forgecommand.containerSecurityContext" . | nindent 16 }}
+              resources:
+                {{- toYaml .Values.resources | nindent 16 }}
+              volumeMounts:
+                - name: state
+                  mountPath: /var/lib/forgecommand
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: state
+              persistentVolumeClaim:
+                claimName: {{ include "forgecommand.stateClaim" . }}
+            - name: tmp
+              emptyDir:
+                medium: Memory
+                sizeLimit: 64Mi
+{{- end }}

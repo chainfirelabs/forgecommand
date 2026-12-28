@@ -1,0 +1,18 @@
+{
+  "object_id": "example-environment",
+  "payload": {
+    "acceptance_criteria": ["example-repo/tests-pass"],
+    "artifacts": ["example-output"],
+    "environment_id": "example-environment",
+    "nodes": [{"checks": ["example-repo/tests-unit"], "depends_on": [], "inputs": ["brief"], "kind": "repository", "member_id": "example-repo", "node_id": "example-repo-root", "order": 0, "outputs": ["example-output"], "scopes": ["example-repo/src/**"]}],
+    "policy": {"ordering": "TOPOLOGICAL", "policy_digest": "0000000000000000000000000000000000000000000000000000000000000000", "policy_id": "example-policy"},
+    "qualification_requirements": ["qualified local capability"],
+    "repositories": [{"base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "checks": ["example-repo/tests-unit"], "member_id": "example-repo", "ref_policy": {"kind": "PINNED_BASE", "ref": "refs/heads/main"}, "repository_id": "owner/example-repo", "scopes": ["example-repo/src/**"]}],
+    "resource_nodes": [],
+    "risk": "LOW",
+    "legacy_checks": [],
+    "service_nodes": []
+  },
+  "payload_sha256": "e0ff9708bc2181f68773315a2cb75b1c58ae06155fec5e144bc67c26180e656b",
+  "schema_version": "1.0"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "object_id", "payload", "payload_sha256"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "object_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtime_adapter_id", "adapter_kind", "adapter_protocol", "executable", "executable_digest", "build", "configuration_digest", "capabilities", "limits", "sandbox", "command_policy", "credential_profile_id"],
+      "properties": {
+        "runtime_adapter_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+        "adapter_kind": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+        "adapter_protocol": {"const": "acp-1"},
+        "executable": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^/(?!\\.\\.(?:/|$))(?!.*?/\\.\\.(?:/|$))[^\\x00-\\x1f\\x7f]+$"},
+        "executable_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "build": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "^(?!.*[\\u0000-\\u001F\\u007F]).*\\S.*$"},
+        "configuration_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "capabilities": {"type": "object", "additionalProperties": false, "required": ["discovery", "readiness", "create", "deliver", "observe", "cancel", "reconcile", "structured_result", "usage_reporting", "offline"], "properties": {"discovery": {"type": "boolean"}, "readiness": {"type": "boolean"}, "create": {"type": "boolean"}, "deliver": {"type": "boolean"}, "observe": {"type": "boolean"}, "cancel": {"type": "boolean"}, "reconcile": {"type": "boolean"}, "structured_result": {"type": "boolean"}, "usage_reporting": {"type": "boolean"}, "offline": {"type": "boolean"}}},
+        "limits": {"type": "object", "additionalProperties": false, "required": ["message_bytes", "file_bytes", "attempt_write_bytes", "output_bytes", "runtime_seconds", "max_concurrency"], "properties": {"message_bytes": {"type": "integer", "minimum": 1, "maximum": 1048576}, "file_bytes": {"type": "integer", "minimum": 1, "maximum": 1048576}, "attempt_write_bytes": {"type": "integer", "minimum": 1, "maximum": 16777216}, "output_bytes": {"type": "integer", "minimum": 1, "maximum": 2097152}, "runtime_seconds": {"type": "integer", "minimum": 1, "maximum": 86400}, "max_concurrency": {"type": "integer", "minimum": 1, "maximum": 64}}},
+        "sandbox": {"const": "bubblewrap-networkless-v1"},
+        "command_policy": {"const": "beta-2.0-v1"},
+        "credential_profile_id": {"type": "null"}
+      }
+    }
+  }
+}

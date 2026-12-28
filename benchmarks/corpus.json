@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "inference_slots": 2,
+  "worker_counts": [1, 2, 4],
+  "tasks": [
+    "simple-one-file-edit", "multi-file-change", "bug-fix-with-tests", "refactor",
+    "test-only", "intentional-no-change", "blocked-worker", "stalled-worker",
+    "dependency-bound", "deliberate-git-conflict"
+  ],
+  "status": "NOT_RUN"
+}
+

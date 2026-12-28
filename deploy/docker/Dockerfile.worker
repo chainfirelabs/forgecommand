@@ -1,0 +1,78 @@
+# ForgeCommand worker image: a REFERENCE RECIPE for the pods a Kubernetes cluster runs agents in (Stage 18b).
+#
+# ForgeCommand never builds, pushes or pulls an image itself.  You build this (or your own), push it to a registry your cluster can pull from, and give the cluster's configuration the image
+# reference PINNED BY DIGEST (registry.example.test/forgecommand-worker@sha256:<64 hex digits>).  A tag is refused: a tag can change under the controller, a digest cannot.  The controller checks,
+# for every step, that the pod really ran that digest.
+#
+# The image build installs only from deploy/wheelhouse; fetch every wheel first with `python3 scripts/build_offline_bundle.py wheels deploy/wheelhouse` (a plain `pip download` leaves pyrsistent out).
+# The operating-system packages come from the same dated Debian snapshot as the controller image (DEBIAN_SNAPSHOT, the same value as in the Dockerfile), and an upgrade step
+# brings every package already in the base up to it.  Move both dates together at each release.
+#
+# Build from the repository root, with the agent program you have qualified next to the Dockerfile's context:
+#   docker build --pull=false -f deploy/docker/Dockerfile.worker --build-arg AGENT_PROGRAM=path/inside/context/agent -t registry.example.test/forgecommand-worker:build .
+#   docker push registry.example.test/forgecommand-worker:build            # then read the digest the registry reports and use it in the cluster configuration
+#
+# What the image must have, and what it must not:
+#   * the forgecommand-worker command (this repository's wheel; no other Python dependency than jsonschema), git, OpenSSL 3.0 or newer, bubblewrap (for a sandbox cluster) and CA certificates;
+#   * the one agent program version this controller has qualified, at the absolute path the cluster configuration names (agent_executable);
+#   * no credential of any kind: no registry login, no Kubernetes token, no Git credential, no API key.  The pod is given one one-use job token in its environment, and nothing else;
+#   * a non-root user (the pod runs as 10001) and nothing that needs a writable root file system: the pod's root is read-only, /work is its working storage and /tmp is in memory.
+ARG PYTHON_IMAGE=python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+
+# ---- stage 1: the wheel and an offline-installed virtual environment (the same hash-checked wheelhouse as the controller image)
+FROM ${PYTHON_IMAGE} AS build
+WORKDIR /src
+COPY deploy/wheelhouse/ /wheelhouse/
+RUN cd /wheelhouse && sha256sum --check --strict MANIFEST.sha256
+RUN python -m pip install --no-index --find-links /wheelhouse --require-hashes -r /wheelhouse/build.lock
+COPY pyproject.toml LICENSE NOTICE THIRD-PARTY-NOTICES.md ./
+COPY bin/ bin/
+COPY src/ src/
+RUN python -m pip wheel --no-index --no-build-isolation --no-deps --wheel-dir /dist .
+RUN python -m venv --without-pip /opt/forgecommand \
+ && python -m pip --python /opt/forgecommand/bin/python install --no-index --find-links /wheelhouse --require-hashes -r /wheelhouse/runtime.lock \
+ && python -m pip --python /opt/forgecommand/bin/python install --no-index --no-deps /dist/forgecommand-*.whl
+
+# ---- stage 2: the pod's image
+FROM ${PYTHON_IMAGE} AS runtime
+ARG AGENT_PROGRAM
+LABEL org.opencontainers.image.title="ForgeCommand worker" \
+      org.opencontainers.image.description="The pod image ForgeCommand runs one agent step in. Reference recipe." \
+      org.opencontainers.image.vendor="ChainFire Labs" \
+      org.opencontainers.image.licenses="Apache-2.0"
+# The packages come from the same dated Debian snapshot as the controller image (see the comment above its DEBIAN_SNAPSHOT line for why the signature checks stay on
+# and one date check is switched off).  If build containers cannot resolve snapshot.debian.org, build with `--network host` (for the build only).
+ARG DEBIAN_SNAPSHOT=20261213T000000Z
+RUN . /etc/os-release \
+ && rm -f /etc/apt/sources.list /etc/apt/sources.list.d/debian.sources \
+ && printf 'deb http://snapshot.debian.org/archive/debian/%s/ %s main\ndeb http://snapshot.debian.org/archive/debian/%s/ %s-updates main\ndeb http://snapshot.debian.org/archive/debian-security/%s/ %s-security main\n' \
+      "$DEBIAN_SNAPSHOT" "$VERSION_CODENAME" "$DEBIAN_SNAPSHOT" "$VERSION_CODENAME" "$DEBIAN_SNAPSHOT" "$VERSION_CODENAME" > /etc/apt/sources.list \
+ && printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/10-snapshot
+RUN apt-get update \
+ && apt-get -y --no-install-recommends upgrade \
+ && apt-get install -y --no-install-recommends git bubblewrap openssl ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ && groupadd --gid 10001 forgecommand \
+ && useradd --uid 10001 --gid 10001 --no-create-home --home-dir /work/home --shell /usr/sbin/nologin forgecommand
+# FC-41.3d10: the python base keeps its interpreter under /usr/local/bin only; the worker self-test probe and the relay use the fixed path /usr/bin/python3.
+RUN ln -s /usr/local/bin/python3 /usr/bin/python3 && /usr/bin/python3 -I -S -c pass
+# RC-S5i: the worker sandbox has no loader cache, so the interpreter needs its library in the system library folder (see the note in the controller image's Dockerfile).
+RUN cp -p /usr/local/lib/libpython3.12.so.1.0 /usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0
+# R14-DEP-APPLY-2: the base image's own pip is not used here (the application's environment above was made --without-pip and is filled in the build stage),
+# and the scanner reports advisories against the pip the base ships.  Removing it with itself takes its package, its metadata and its command-line entry
+# points and nothing else; the build fails if it is still importable.  The build stage keeps its pip.
+RUN python -m pip uninstall -y pip \
+ && ! python -c "import pip" 2>/dev/null
+COPY --from=build /opt/forgecommand /opt/forgecommand
+# The qualified agent program, at the path the cluster configuration names as agent_executable.
+COPY ${AGENT_PROGRAM} /opt/agent/bin/agent
+RUN chmod 0755 /opt/agent/bin/agent
+ENV PATH=/opt/forgecommand/bin:/usr/local/bin:/usr/bin:/bin \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/work/home
+USER 10001:10001
+WORKDIR /work
+# The Job ForgeCommand makes sets the command (forgecommand-worker pod); the image has no default that could run anything else by accident.
+ENTRYPOINT ["/opt/forgecommand/bin/forgecommand-worker"]
+CMD ["--help"]

@@ -1,0 +1,23 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"activity-v1","title":"The hub activity summary: counts only (the answer of GET /api/v1/activity)","type":"object","additionalProperties":false,
+ "required":["schema_version","data","meta"],
+ "properties":{
+  "schema_version":{"const":"1.0"},
+  "data":{"type":"object","additionalProperties":false,
+   "required":["product","version","database_schema_version","rollout_mode","integrity","switches","work","operator","last_activity_at"],
+   "properties":{
+    "product":{"const":"forgecommand"},
+    "version":{"type":"string","minLength":1,"maxLength":64,"description":"The controller's package version."},
+    "database_schema_version":{"type":"integer","minimum":1},
+    "rollout_mode":{"type":"string","minLength":1,"maxLength":40,"description":"The controller's rollout mode (for example SHADOW), or UNKNOWN when it cannot be read."},
+    "integrity":{"enum":["ok","failed","unknown"],"description":"The database's quick check, cached for five minutes; unknown when it could not finish."},
+    "switches":{"type":"object","additionalProperties":false,"required":["paused","draining","emergency_stop"],
+     "properties":{"paused":{"type":"boolean"},"draining":{"type":"boolean"},"emergency_stop":{"type":"boolean"}}},
+    "work":{"type":"object","additionalProperties":false,"required":["running","queued","needs_person","stopped","finished_last_24h"],
+     "properties":{"running":{"type":"integer","minimum":0},"queued":{"type":"integer","minimum":0},"needs_person":{"type":"integer","minimum":0},"stopped":{"type":"integer","minimum":0},"finished_last_24h":{"type":"integer","minimum":0}}},
+    "operator":{"type":"object","additionalProperties":false,"required":["HEALTHY","WAITING","DEGRADED","BLOCKED","NEEDS_OPERATOR_ACTION","FAILED"],
+     "properties":{"HEALTHY":{"type":"integer","minimum":0},"WAITING":{"type":"integer","minimum":0},"DEGRADED":{"type":"integer","minimum":0},"BLOCKED":{"type":"integer","minimum":0},
+                   "NEEDS_OPERATOR_ACTION":{"type":"integer","minimum":0},"FAILED":{"type":"integer","minimum":0}}},
+    "last_activity_at":{"type":["string","null"],"maxLength":40,"description":"The time of the newest audit record, or null when there is none."}}},
+  "meta":{"type":"object","additionalProperties":false,"required":["source","collected_at","database_schema_version","audit_high_watermark","limit","offset","has_more"],
+   "properties":{"source":{"const":"controller_sqlite"},"collected_at":{"type":"string","maxLength":40},"database_schema_version":{"type":"integer","minimum":1},
+                 "audit_high_watermark":{"type":"integer","minimum":0},"limit":{"type":"integer"},"offset":{"type":"integer"},"has_more":{"type":"boolean"}}}}}

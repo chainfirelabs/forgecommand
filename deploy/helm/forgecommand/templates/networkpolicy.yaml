@@ -1,0 +1,108 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "forgecommand.fullname" . }}
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "forgecommand.selectorLabels" . | nindent 6 }}
+  policyTypes:
+    - Ingress
+    {{- if .Values.networkPolicy.egress.restrict }}
+    - Egress
+    {{- end }}
+  {{- $api := and .Values.listener.enabled .Values.networkPolicy.ingress.from }}
+  {{- if or $api .Values.workerListener.enabled }}
+  ingress:
+    {{- if $api }}
+    - from:
+        {{- toYaml .Values.networkPolicy.ingress.from | nindent 8 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.listener.port }}
+    {{- end }}
+    {{- if .Values.workerListener.enabled }}
+    # The worker listener: enrolled machines and worker pods connect in over mutual TLS 1.3 (a client certificate is required on every route but enrollment and
+    # a pod's redeem).  From anywhere unless workerListener.allowFrom narrows it.
+    - ports:
+        - protocol: TCP
+          port: {{ .Values.workerListener.port }}
+      {{- with .Values.workerListener.allowFrom }}
+      from:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- end }}
+  {{- else }}
+  ingress: []
+  {{- end }}
+  {{- if .Values.networkPolicy.egress.restrict }}
+  egress:
+    {{- if .Values.networkPolicy.egress.allowDns }}
+    - ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    {{- end }}
+    {{- with .Values.networkPolicy.egress.rules }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if and .Values.networkPolicy.enabled (or .Values.backup.enabled .Values.restore.enabled) }}
+---
+# Backup and restore Job pods carry their own labels, so the policy above does not select them.  They only read and write mounted
+# claims, so they get no ingress and no egress at all.  A custom backup.command that must reach an off-cluster target can be allowed
+# with networkPolicy.jobs.egress.rules (raw NetworkPolicyEgressRule items).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "forgecommand.fullname" . }}-jobs
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values:
+          - {{ printf "%s-backup" (include "forgecommand.name" .) | quote }}
+          - {{ printf "%s-restore" (include "forgecommand.name" .) | quote }}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress: []
+  {{- with .Values.networkPolicy.jobs.egress.rules }}
+  egress:
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+  egress: []
+  {{- end }}
+{{- end }}
+{{- if and .Values.networkPolicy.enabled .Values.verification.jobFallback.enabled }}
+---
+# The Job fallback's check pods run candidate code.  They get no ingress and no egress at all (not even DNS), so a check
+# cannot reach the Kubernetes API, the controller, a model server, or the internet.  The cluster's network plugin must
+# enforce NetworkPolicy for this to hold; without enforcement the object exists but nothing blocks traffic.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "forgecommand.fullname" . }}-checks
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/name: {{ include "forgecommand.checkName" . | quote }}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress: []
+  egress: []
+{{- end }}

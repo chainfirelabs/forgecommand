@@ -1,0 +1,60 @@
+# ForgeCommand controller, single instance.  From the repository root:
+#   docker compose -f deploy/compose/compose.yaml up -d
+# with the controller image already loaded or built on this host (the image build needs the dependency wheels fetched first:
+# python3 scripts/build_offline_bundle.py wheels deploy/wheelhouse; see the Dockerfile and docs/guides/offline-bundle.md).  `up --build` fails on a fresh checkout without them.
+# Upgrades: sh deploy/compose/upgrade.sh plan --image NEW (the container does not migrate its database on start).
+# The controller's own dashboard listens on the container's loopback only.  The
+# published port below stays on the host's loopback and serves nothing until
+# the authenticated listener is enabled (FORGECOMMAND_API_LISTEN=0.0.0.0:8766) and some way
+# to sign in exists: an active access token, an active account with a password or an unexpired setup code, or a sign-in provider.
+# Until then the controller runs and the listener is not started.
+# The listener is https-only unless plain http is chosen in settings.sh (settings.sh plan|apply --listen ADDR --allow-plain-http writes FORGECOMMAND_API_ALLOW_PLAIN_HTTP=1; ECO-D-113).
+# Behind a reverse proxy, a plain-http listener answers its public name only once it is given: settings.sh plan|apply --allow-host NAME.
+name: forgecommand
+services:
+  forgecommand:
+    image: ${FORGECOMMAND_IMAGE:-forgecommand:1.0.0}
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    user: "10001:10001"
+    init: true
+    read_only: true
+    privileged: false
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m,mode=1777
+    volumes:
+      - forgecommand-state:/var/lib/forgecommand
+      - forgecommand-projects:/var/lib/forgecommand-projects
+    ports:
+      - "127.0.0.1:${FORGECOMMAND_PUBLISH_PORT:-8766}:8766"
+    # A model server on the Docker host is reached as host.docker.internal (it must listen on an address the container can reach, not only 127.0.0.1).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      FORGECOMMAND_API_LISTEN: ${FORGECOMMAND_API_LISTEN:-}
+      FORGECOMMAND_API_ALLOW_PLAIN_HTTP: ${FORGECOMMAND_API_ALLOW_PLAIN_HTTP:-}
+      FORGECOMMAND_PUBLISHED_PORT: ${FORGECOMMAND_PUBLISH_PORT:-8766}
+      FORGECOMMAND_API_ALLOW_ORIGIN: ${FORGECOMMAND_API_ALLOW_ORIGIN:-}
+      FORGECOMMAND_API_TRUSTED_PROXIES: ${FORGECOMMAND_API_TRUSTED_PROXIES:-}
+      # The public host name(s) a reverse proxy forwards, comma-separated; set with settings.sh plan|apply --allow-host NAME.
+      FORGECOMMAND_API_ALLOW_HOST: ${FORGECOMMAND_API_ALLOW_HOST:-}
+      FORGECOMMAND_COMPOSE_PROJECT: ${COMPOSE_PROJECT_NAME:-forgecommand}
+      # Marks this container as the Compose install, so a refusal names the Compose commands (settings.sh) to fix it.
+      FORGECOMMAND_COMPOSE: "1"
+    # Bounds for a shared Docker host. Checks of large repositories run inside this container; raise the memory with the guided settings step
+    # (sh deploy/compose/settings.sh plan --memory-limit SIZE, for example 6g), which writes FORGECOMMAND_MEMORY_LIMIT for you.
+    mem_limit: ${FORGECOMMAND_MEMORY_LIMIT:-4g}
+    pids_limit: 512
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  # The state volume's name defaults to what Compose has always used.  The container restore command (deploy/compose/restore.sh) sets FORGECOMMAND_STATE_VOLUME in .env
+  # to switch to a restored volume, so nobody edits this file.
+  forgecommand-state:
+    name: "${FORGECOMMAND_STATE_VOLUME:-${COMPOSE_PROJECT_NAME:-forgecommand}_forgecommand-state}"
+  forgecommand-projects: {}

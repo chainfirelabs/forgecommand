@@ -1,0 +1,12 @@
+{
+  "legacy_pane_runtime": {
+    "enabled": true,
+    "session": "example-session",
+    "launch_files": {
+      "configuration_files": ["settings/first.yml", "settings/second.yml"],
+      "prompt_files": ["notes/first.md", "notes/second.md"],
+      "extension_file": "home/addons/state-report.ts",
+      "agent_folder": "home"
+    }
+  }
+}

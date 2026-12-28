@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "version": "2026-09-12.1",
+  "repositories": {
+    "example/forgecommand": {
+      "provider": "github",
+      "owner_or_namespace": "example",
+      "remote_url": "LOCAL_ONLY_PENDING_REVIEW",
+      "authoritative_remote": "origin",
+      "local_checkout": "/srv/example/forgecommand",
+      "default_branch": "main",
+      "visibility": "private",
+      "network_requirement": "none",
+      "credential_profile": "example_github",
+      "policy_profile": "orchestrator_core",
+      "integration_strategy": "change_request",
+      "publication_targets": []
+    }
+  }
+}

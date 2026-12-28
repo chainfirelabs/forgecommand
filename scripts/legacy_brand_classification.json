@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "description": "Classification of every remaining legacy-brand ('herdr') reference. First matching rule wins; see scripts/legacy_brand_scan.py.",
+  "rules": [
+    {
+      "id": "tp-runtime-adapter",
+      "glob": "src/forgecommand/runtime/herdr.py",
+      "class": "THIRD_PARTY",
+      "reason": "Adapter for the upstream Herdr TUI executable, named session and JSON protocol."
+    },
+    {
+      "id": "tp-neutrality-ratchet-module-path",
+      "glob": "tests/test_neutrality_scan.py",
+      "pattern": "^runtime/herdr\\.py$",
+      "class": "THIRD_PARTY",
+      "reason": "Module path of the upstream Herdr TUI adapter in the neutrality scan's runtime-name ratchet."
+    },
+    {
+      "id": "dnc-neutrality-scan-forbidden-values",
+      "glob": "tests/test_neutrality_scan.py",
+      "pattern": "^(herdr|herdr-[a-z]+-deployment|docs/herdr-api-)$",
+      "class": "DO_NOT_CHANGE",
+      "reason": "The workstation-value scan names the fixed deployment repository, a retired host name and the upstream Herdr protocol schema file so that they can never appear in the product."
+    },
+    {
+      "id": "dnc-starter-skills-denylist",
+      "glob": "tests/test_starter_skills.py",
+      "pattern": "^herdr$",
+      "class": "DO_NOT_CHANGE",
+      "reason": "The starter-skill test's denylist names the former product name so that a shipped starter skill can never carry it."
+    },
+    {
+      "id": "tp-runtime-adapter-test",
+      "glob": "tests/test_herdr_runtime.py",
+      "class": "THIRD_PARTY",
+      "reason": "Tests of the upstream Herdr TUI adapter."
+    },
+    {
+      "id": "tp-pane-runtime-optional-test",
+      "glob": "tests/test_pane_runtime_optional.py",
+      "class": "THIRD_PARTY",
+      "reason": "Tests that the optional adapter for the upstream Herdr TUI is not built, called or mentioned while it is off (they assert on the word and on the controller attribute that holds it)."
+    },
+    {
+      "id": "tp-prose-controller",
+      "glob": "src/forgecommand/controller.py",
+      "pattern": "^(Herdr|herdr|Herdr\\.)$",
+      "line_pattern": "Herdr (remains|named session|workspace response|worker completed)|requires Herdr|\\\"herdr\\\"|self\\.herdr|TUI|in Herdr",
+      "class": "THIRD_PARTY",
+      "reason": "Error text, comments and actor labels that describe the upstream Herdr TUI runtime."
+    },
+    {
+      "id": "tp-prose-dispatch",
+      "glob": "src/forgecommand/dispatch.py",
+      "pattern": "^(Herdr|herdr|Herdr\\.)$",
+      "line_pattern": "Herdr (remains|named session|workspace response|worker completed)|requires Herdr|\\\"herdr\\\"|self\\.herdr|TUI|in Herdr",
+      "class": "THIRD_PARTY",
+      "reason": "Error text, comments and actor labels that describe the upstream Herdr TUI runtime."
+    },
+    {
+      "id": "tp-prose-acp-runtime",
+      "glob": "src/forgecommand/acp_runtime_controller.py",
+      "pattern": "^(Herdr|herdr|Herdr\\.)$",
+      "line_pattern": "Herdr (remains|named session|workspace response|worker completed)|requires Herdr|\\\"herdr\\\"|self\\.herdr|TUI|in Herdr",
+      "class": "THIRD_PARTY",
+      "reason": "Error text, comments and actor labels that describe the upstream Herdr TUI runtime."
+    },
+    {
+      "id": "tp-prose-verification-flow",
+      "glob": "src/forgecommand/verification_flow.py",
+      "pattern": "^(Herdr|herdr|Herdr\\.)$",
+      "line_pattern": "Herdr (remains|named session|workspace response|worker completed)|requires Herdr|\\\"herdr\\\"|self\\.herdr|TUI|in Herdr",
+      "class": "THIRD_PARTY",
+      "reason": "Error text, comments and actor labels that describe the upstream Herdr TUI runtime."
+    },
+    {
+      "id": "tp-prose-doctor",
+      "glob": "src/forgecommand/doctor.py",
+      "pattern": "^Herdr$",
+      "line_pattern": "(named Herdr session|Herdr protocol)",
+      "class": "THIRD_PARTY",
+      "reason": "Doctor messages about the upstream Herdr named session and protocol."
+    },
+    {
+      "id": "compat-legacy-setup-tests",
+      "glob": "tests/test_workstation_setup.py",
+      "pattern": "herdr",
+      "line_pattern": "herdr-conductor|herdr-[a-z]+-deployment|herdr\\\"",
+      "class": "COMPATIBILITY",
+      "reason": "Tests that the retired legacy launcher/unit names and the retired profile and template IDs are not recognized or accepted by setup."
+    },
+    {
+      "id": "compat-cli-defaults-test",
+      "glob": "tests/test_cli_defaults.py",
+      "pattern": "herdr|Herdr",
+      "class": "COMPATIBILITY",
+      "reason": "Test that the current operator documents no longer carry the retired workstation names."
+    },
+    {
+      "id": "compat-legacy-subject",
+      "glob": "src/forgecommand/results.py",
+      "pattern": "^herdr$",
+      "line_pattern": "herdr candidate",
+      "class": "COMPATIBILITY",
+      "reason": "READ_COMPATIBILITY: a candidate commit subject written before the rebrand is adopted exactly during recovery."
+    },
+    {
+      "id": "compat-legacy-subject-test",
+      "glob": "tests/test_controller.py",
+      "pattern": "herdr",
+      "line_pattern": "herdr candidate|herdr-integration|READ_COMPATIBILITY",
+      "class": "COMPATIBILITY",
+      "reason": "Tests of pre-rebrand commit-subject, integration-branch and socket-path recovery."
+    },
+    {
+      "id": "compat-legacy-catalog-fixture-test",
+      "glob": "tests/test_controller.py",
+      "pattern": "^example/herdr-conductor(/controller)?$",
+      "line_pattern": "check_catalog",
+      "class": "DO_NOT_CHANGE",
+      "reason": "PRESERVE_HISTORY: the controller test fixture keeps a check-catalog entry in the legacy herdr-conductor/<check> namespace (a persisted policy identity), bound to its legacy repository id."
+    },
+    {
+      "id": "compat-refusal-names-no-legacy-brand-test",
+      "glob": "tests/test_environment_check_binding.py",
+      "pattern": "^herdr$",
+      "line_pattern": "assertNotIn\\(\"herdr\"",
+      "class": "COMPATIBILITY",
+      "reason": "A test asserts that an environment-check refusal message names no legacy-brand word; the word appears only as the negative assertion's needle."
+    },
+    {
+      "id": "compat-route-matrix-status-key",
+      "glob": "tests/fixtures/route_matrix.json",
+      "pattern": "^herdr$",
+      "class": "COMPATIBILITY",
+      "reason": "The route matrix pins GET /api/v1/status as served, which still names this key for the optional pane runtime."
+    },
+    {
+      "id": "compat-upgrade-test",
+      "glob": "tests/test_rebrand_upgrade.py",
+      "pattern": "herdr|Herdr",
+      "class": "COMPATIBILITY",
+      "reason": "Pre-rebrand upgrade fixtures and assertions."
+    },
+    {
+      "id": "compat-scan-tool",
+      "glob": "scripts/legacy_brand_scan.py",
+      "pattern": "herdr|Herdr",
+      "class": "DO_NOT_CHANGE",
+      "reason": "The scan tool names the legacy brand it searches for."
+    },
+    {
+      "id": "compat-scan-tool-test",
+      "glob": "tests/test_legacy_brand_scan.py",
+      "pattern": "herdr|Herdr",
+      "class": "DO_NOT_CHANGE",
+      "reason": "Scan tool unit tests use legacy-brand fixtures."
+    },
+    {
+      "id": "compat-scan-classification",
+      "glob": "scripts/legacy_brand_classification.json",
+      "pattern": "herdr|Herdr|HERDR",
+      "class": "DO_NOT_CHANGE",
+      "reason": "The classification rules and reasons necessarily quote legacy names."
+    },
+    {
+      "id": "hist-platform-handoff",
+      "glob": "docs/platform-*.md",
+      "class": "HISTORICAL",
+      "reason": "Dated platform handoff and qualification evidence documents."
+    },
+    {
+      "id": "tp-runtime-attribute-src",
+      "glob": "src/forgecommand/*.py",
+      "pattern": "^(self\\.herdr|herdr|\\.runtime\\.herdr)$",
+      "line_pattern": "self\\.herdr|\\.herdr|\\\"herdr\\\"|herdr = |herdr=|import",
+      "class": "THIRD_PARTY",
+      "reason": "The controller's `herdr` runtime attribute and status key for the upstream Herdr TUI."
+    },
+    {
+      "id": "tp-tests-prose",
+      "glob": "tests/*.py",
+      "pattern": "^(Herdr|herdr|Herdr's)$",
+      "line_pattern": "Herdr|herdr_|\\.herdr|_herdr_|herdr_is_unavailable|herdr_extension",
+      "class": "THIRD_PARTY",
+      "reason": "Test names, comments and doubles describing the upstream Herdr TUI runtime."
+    },
+    {
+      "id": "tp-tests-guide-assessment-runtime",
+      "glob": "tests/guide_assessment_step.py",
+      "pattern": "^controller\\.herdr$",
+      "class": "THIRD_PARTY",
+      "reason": "The TEST-ONLY guide fixture sets the controller's `herdr` runtime attribute (the upstream Herdr TUI) for its worker stand-ins."
+    },
+    {
+      "id": "tp-tests-names",
+      "glob": "tests/*.py",
+      "pattern": "^test_.*herdr",
+      "class": "THIRD_PARTY",
+      "reason": "Test method names covering the upstream Herdr TUI runtime."
+    },
+    {
+      "id": "tp-tests-runtimeapi",
+      "glob": "tests/*.py",
+      "pattern": "^(/tmp/herdr\\.sock|HerdrRuntimeTests|upstream-Herdr|VERY-LONG-TASK-NAME-THAT-EXCEEDS-HERDR-LIMIT)$",
+      "class": "THIRD_PARTY",
+      "reason": "Upstream Herdr runtime test fixtures (socket path, upstream-Herdr wording, HerdrRuntimeTests)."
+    },
+    {
+      "id": "preserve-schema-ids",
+      "glob": "schemas/**",
+      "pattern": "^https://local\\.invalid/herdr-conductor/",
+      "class": "DO_NOT_CHANGE",
+      "reason": "PRESERVE_HISTORY: JSON-Schema $id URIs are versioned contract identifiers."
+    },
+    {
+      "id": "preserve-packaged-schema-ids",
+      "glob": "src/forgecommand/schemas/**",
+      "pattern": "^https://local\\.invalid/herdr-conductor/",
+      "class": "DO_NOT_CHANGE",
+      "reason": "PRESERVE_HISTORY: the packaged copies of the deployment-profile and bundle schemas keep the same versioned $id as schemas/ (a wheel install reads these)."
+    },
+    {
+      "id": "preserve-schema-consts",
+      "glob": "schemas/**",
+      "pattern": "^herdr-conductor$",
+      "class": "DO_NOT_CHANGE",
+      "reason": "PRESERVE_HISTORY: schema enum/const values that are persisted contract values."
+    },
+    {
+      "id": "preserve-profile-authority",
+      "glob": "examples/config/deployment-profiles/*.json",
+      "pattern": "^herdr-conductor$",
+      "class": "DO_NOT_CHANGE",
+      "reason": "PRESERVE_HISTORY: persisted authority value in the deployment-profile contract."
+    },
+    {
+      "id": "preserve-config-runtime",
+      "glob": "examples/config/**",
+      "pattern": "^herdr_(session|version|protocol)$",
+      "class": "THIRD_PARTY",
+      "reason": "Upstream Herdr session and version fields in configuration."
+    },
+    {
+      "id": "tp-sqlite-columns",
+      "glob": "**",
+      "pattern": "herdr_(workspace|pane)_id",
+      "class": "THIRD_PARTY",
+      "reason": "SQLite columns and their accessors hold upstream Herdr TUI workspace/pane identities (no table renames in Stage 7)."
+    },
+    {
+      "id": "tp-capability-ids",
+      "glob": "**",
+      "pattern": "^herdr-(omp|tui)(:|$)",
+      "class": "THIRD_PARTY",
+      "reason": "herdr-omp:<endpoint> capability IDs and the herdr-tui transport name the upstream Herdr TUI runtime and are persisted in capability claims."
+    },
+    {
+      "id": "tp-session-config",
+      "glob": "**",
+      "pattern": "herdr_session",
+      "class": "THIRD_PARTY",
+      "reason": "herdr_session is the persisted controller.json key naming the upstream Herdr named session."
+    },
+    {
+      "id": "tp-runtime-off-in-test",
+      "glob": "tests/test_controller.py",
+      "pattern": "^self\\.controller\\.herdr$",
+      "class": "THIRD_PARTY",
+      "reason": "A controller test sets the optional upstream Herdr pane-runtime adapter (controller.herdr) to None to prove the no-runtime path."
+    },
+    {
+      "id": "tp-runtime-symbols",
+      "glob": "**",
+      "pattern": "(HerdrRuntime|HerdrSnapshot|\\bherdr\\.(health|snapshot|close_workspace|create_workspace|start_omp|list_agents|prompt_agent)|runtime\\.herdr)",
+      "class": "THIRD_PARTY",
+      "reason": "Runtime-adapter symbols for the upstream Herdr TUI (HerdrRuntime/HerdrSnapshot, controller.herdr.<method>, runtime.herdr module)."
+    },
+    {
+      "id": "tp-status-fields",
+      "glob": "**",
+      "pattern": "^(herdr_(version|protocol|healthy|agent_name|check)|HERDR_UNAVAILABLE)$",
+      "class": "THIRD_PARTY",
+      "reason": "Runtime status/health fields describing the upstream Herdr TUI (herdr_version, herdr_protocol, herdr_healthy, herdr_agent_name, HERDR_UNAVAILABLE, herdr_check)."
+    },
+    {
+      "id": "preserve-check-ids",
+      "glob": "**",
+      "pattern": "^herdr-conductor(/controller|/src/|/private/)?$",
+      "line_pattern": "(check|member_id|scopes|authority|\\\"herdr-conductor/controller\\\")",
+      "class": "DO_NOT_CHANGE",
+      "reason": "PRESERVE_HISTORY: herdr-conductor/<check> check-catalog IDs and the herdr-conductor member namespace are persisted policy identities."
+    },
+    {
+      "id": "preserve-contract-ids",
+      "glob": "**",
+      "pattern": "^(herdr-structured-assistant-v1|herdr-benchmark/1|herdr-catalog-probe/1)$",
+      "class": "DO_NOT_CHANGE",
+      "reason": "PRESERVE_HISTORY: hashed/versioned contract IDs keep their v1 names; renames require a new contract version."
+    },
+    {
+      "id": "preserve-result-path",
+      "glob": "**",
+      "pattern": "\\.herdr-result\\.json$",
+      "class": "DO_NOT_CHANGE",
+      "reason": "PRESERVE_HISTORY: /workspace/.herdr-result.json is the persisted ACP result-packet path in task packets and worker prompts (not renamed in Stage 7)."
+    },
+    {
+      "id": "hist-forgecommand-state",
+      "glob": "docs/state/**",
+      "class": "HISTORICAL",
+      "reason": "ForgeCommand implementation and architecture documentation describes the legacy Herdr names in the context of the rebrand project."
+    },
+    {
+      "id": "hist-forgecommand-architecture-invariants",
+      "glob": "docs/architecture/invariants.md",
+      "class": "HISTORICAL",
+      "reason": "ForgeCommand implementation and architecture documentation describes the legacy Herdr names in the context of the rebrand project."
+    },
+    {
+      "id": "hist-forgecommand-architecture-boundaries",
+      "glob": "docs/architecture/herdr-boundaries.md",
+      "class": "HISTORICAL",
+      "reason": "ForgeCommand implementation and architecture documentation describes the legacy Herdr names in the context of the rebrand project."
+    },
+    {
+      "id": "tp-doc-product-requirements",
+      "glob": "docs/product-requirements-v1.0.md",
+      "pattern": "^(Herdr|herdr)$",
+      "line_pattern": "OMP, Herdr,",
+      "class": "THIRD_PARTY",
+      "reason": "Setup discovers an existing upstream Herdr TUI installation."
+    },
+    {
+      "id": "tp-doc-ux-contract",
+      "glob": "docs/ux-contract-v1.0.md",
+      "pattern": "^(Herdr|herdr)$",
+      "line_pattern": "Detect existing Herdr|Existing Herdr and systemd",
+      "class": "THIRD_PARTY",
+      "reason": "Existing upstream Herdr TUI installations detected for import."
+    },
+    {
+      "id": "tp-doc-docs-readme",
+      "glob": "docs/README.md",
+      "pattern": "(^(Herdr|herdr)$|HERDR-BASELINE|herdr-boundaries)",
+      "line_pattern": "(Herdr baseline|Herdr boundaries)",
+      "class": "THIRD_PARTY",
+      "reason": "Links to the documents about the upstream Herdr terminal interface baseline and boundaries."
+    },
+    {
+      "id": "tp-doc-architecture-readme",
+      "glob": "docs/architecture/README.md",
+      "pattern": "^(Herdr|herdr)$",
+      "line_pattern": "Herdr and OMP status",
+      "class": "THIRD_PARTY",
+      "reason": "Upstream Herdr TUI and OMP status are runtime evidence."
+    },
+    {
+      "id": "tp-doc-decisions",
+      "glob": "docs/architecture/decisions.md",
+      "pattern": "^(Herdr|herdr)$",
+      "line_pattern": "older Herdr terminal interface",
+      "class": "THIRD_PARTY",
+      "reason": "The upstream Herdr terminal interface kept as compatibility evidence."
+    },
+    {
+      "id": "tp-doc-development",
+      "glob": "docs/development/README.md",
+      "pattern": "^(Herdr|herdr)$",
+      "line_pattern": "llama\\.cpp, Herdr, Op",
+      "class": "THIRD_PARTY",
+      "reason": "Deterministic fake for the upstream Herdr TUI."
+    },
+    {
+      "id": "tp-doc-testing",
+      "glob": "docs/testing/README.md",
+      "pattern": "^(Herdr|herdr)$",
+      "line_pattern": "llama\\.cpp, Herdr, OMP",
+      "class": "THIRD_PARTY",
+      "reason": "The suite does not require the upstream Herdr TUI."
+    },
+    {
+      "id": "tp-doc-skill",
+      "glob": "skills/forgecommand/SKILL.md",
+      "pattern": "^(Herdr|herdr)$",
+      "line_pattern": "Herdr panes",
+      "class": "THIRD_PARTY",
+      "reason": "Upstream Herdr TUI panes report runtime state."
+    },
+    {
+      "id": "dnc-doc-xdg-roots",
+      "glob": "docs/*.md",
+      "pattern": "XDG_CONFIG_HOME/herdr|~/\\.config/herdr",
+      "class": "DO_NOT_CHANGE",
+      "reason": "The separate Herdr terminal tool keeps its own config folder (~/.config/herdr)."
+    },
+    {
+      "id": "compat-validation-deployed-paths",
+      "glob": "docs/validation.md",
+      "pattern": "(state/herdr-orchestrator/checkouts/agent-orchestrator|herdr-[a-z]+-deployment/docs/DEPLOYMENT-RECORD-[0-9]{4}-[0-9]{2}-[0-9]{2}\\.md)",
+      "line_pattern": "(state/herdr-orchestrator/checkouts|herdr-[a-z]+-deployment/docs/DEPLOYMENT-RECORD)",
+      "class": "COMPATIBILITY",
+      "reason": "Installed live state root and the workstation deployment repository keep their existing names; the record cites them exactly."
+    }
+  ]
+}

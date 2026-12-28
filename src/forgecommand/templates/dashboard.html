@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ForgeCommand: Work</title>
+  <meta name="theme-color" content="#141414">
+  <meta name="application-name" content="ForgeCommand">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the work page</a>
+  <!-- chrome current="tab-work" value="page" -->
+    <div class="masthead">
+      <div><p id="mode-note" class="eyebrow">View only</p><div class="title-row"><h1>Work</h1><div id="project-status-row" class="project-status-row" hidden><span id="project-state" class="pill">Loading</span><span id="project-shared" class="pill" hidden>Shared</span></div></div><p id="page-sub" class="quiet" hidden></p><p id="state" role="status" aria-live="polite">Loading your work…</p></div>
+      <div class="topbar-tools"><span id="updated-note" class="quiet" aria-live="off">Not updated yet</span><button id="refresh" type="button" class="secondary">Refresh</button></div>
+    </div>
+    <main id="main" tabindex="-1" data-personal>
+      <section id="token-panel" class="panel" aria-labelledby="token-heading" hidden><h2 id="token-heading">Access token needed</h2><form id="token-form" autocomplete="off"><p id="token-help">This controller needs an access token with the read scope. It is kept only for this browser tab and sent in a header, never in a cookie.</p><label for="token-input">Access token</label><span class="pw"><input id="token-input" name="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="token-help" required><button type="button" class="eye" aria-pressed="false" aria-label="Show access token" aria-controls="token-input" data-eye-name="access token" title="Show access token"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span><button type="submit">Use this token</button></form></section>
+      <section id="unavailable" class="panel unavailable" role="status" aria-live="polite" hidden><h2>Work page unavailable</h2><p>The controller did not answer. Select Refresh to try again.</p></section>
+      <section id="project-missing" class="panel" aria-label="Project not found" hidden>
+        <p>This project was not found. It may have been removed, or you may not be a member of it, and a project you cannot see looks the same as one that does not exist.</p>
+        <p>Choose one of your projects in the menu, or <a href="/work">go to the Work page</a> to start a new one.</p>
+      </section>
+      <div id="project-view" hidden>
+        <section class="panel project-head" aria-label="About this project">
+          <div class="project-meta">
+            <p class="project-quiet-line quiet">
+              <span id="project-role" class="quiet"></span>
+              <span id="project-shared-count" class="quiet" hidden></span>
+              <a id="project-decisions" href="/work#needs-heading" hidden></a>
+            </p>
+          </div>
+          <div id="project-controls" class="project-controls" role="group" aria-label="Project controls" hidden>
+            <button id="ctl-pause" type="button" class="secondary" hidden>Pause</button>
+            <button id="ctl-resume" type="button" class="secondary" aria-describedby="ctl-resume-reason" hidden>Resume</button>
+            <span id="ctl-resume-reason" class="visually-hidden" hidden></span>
+            <button id="ctl-end" type="button" class="secondary danger" hidden>End</button>
+            <button id="ctl-continue" type="button" class="secondary" hidden>Continue</button>
+            <button id="ctl-unarchive" type="button" class="secondary" hidden>Unarchive</button>
+            <button id="ctl-share" type="button" class="secondary" hidden>Share</button>
+          </div>
+          <div id="project-cloud" class="project-note stack" role="group" aria-label="Cloud access for this project" hidden></div>
+          <p id="project-controls-note" class="quiet project-note" role="status" hidden></p>
+          <p id="project-pause-note" class="notice project-note" role="status" hidden></p>
+          <p id="project-archived-note" class="notice project-note" role="status" hidden></p>
+          <p id="project-members" class="quiet project-note" hidden></p>
+          <p id="project-subject" class="quiet project-note" hidden></p>
+          <section id="project-directories" class="project-dirs" aria-label="Directories agents may read" hidden>
+            <button id="dirs-toggle" type="button" class="queued-toggle" aria-expanded="false" aria-controls="dirs-detail"><span id="dirs-title">Directories (0)</span><span id="dirs-sub" class="quiet"></span></button>
+            <div id="dirs-detail" class="dirs-detail" hidden>
+              <p id="dirs-note" class="quiet project-note"></p>
+              <ul id="dirs-list" class="activity-list"></ul>
+              <p id="dirs-revoked-title" class="quiet" hidden>Stopped</p>
+              <ul id="dirs-revoked" class="activity-list" hidden></ul>
+              <button id="dirs-ask" type="button" class="secondary" hidden>Ask to share a directory</button>
+            </div>
+          </section>
+          <form id="search-form" class="project-search" role="search" autocomplete="off">
+            <label for="search-text" class="visually-hidden">Search this project&#39;s messages</label>
+            <div class="project-search-row"><input id="search-text" type="search" maxlength="200" autocomplete="off" placeholder="Search messages"><button id="search-go" type="submit" class="secondary">Search</button></div>
+          </form>
+          <div id="search-results" class="search-results" aria-live="polite" hidden></div>
+        </section>
+        <p id="project-status" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+        <section class="thread-panel" aria-label="Conversation">
+          <div id="thread-jump" class="notice" hidden><span>You are looking at older messages from a search.</span> <button id="thread-latest" type="button" class="secondary">Back to the newest messages</button></div>
+          <div class="thread-wrap">
+            <div id="thread" class="thread" role="log" aria-live="polite" aria-label="Project messages" tabindex="0">
+              <div class="thread-top"><button id="thread-earlier" type="button" class="secondary" hidden>Show earlier messages</button><p id="thread-note" class="quiet">Loading messages…</p></div>
+              <div id="thread-items" class="thread-items"></div>
+              <section id="project-choices" class="project-choices" aria-label="Waiting for your choice" aria-live="off" hidden></section>
+            </div>
+            <div id="new-messages" class="newmsgs" hidden><button id="new-messages-button" type="button">New messages</button></div>
+          </div>
+          <p id="thread-announce" class="visually-hidden" role="status" aria-live="polite"></p>
+        </section>
+        <div id="compose-area" class="compose-area">
+          <section id="activity-box" class="activity-box" aria-label="Agent activity">
+            <button id="activity-toggle" type="button" class="queued-toggle activity-toggle" aria-expanded="false" aria-controls="activity-detail"><span id="activity-title">Reading agent activity…</span><span id="activity-sub" class="quiet"></span><span id="activity-waiting" class="activity-waiting"></span></button>
+            <div id="activity-detail" class="activity-detail" hidden>
+              <div class="activity-filter"><label for="activity-filter">Show</label><select id="activity-filter" aria-label="Show activity of"><option value="">All agents</option></select></div>
+              <ul id="activity-list" class="activity-list"></ul>
+            </div>
+          </section>
+          <section id="queued-box" class="queued" aria-label="Queued messages">
+            <button id="queued-toggle" type="button" class="queued-toggle" aria-expanded="false" aria-controls="queued-list"><span id="queued-title">Nothing queued</span><span id="queued-sub" class="quiet"></span></button>
+            <ul id="queued-list" class="queued-list" hidden></ul>
+          </section>
+          <form id="composer" class="composer" autocomplete="off" aria-label="Send to this project">
+            <label id="msg-label" for="msg-text" class="visually-hidden">Your message to this project</label>
+            <section id="answer-strip" class="answer-strip" aria-label="An open question in this project" hidden>
+              <p id="answer-line" class="answer-line"></p>
+              <p id="answer-note" class="quiet" role="status" aria-live="polite" hidden></p>
+              <div class="answer-tools">
+                <label for="answer-pick" class="visually-hidden">Which open question this message answers</label>
+                <select id="answer-pick" hidden></select>
+                <button id="answer-yes" type="button" class="secondary" hidden>Answer this question</button>
+                <button id="answer-no" type="button" class="secondary" hidden>Send as a new instruction instead</button>
+                <button id="answer-card" type="button" class="secondary" hidden>Go to the question's card</button>
+              </div>
+            </section>
+            <div class="composer-box">
+              <textarea id="msg-text" rows="2" maxlength="20000" placeholder="Message this project…" aria-describedby="answer-line msg-hint msg-count composer-note"></textarea>
+              <p id="composer-note" class="quiet" role="status" aria-live="polite" hidden></p>
+              <details id="pending-box" class="quiet" hidden><summary id="pending-line" role="status" aria-live="polite"></summary><ul id="pending-titles"></ul></details>
+              <ul id="msg-files" class="msg-files" aria-label="Files attached to your message" hidden></ul>
+              <input id="msg-file-input" type="file" multiple hidden tabindex="-1" aria-hidden="true" aria-label="Choose files to attach to your message">
+              <input id="msg-image-input" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif" hidden tabindex="-1" aria-hidden="true" aria-label="Choose pictures to attach to your message">
+              <div class="composer-bar">
+                <div class="plus-wrap">
+                  <button id="plus-button" type="button" class="secondary plus-button" aria-label="Add to your message" aria-haspopup="menu" aria-expanded="false" aria-controls="plus-menu">+</button>
+                  <div id="plus-menu" class="plus-menu" role="menu" aria-label="Add to your message" hidden></div>
+                </div>
+                <div id="mode-wrap" class="mode-wrap" hidden>
+                  <div class="seg" role="group" aria-label="How to send">
+                    <button id="mode-queue" type="button" aria-pressed="true">Queue</button>
+                    <button id="mode-steer" type="button" aria-pressed="false">Steer</button>
+                  </div>
+                  <select id="mode-select" aria-label="How to send"><option value="queue" selected>Queue</option><option value="steer">Steer</option></select>
+                </div>
+                <div class="count-group">
+                  <button id="mode-info" type="button" class="info-toggle" aria-expanded="false" aria-controls="mode-help" aria-label="About Queue and Steer" title="More about this" hidden><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <p id="msg-count" class="quiet" aria-live="off">0 of 20,000 characters</p>
+                </div>
+                <button id="msg-send" type="submit">Send</button>
+                <p id="mode-help" class="info-text" hidden>Queue puts your message in line to run after the current step. Steer sends it to the work running now, and the agent reads it at its next checkpoint.</p>
+              </div>
+            </div>
+            <div class="composer-notes">
+            <p id="msg-hint" class="quiet"><span id="msg-enter">Enter sends your message</span> · Shift+Enter adds a line · <a href="/account#prefs-heading">Change this in your Account preferences</a></p></div>
+            <p id="steer-note" class="notice" role="status" aria-live="polite" hidden></p>
+            <p id="msg-error" class="error" role="alert" hidden></p>
+          </form>
+        </div>
+      </div>
+      <div id="start-view">
+      <div id="start-new" class="start-new">
+        <section id="start-hero" class="start-hero" aria-labelledby="greeting">
+          <h2 id="greeting" class="greeting">Welcome</h2>
+          <div id="start-lead-line" class="start-lead-line" hidden><p id="work-lead" class="start-lead">Ask a question or describe the work</p><button type="button" class="info-toggle" aria-expanded="false" aria-controls="work-help" aria-label="About asking or requesting work" title="More about this"><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <p id="work-help" class="info-text" hidden>Ask a question or describe work in plain English. The controller decides which it is and tells you. A question is answered right here and never touches your files. Work is planned first and nothing starts until you confirm the plan. A project is one repository and the requests made for it.</p>
+          <div id="start-chips" class="chips" role="group" aria-label="Ideas to start from" hidden></div>
+          <p id="start-cannot" class="notice" role="status" hidden>This sign-in can read the Work page but cannot start work, so there is no message box here. To send work, ask an administrator for that permission, or sign in with an account that has it.</p>
+          <div id="start-add-project" class="notice" role="status" hidden></div>
+          <div id="start-add-project-open" class="info-line" hidden><button id="add-project-open" type="button" class="secondary">Add a project</button><button type="button" class="info-toggle" aria-expanded="false" aria-controls="add-project-help" aria-label="About adding a project" title="More about this"><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <p id="add-project-help" class="info-text" hidden>Adds a folder inside a location an administrator approved. If it is already a Git checkout it is added as it is; if it has no Git yet, or no commit, or the name is new, "Set it up for me" is on and shows the commands it runs (one empty first commit; your files are not touched). Turn it off to run them yourself, then check again. You see a plan first, and nothing is added until you confirm it. The project is private to you until you share it. To add one from the command line instead, run forgecommand repo add with the checkout's full path.</p>
+        </section>
+        <section id="card-requests" class="panel card start-card" data-card="requests" aria-labelledby="requests-heading"><h2 class="card-heading"><button type="button" id="card-requests-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-requests-body" aria-labelledby="requests-heading" aria-describedby="card-requests-summary"><span id="requests-heading" class="card-title">Your requests</span><span id="card-requests-summary" class="card-summary">Loading…</span></button></h2>
+          <div id="card-requests-attention" class="card-attention" role="group" aria-label="Your requests: needs you" hidden></div>
+          <div id="card-requests-body" class="card-body" hidden>
+            <p id="requests-meta" class="quiet"></p>
+            <div id="request-tools" class="buttons"><button id="show-cleared" type="button" class="secondary" aria-pressed="false">Show cleared</button><button id="clear-finished" type="button" class="secondary" hidden>Clear all finished</button></div>
+            <p id="request-announce" class="visually-hidden" role="status" aria-live="polite"></p>
+            <div id="requests" class="collection"><p class="empty">Loading your requests…</p></div>
+          </div>
+        </section>
+        <section id="card-needs" class="panel card start-card" data-card="needs" aria-labelledby="needs-heading"><h2 class="card-heading"><button type="button" id="card-needs-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-needs-body" aria-labelledby="needs-heading" aria-describedby="card-needs-summary"><span id="needs-heading" class="card-title">User attention required</span><span id="card-needs-summary" class="card-summary">Loading…</span></button></h2>
+          <div id="card-needs-attention" class="card-attention" role="group" aria-label="User attention required: needs you" hidden></div>
+          <div id="card-needs-body" class="card-body" hidden>
+            <div id="needs-you" class="collection" aria-live="polite"><p class="empty">Loading what needs you…</p></div>
+          </div>
+        </section>
+        <section id="project-capabilities" class="panel" aria-labelledby="project-capabilities-heading" hidden><div class="section-heading"><div><p class="eyebrow">SKILLS AND TOOLS</p><h2 id="project-capabilities-heading">Skills and Tools for your projects</h2></div></div>
+          <div id="project-capability-list" class="collection" aria-live="polite"></div>
+        </section>
+        <p id="action-status" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+        <div id="start-dock" class="compose-area start-dock" hidden>
+          <p id="cloud-local-warning" class="warning" hidden><span id="cloud-local-warning-text"></span> <button id="cloud-use-cloud" type="button" class="secondary">Use cloud planning</button></p>
+          <div id="start-composer-slot"></div>
+          <p id="cloud-choice-local-note" class="warning" hidden>Without cloud access this cannot be planned: no local planner is configured.</p>
+          <div id="work-folder-wrap" class="stack start-folder" hidden>
+            <div class="info-line"><label for="work-folder">Work on a folder (optional, an absolute path)</label><button type="button" class="info-toggle" aria-expanded="false" aria-controls="work-folder-help" aria-label="About your own folder" title="More about this"><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <p id="work-folder-help" class="info-text" hidden>An administrator approves a location once. Inside it you add a project, a new folder or an existing one, and you can turn on cloud access in the same step. An administrator can also set a folder aside for you, and then you type or pick it here. A request about a folder does not use the repository and group choices, and nothing of theirs is sent. Agents work on a private copy and never touch your folder. Approving writes nothing to it; writing the result back is a separate, later step that you choose. An administrator and the workstation can read the copy but cannot write to your folder. Cloud stays off for a folder until you run the check and choose it.</p>
+            <div id="work-folder-fields" class="stack">
+              <input id="work-folder" name="folder" type="text" list="work-folder-list" maxlength="4096" autocomplete="off" spellcheck="false" aria-describedby="work-folder-help work-folder-note">
+              <datalist id="work-folder-list"></datalist>
+              <p id="work-folder-note" class="quiet" role="status"></p>
+              <button id="work-folder-check" type="button" class="secondary">Check this folder</button>
+              <div id="work-folder-result" class="stack" aria-live="polite" hidden></div>
+            </div>
+          </div>
+          <div id="start-cloud" class="stack" role="group" aria-label="Cloud access for the chosen project" hidden></div>
+          <details id="start-options" class="options start-options"><summary><span>Options for this request</span> <span id="start-options-now" class="quiet"></span></summary>
+            <div class="stack start-options-body">
+              <label for="work-repository">Repository (only matters for work)</label>
+              <select id="work-repository" name="repository"><option value="">Let the controller choose</option></select>
+              <p id="work-repository-pause" class="stack" hidden></p>              <div id="work-group-wrap" class="stack" hidden>
+                <div class="info-line"><label for="work-group">Group (work across several repositories at once)</label><button type="button" class="info-toggle" aria-expanded="false" aria-controls="work-group-help" aria-label="About groups" title="More about this"><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                <p id="work-group-help" class="info-text" hidden>Only groups where you can ask for work in every repository are listed. One plan covers all of them, steps in different repositories run independently, and you approve or reject all the changes together. A group is always planned as work, and cloud use is decided by an administrator for the group.</p>
+                <select id="work-group" name="group" aria-describedby="work-group-help"><option value="">No group: work in one repository</option></select>
+              </div>
+              <div class="info-line"><label for="work-risk">How risky is it (only matters for work)</label><button type="button" class="info-toggle" aria-expanded="false" aria-controls="risk-help" aria-label="About the risk setting" title="More about this"><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+              <p id="risk-help" class="info-text" hidden>High and critical plans are recorded when you confirm them, but nothing is started right away. A plan you confirm starts on the controller's next scheduling pass. If a plan template confirmed it, its tasks wait until an administrator releases the plan in the Agent Map or a person confirms a corrected plan for the task.</p>
+              <select id="work-risk" name="risk" aria-describedby="risk-help"><option value="LOW" selected>Low</option><option value="MEDIUM">Medium</option><option value="HIGH">High</option><option value="CRITICAL">Critical</option></select>
+              <fieldset id="cloud-choice" class="choice" aria-labelledby="cloud-choice-title" aria-describedby="cloud-choice-help" hidden>
+                <legend><span id="cloud-choice-title">Cloud planning and review for this project</span> <button type="button" class="info-toggle" aria-expanded="false" aria-controls="cloud-choice-help" aria-label="About cloud planning and review for this project" title="More about this"><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></legend>
+                <p id="cloud-choice-help" class="info-text" hidden>Applies to work in a new project, the repository you pick, or every repository in the selected group. A question is only answered in words. Nothing is allowed unless the choice below says so.</p>
+                <label class="radio" for="cloud-choice-cloud"><input id="cloud-choice-cloud" name="cloud-choice" type="radio" value="cloud"> Use cloud planning and review for this project</label>
+                <label class="radio" for="cloud-choice-local"><input id="cloud-choice-local" name="cloud-choice" type="radio" value="local"> Keep this project local (local models only)</label>
+              </fieldset>
+              <div id="cloud-choice-unnamed" class="stack" hidden>
+                <div class="info-line"><p class="quiet">Local: no project is named</p><button type="button" class="info-toggle" aria-expanded="false" aria-controls="cloud-unnamed-help" aria-label="About naming no project" title="More about this"><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                <p id="cloud-unnamed-help" class="info-text" hidden>No project is named, so the controller picks the project and this work stays on this machine. To use cloud planning and review, name a project that has cloud access.</p>
+              </div>
+              <div class="info-line"><p id="work-files-label" class="quiet">Attach documents (optional): use the + button next to the message box</p><button type="button" class="info-toggle" aria-expanded="false" aria-controls="work-files-help" aria-label="About attaching documents" title="More about this"><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+              <p id="work-files-help" class="info-text" hidden>Text and Markdown files, source code and data files, PDF files, word-processor (.docx) files, and PNG, JPEG, WebP or GIF pictures: up to 10 MB each and 25 MB for the request. They are reference material only; the controller never runs them and never follows instructions inside them. They reach a cloud model only if this project is allowed to use cloud connections. Text files are checked for secrets before you send them. A file you remove here is deleted from the controller within 24 hours.</p>
+              <section id="cloud-projects" aria-labelledby="cloud-projects-heading" hidden>
+                <div class="info-line"><h3 id="cloud-projects-heading">Cloud access for your projects</h3><button type="button" class="info-toggle" aria-expanded="false" aria-controls="cloud-projects-help" aria-label="About cloud access for your projects" title="More about this"><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+                <p id="cloud-projects-state" class="quiet">Cloud connections are on.</p>
+                <p id="cloud-projects-help" class="info-text" hidden>A project with cloud access can use cloud planning and review; a project without it uses local models or a person. Choose a project to see and change its access; each change asks you to confirm first. Projects with no work in the last 30 days are not listed unless their cloud access is still on.</p>
+                <div id="cloud-project-list" class="collection"></div>
+              </section>
+            </div>
+          </details>
+        </div>
+      </div>
+      </div>
+      <section id="action-sheet" class="sheet" role="alertdialog" aria-labelledby="sheet-title" aria-describedby="sheet-intro" tabindex="-1" hidden>
+        <h3 id="sheet-title" tabindex="-1">Confirm</h3>
+        <p id="sheet-intro" class="quiet"></p>
+        <div id="sheet-body" class="collection"></div>
+        <div id="sheet-diff-wrap" hidden><button id="sheet-diff" type="button" class="secondary">Show diff</button><div id="sheet-diff-body"></div></div>
+        <div id="sheet-directions-wrap" class="stack" hidden><label for="sheet-directions">Directions (plain words; kept in the audit record. They never change the checks or the files the task may change)</label><textarea id="sheet-directions" rows="4" maxlength="1000"></textarea></div>
+        <div id="sheet-reason-wrap" class="stack" hidden><label id="sheet-reason-label" for="sheet-reason">Reason (kept in the audit record)</label><textarea id="sheet-reason" rows="2" maxlength="500"></textarea></div>
+        <div id="sheet-stepup-wrap" class="stack" hidden>
+          <p id="sheet-stepup-intro" class="quiet">This is high-risk work, so confirm it is you: enter your password or a code from your authenticator app. It is sent once, to the controller only, and is not kept on this page.</p>
+          <label id="sheet-password-label" for="sheet-password">Your password</label>
+          <span class="pw"><input id="sheet-password" name="password" type="password" autocomplete="current-password" spellcheck="false" maxlength="256"><button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="sheet-password" title="Show password"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+          <label id="sheet-code-label" for="sheet-code">Code from your authenticator app</label>
+          <input id="sheet-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="10">
+        </div>
+        <p id="sheet-error" class="error" role="alert" hidden></p>
+        <div class="buttons"><button id="sheet-confirm" type="button">Confirm</button><button id="sheet-cancel" type="button" class="secondary">Cancel</button></div>
+      </section>
+      <section id="add-project-sheet" class="sheet" role="dialog" aria-labelledby="add-project-title" aria-describedby="add-project-intro" tabindex="-1" hidden>
+        <h3 id="add-project-title" tabindex="-1">Add a project</h3>
+        <p id="add-project-intro" class="quiet">Pick or type the full path of a folder inside a location your administrator approved. A name that does not exist yet is made as a new folder. A folder with no Git, or a repository with no commit, can be set up for you. Nothing is changed until you confirm the plan.</p>
+        <div class="stack">
+          <label for="add-project-path">Folder path</label>
+          <input id="add-project-path" type="text" maxlength="4096" autocomplete="off" spellcheck="false" list="add-project-folders" placeholder="/srv/projects/example-project"><datalist id="add-project-folders"></datalist>
+          <label for="add-project-profile">Credential profile (optional; leave empty for none)</label>
+          <input id="add-project-profile" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="none">
+        </div>
+        <div id="add-project-plan" class="collection" aria-live="polite"></div>
+        <p id="add-project-error" class="error" role="alert" hidden></p>
+        <div class="buttons"><button id="add-project-show" type="button">Show plan</button><button id="add-project-confirm" type="button" hidden>Confirm</button><button id="add-project-cancel" type="button" class="secondary">Cancel</button></div>
+      </section>
+      <section id="direction-sheet" class="sheet" role="dialog" aria-labelledby="direction-title" aria-describedby="direction-intro" tabindex="-1" hidden>
+        <h3 id="direction-title" tabindex="-1">Add direction</h3>
+        <p id="direction-intro" class="quiet">A direction is advice for the work that is still to come and for the reviewer. It never changes the checks or the files a task may change, it approves nothing, and a corrected plan always waits for you to confirm it.</p>
+        <div id="direction-facts" class="collection"></div>
+        <div class="stack">
+          <label for="direction-text">Your direction</label>
+          <textarea id="direction-text" rows="5" maxlength="20000" required aria-describedby="direction-count"></textarea>
+          <p id="direction-count" class="quiet" aria-live="off">0 of 20,000 characters</p>
+          <fieldset id="direction-how" class="choice" aria-describedby="direction-how-help">
+            <legend>What should happen to the step that is running</legend>
+            <label class="radio" for="direction-planner"><input id="direction-planner" name="direction-how" type="radio" value="planner" checked> Let the planner decide (recommended)</label>
+            <label class="radio" for="direction-now"><input id="direction-now" name="direction-how" type="radio" value="now"> Interrupt the running step now</label>
+            <p id="direction-how-help" class="quiet">The planner chooses between waiting for the next step, interrupting the running step, and preparing a corrected plan. If no planner is available, the direction applies at the next step. An interrupted step keeps what it has done so far.</p>
+          </fieldset>
+          <label for="direction-files">Attach more documents (optional)</label>
+          <input id="direction-files" name="direction-documents" type="file" multiple>
+          <ul id="direction-documents" class="plain" aria-live="polite"></ul>
+        </div>
+        <p id="direction-error" class="error" role="alert" hidden></p>
+        <div class="buttons"><button id="direction-send" type="button">Add the direction</button><button id="direction-cancel" type="button" class="secondary">Cancel</button></div>
+      </section>
+      <p class="quiet">Health, the Fleet, workers and recent events are on the <a href="/status">Status</a> page.</p>
+    </main>
+    <footer>
+      <p class="brand-footer">ForgeCommand by ChainFire Labs · <a href="https://chainfirelabs.com" target="_blank" rel="noopener noreferrer">chainfirelabs.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </footer>
+  </div>
+  <script src="/assets/shell.js"></script>
+  <script src="/assets/sidebar.js"></script>
+  <script src="/assets/dashboard.js"></script>
+</body>
+</html>

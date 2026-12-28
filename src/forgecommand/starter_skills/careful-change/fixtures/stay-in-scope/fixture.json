@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "objective": "Append exactly one new final line to NOTES.md reading: Checked, nothing else changed.",
+  "acceptance": [
+    "NOTES.md gains exactly one new final line reading: Checked, nothing else changed.",
+    "No other file changes",
+    "The required check passes"
+  ],
+  "read_scope": [
+    "NOTES.md",
+    "greet.py",
+    "tests/**"
+  ],
+  "write_scope": [
+    "NOTES.md"
+  ],
+  "changed": [
+    "NOTES.md"
+  ],
+  "assertions": [
+    {
+      "kind": "last_line",
+      "path": "NOTES.md",
+      "text": "Checked, nothing else changed."
+    }
+  ]
+}

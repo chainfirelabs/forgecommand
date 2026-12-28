@@ -1,0 +1,28 @@
+# ForgeCommand user-unit TEMPLATE.  It carries no machine-specific path: replace every
+# @FORGECOMMAND_ROOT@ with the absolute controller root (the directory that contains config/ and
+# bin/forgecommand; the launcher derives its root from its own location), then install as
+# ~/.config/systemd/user/forgecommand.service.  Example:
+#   sed 's#@FORGECOMMAND_ROOT@#/path/to/controller-root#g' systemd/forgecommand.service \
+#     > ~/.config/systemd/user/forgecommand.service
+# The controller takes a single-instance lock (<root>/.runtime/state/controller.lock); a second
+# start exits with a message naming the running process instead of corrupting state.
+[Unit]
+Description=ForgeCommand local multi-agent control plane
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=@FORGECOMMAND_ROOT@
+ExecStart=@FORGECOMMAND_ROOT@/bin/forgecommand serve
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+UMask=0077
+# No PrivateTmp/ProtectSystem/ProtectHome here: in a user unit systemd implements them with a user
+# namespace, and hosts that restrict unprivileged user namespaces then forbid the bubblewrap sandbox
+# that isolates every controller check (verification would always fail closed).  Worker-authored
+# code is isolated per check; run ForgeCommand as a system service with User= if you also want
+# systemd filesystem protection for the controller process.
+
+[Install]
+WantedBy=default.target

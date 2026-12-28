@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "brief_id": "brief-beta2-live-single-file-edit-2",
+  "title": "Create one bounded Beta 2.0 qualification note",
+  "goal": "Create one small documentation file through the controller to qualify changed-result handling.",
+  "acceptance_criteria": [
+    "Create exactly the requested documentation file.",
+    "Keep the change limited to that file.",
+    "Run the required deterministic check exactly once and report its result."
+  ],
+  "non_goals": [
+    "Do not modify source code, tests, configuration, Git metadata, or remote state.",
+    "Do not perform a second documentation phase or any cleanup outside the requested file."
+  ],
+  "context_sources": ["docs/beta-2.0-release-contract.md"],
+  "documentation_references": ["docs/beta-user-guide.md"],
+  "asset_references": [],
+  "open_questions": [],
+  "submitter_identity": "human",
+  "created_at": "2026-09-22T22:20:00+00:00",
+  "repository_id": "example/forgecommand",
+  "requested_write_scope": ["docs/beta-2.0-live-single-file-edit-2.md"],
+  "requested_checks": ["env PYTHONPATH=src python3 -m unittest discover -s tests -q"]
+}

@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forgecommand"
+dynamic = ["version"]
+description = "ForgeCommand: deterministic local control plane for supervised coding-agent workers"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+authors = [{name = "ChainFire Labs"}]
+maintainers = [{name = "ChainFire Labs"}]
+# FC-38.1 (D-200): ForgeCommand is Apache-2.0.  PEP 639 (setuptools>=77) takes the SPDX expression above; no licence classifier is listed beside it.
+license-files = ["LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.md"]
+dependencies = ["jsonschema>=4.10,<5"]
+
+[project.scripts]
+forgecommand = "forgecommand.entry:cli"
+forgecommand-worker = "forgecommand.entry:worker"
+
+[project.urls]
+Homepage = "https://chainfirelabs.com"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.dynamic]
+# The one source of the product version: src/forgecommand/__init__.py (__version__).  setuptools reads it without importing the package.
+version = {attr = "forgecommand.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+forgecommand = ["migrations/*.sql", "schemas/*.json", "templates/*.in", "templates/dashboard.html", "templates/dashboard.css", "templates/dashboard.js", "templates/review.html", "templates/review.js", "templates/chrome.html", "templates/status.html", "templates/status.js", "templates/fleet.js", "templates/environments.html", "templates/environments.js", "templates/agent-map.html", "templates/agent-map.js", "templates/agent-map.css", "templates/admin.html", "templates/admin.js", "templates/sign-in.html", "templates/sign-in.js", "templates/account.html", "templates/account.js", "templates/skills.html", "templates/skills.js", "templates/projects-need-sign-in.html", "templates/admin-refusal.html", "templates/api-needs-sign-in.html", "templates/api-not-found.html","templates/shell.js", "templates/sidebar.js", "templates/docs.html", "templates/docs.js", "templates/theme.js", "templates/manifest.webmanifest", "templates/assets/brand/*", "templates/assets/fonts/*", "data/*.txt", "data/*.json", "docs_shipped/*.json", "docs_shipped/*.txt", "docs_shipped/*.md","docs_shipped/docs/*.md", "docs_shipped/docs/guides/*.md", "docs_shipped/docs/operations/*.md", "contracts/*.json", "contracts/v1/*.json", "starter_skills/*/SKILL.md", "starter_skills/*/fixtures/*/fixture.json", "starter_skills/*/fixtures/*/seed/*", "starter_skills/*/fixtures/*/seed/*/*"]
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# Lint (FC-37.4, D-107).  A local check, not a gate: scripts/hooks/pre-push runs it when ruff is installed; the public CI job that makes it
+# mandatory is FC-38.  The version is pinned (ruff refuses any other one); to move it, change it here, in the hook and in docs/testing/README.md,
+# and re-record the counts below.  Run it with:  ruff check --no-cache src tests scripts
+[tool.ruff]
+required-version = "==0.17.3"
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# Enforced (zero findings): E4/E7/E9 and F minus the ignores below, the naming rules N802 and N815, and S102.
+select = ["E4", "E7", "E9", "F", "N802", "N815", "S102"]
+# Not enforced, with the count when it was recorded: see [tool.forgecommand.lint-baseline] below, which a test pins.
+ignore = ["E402", "E701", "E702", "F401", "F402", "F811", "F841"]
+
+# What is not enforced yet, and why.  "ignored" rules are in the ignore list above; "unselected" rules are simply not selected.  The counts are
+# those of ruff 0.17.3 on src, tests and scripts together, and tests/test_hygiene_package.py checks them against ruff when ruff is installed.
+# Fixing a count to zero means moving that rule into select and out of this table.
+[tool.forgecommand.lint-baseline]
+E402 = {count = 7, state = "ignored", reason = "imports after code, some deliberate (path set-up before an import); each needs a look"}
+E701 = {count = 734, state = "ignored", reason = "the code style puts short statements after a colon on one line; reformatting is a style decision"}
+E702 = {count = 1508, state = "ignored", reason = "the code style joins short statements with a semicolon; reformatting is a style decision"}
+F401 = {count = 400, state = "ignored", reason = "unused imports; some are re-exports other modules and tests import, so removing them can break callers"}
+F402 = {count = 3, state = "ignored", reason = "an import shadowed by a loop variable; the fix can change which name is used"}
+F811 = {count = 15, state = "ignored", reason = "a name redefined before use; a rewrite can change which definition runs"}
+F841 = {count = 46, state = "ignored", reason = "an unused local variable; removing it can drop a call with a side effect"}
+BLE001 = {count = 139, state = "unselected", reason = "a broad except without a noqa; narrowing one changes behaviour, so each is a package's decision"}
+SLF001 = {count = 3263, state = "unselected", reason = "access to a private member, mostly tests reaching into the code they test"}
+ARG002 = {count = 470, state = "unselected", reason = "an unused method argument; most are the signature of an interface or a test double"}
+PLC2701 = {count = 108, state = "unselected", reason = "import of a private name; needs ruff preview, mostly tests"}
+
+# Type check (FC-37.4): a baseline, not enforced.  Run it with:  mypy   (mypy 2.4.1; recorded 2087 errors in 128 files on src/forgecommand,
+# most of them attributes that mixin classes use from their sibling mixins).  It is slow, so no test runs it; a package that changes the count records it here.
+[tool.forgecommand.type-baseline]
+mypy = {version = "2.4.1", errors = 2087, files = 128}
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/forgecommand"]
+ignore_missing_imports = true
+warn_unused_configs = true

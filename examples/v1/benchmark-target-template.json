@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "object_id": "target-template",
+  "payload": {
+    "kind": "BenchmarkTarget",
+    "target_id": "target-template",
+    "manifest_id": "manifest-to-replace",
+    "manifest_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "endpoint_id": "endpoint-to-replace",
+    "target_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "catalog_observation_id": "observation-to-replace",
+    "catalog_observation_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "model_id": "model-to-replace",
+    "runtime_family": "openai-compatible",
+    "build_digest": null,
+    "artifact_digest": null,
+    "harness_digest": null,
+    "config_digest": null,
+    "hardware_digest": null,
+    "resource_digest": null,
+    "provenance": {
+      "build": "UNKNOWN",
+      "artifact": "UNKNOWN",
+      "harness": "UNKNOWN",
+      "config": "UNKNOWN",
+      "hardware": "UNKNOWN",
+      "resource": "UNKNOWN"
+    },
+    "context_tokens": 4096,
+    "max_output_tokens": 512,
+    "parallelism": 1,
+    "runtime_instance_ids": ["instance-one"],
+    "isolation": "process-isolated-v1"
+  },
+  "payload_sha256": "68ac75332010e2d319695dc8e4fce6808b3681b4aefe65f53755ba3db0146df0"
+}

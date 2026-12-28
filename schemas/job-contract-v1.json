@@ -1,0 +1,502 @@
+{
+ "schema_version": "1.0",
+ "contract": "job-contract",
+ "contract_version": "1",
+ "supported_contract_versions": [
+  "1"
+ ],
+ "document": "docs/contracts/job-contract-v1.md",
+ "schemas": {
+  "status": "job-status-v1",
+  "result": "job-result-v1",
+  "index": "job-contract-v1"
+ },
+ "authentication": {
+  "scheme": "bearer",
+  "header": "Authorization",
+  "scopes": {
+   "read": "reads",
+   "job:submit": "intents and document uploads"
+  }
+ },
+ "routes": [
+  {
+   "id": "contract",
+   "method": "GET",
+   "path": "/api/v1/external-jobs/contract",
+   "scope": "read",
+   "query": [
+    "contract_version"
+   ],
+   "response_schema": null,
+   "response_example": {
+    "schema_version": "1.0",
+    "supported_contract_versions": [
+     "1"
+    ],
+    "current": "1",
+    "features": [
+     "completion-callback"
+    ]
+   }
+  },
+  {
+   "id": "job",
+   "method": "GET",
+   "path": "/api/v1/external-jobs/{job_id}",
+   "scope": "read",
+   "query": [
+    "contract_version"
+   ],
+   "response_schema": "job-status-v1"
+  },
+  {
+   "id": "result",
+   "method": "GET",
+   "path": "/api/v1/external-jobs/{job_id}/result",
+   "scope": "read",
+   "query": [
+    "contract_version"
+   ],
+   "response_schema": "job-result-v1"
+  },
+  {
+   "id": "files",
+   "method": "GET",
+   "path": "/api/v1/external-jobs/{job_id}/files",
+   "scope": "read",
+   "query": [
+    "contract_version",
+    "commit",
+    "path"
+   ],
+   "query_required": [
+    "commit",
+    "path"
+   ],
+   "response_schema": null,
+   "response_content_type": "application/octet-stream",
+   "response_headers": [
+    "Content-Length",
+    "X-Content-SHA256",
+    "Cache-Control"
+   ],
+   "note": "serves only a (commit, path) pair that is among the job's own file artifacts; anything else is 404 not_found; a file over limits.result.file_fetch_bytes_max is 413 too_large (also when it is over limits.result.file_hash_bytes_max, where the artifact has size, sha256 null and no fetch link)"
+  },
+  {
+   "id": "intents",
+   "method": "POST",
+   "path": "/api/v1/intents",
+   "scope": "job:submit",
+   "query": [],
+   "response_schema": null
+  },
+  {
+   "id": "documents",
+   "method": "POST",
+   "path": "/api/v1/documents",
+   "scope": "job:submit",
+   "query": [],
+   "response_schema": null
+  }
+ ],
+ "envelope": {
+  "schema_version": {
+   "type": "string",
+   "required": true,
+   "const": "1.0"
+  },
+  "intent_type": {
+   "type": "string",
+   "required": true,
+   "enum": [
+    "job.submit",
+    "job.cancel"
+   ]
+  },
+  "target": {
+   "type": "string",
+   "required": true,
+   "min_length": 1,
+   "max_length": 256
+  },
+  "params": {
+   "type": "object",
+   "required": true
+  },
+  "idempotency_key": {
+   "type": "string",
+   "required": true,
+   "min_length": 1,
+   "max_length": 128,
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+  },
+  "issued_at": {
+   "type": "string",
+   "required": true,
+   "format": "ISO 8601 with a time zone",
+   "max_future_seconds": 60
+  },
+  "expires_at": {
+   "type": "string",
+   "required": true,
+   "format": "ISO 8601 with a time zone",
+   "after": "issued_at",
+   "max_lifetime_seconds": 600
+  },
+  "precondition_digest": {
+   "type": "string",
+   "required": false,
+   "pattern": "^[0-9a-f]{64}$",
+   "note": "not used by job intents; leave it out"
+  }
+ },
+ "intents": {
+  "job.submit": {
+   "scope": "job:submit",
+   "target": {
+    "const": "new"
+   },
+   "params": {
+    "template_id": {
+     "type": "string",
+     "required": true,
+     "pattern": "^pt-[0-9a-f]{16}$"
+    },
+    "objective": {
+     "type": "string",
+     "required": true,
+     "min_length": 1,
+     "max_length": 4000
+    },
+    "risk": {
+     "type": "string",
+     "required": true,
+     "enum": [
+      "LOW",
+      "MEDIUM",
+      "HIGH",
+      "CRITICAL"
+     ]
+    },
+    "correlation_id": {
+     "type": "string",
+     "required": false,
+     "max_length": 128,
+     "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "document_ids": {
+     "type": "array",
+     "required": false,
+     "max_items": 20,
+     "unique": true,
+     "item_pattern": "^doc-[0-9a-f]{16}$"
+    },
+    "contract_version": {
+     "type": "string",
+     "required": false,
+     "default": "1",
+     "enum": [
+      "1"
+     ]
+    },
+    "callback_url": {
+     "type": "string",
+     "required": false,
+     "min_length": 1,
+     "max_length": 2048,
+     "note": "absolute https URL (http only where the deployment and the principal both allow it) of a host an administrator allowed for the principal; no credentials, no fragment; never returned by any read; see addenda 1"
+    }
+   }
+  },
+  "job.cancel": {
+   "scope": "job:submit",
+   "target": {
+    "pattern": "^job-[0-9a-f]{16}$"
+   },
+   "params": {
+    "reason": {
+     "type": "string",
+     "required": false,
+     "max_length": 500
+    },
+    "contract_version": {
+     "type": "string",
+     "required": false,
+     "default": "1",
+     "enum": [
+      "1"
+     ]
+    }
+   }
+  }
+ },
+ "statuses": [
+  {
+   "status": "QUEUED",
+   "final": false
+  },
+  {
+   "status": "PLANNING",
+   "final": false
+  },
+  {
+   "status": "NEEDS_HUMAN",
+   "final": false
+  },
+  {
+   "status": "RUNNING",
+   "final": false
+  },
+  {
+   "status": "BLOCKED",
+   "final": false
+  },
+  {
+   "status": "UNKNOWN",
+   "final": false
+  },
+  {
+   "status": "SUCCEEDED",
+   "final": true
+  },
+  {
+   "status": "FAILED",
+   "final": true
+  },
+  {
+   "status": "CANCELLED",
+   "final": true
+  }
+ ],
+ "transitions": {
+  "QUEUED": [
+   "PLANNING",
+   "NEEDS_HUMAN",
+   "RUNNING",
+   "FAILED",
+   "CANCELLED",
+   "UNKNOWN"
+  ],
+  "PLANNING": [
+   "NEEDS_HUMAN",
+   "RUNNING",
+   "FAILED",
+   "CANCELLED",
+   "UNKNOWN"
+  ],
+  "NEEDS_HUMAN": [
+   "RUNNING",
+   "BLOCKED",
+   "SUCCEEDED",
+   "FAILED",
+   "CANCELLED",
+   "UNKNOWN"
+  ],
+  "RUNNING": [
+   "NEEDS_HUMAN",
+   "BLOCKED",
+   "SUCCEEDED",
+   "FAILED",
+   "CANCELLED",
+   "UNKNOWN"
+  ],
+  "BLOCKED": [
+   "RUNNING",
+   "NEEDS_HUMAN",
+   "SUCCEEDED",
+   "FAILED",
+   "CANCELLED",
+   "UNKNOWN"
+  ],
+  "UNKNOWN": [
+   "PLANNING",
+   "NEEDS_HUMAN",
+   "RUNNING",
+   "BLOCKED",
+   "SUCCEEDED",
+   "FAILED",
+   "CANCELLED"
+  ],
+  "SUCCEEDED": [],
+  "FAILED": [],
+  "CANCELLED": []
+ },
+ "errors": [
+  {
+   "http": 400,
+   "code": "invalid_intent",
+   "shape": "refusal"
+  },
+  {
+   "http": 400,
+   "code": "invalid_request",
+   "shape": "refusal"
+  },
+  {
+   "http": 400,
+   "code": "unsupported_contract_version",
+   "shape": "refusal"
+  },
+  {
+   "http": 401,
+   "code": "unauthenticated",
+   "shape": "refusal"
+  },
+  {
+   "http": 403,
+   "code": "forbidden",
+   "shape": "refusal"
+  },
+  {
+   "http": 404,
+   "code": "not_found",
+   "shape": "refusal"
+  },
+  {
+   "http": 408,
+   "code": "request_timeout",
+   "shape": "refusal"
+  },
+  {
+   "http": 409,
+   "code": "conflict",
+   "shape": "refusal"
+  },
+  {
+   "http": 410,
+   "code": "expired",
+   "shape": "refusal"
+  },
+  {
+   "http": 412,
+   "code": "precondition_failed",
+   "shape": "refusal"
+  },
+  {
+   "http": 413,
+   "code": "too_large",
+   "shape": "refusal"
+  },
+  {
+   "http": 422,
+   "code": "JobRefused",
+   "shape": "intent_answer"
+  },
+  {
+   "http": 422,
+   "code": "DocumentRefused",
+   "shape": "intent_answer"
+  },
+  {
+   "http": 422,
+   "code": "ConductorError",
+   "shape": "intent_answer"
+  },
+  {
+   "http": 422,
+   "code": "InternalError",
+   "shape": "intent_answer"
+  },
+  {
+   "http": 429,
+   "code": "rate_limited",
+   "shape": "refusal"
+  },
+  {
+   "http": 500,
+   "code": "internal_error",
+   "shape": "refusal"
+  },
+  {
+   "http": 503,
+   "code": "unavailable",
+   "shape": "refusal"
+  }
+ ],
+ "limits": {
+  "intent_body_bytes": 16384,
+  "objective_max": 4000,
+  "correlation_id_max": 128,
+  "idempotency_key_max": 128,
+  "reason_max": 500,
+  "document_ids_max": 20,
+  "envelope_lifetime_seconds": 600,
+  "issued_at_future_seconds": 60,
+  "writes_per_minute": 30,
+  "document_bytes_max": 10485760,
+  "documents_per_job_max": 20,
+  "documents_bytes_per_job_max": 26214400,
+  "document_name_max": 200,
+  "plan_lifetime_seconds": 1800,
+  "job_tasks_max": 64,
+  "needs_max": 8,
+  "result": {
+   "files_changed_max": 500,
+   "checks_max": 200,
+   "decisions_max": 50,
+   "risks_max": 50,
+   "artifacts_max": 600,
+   "summary_max": 2000,
+   "producers_max": 200,
+   "file_fetch_bytes_max": 10485760,
+   "file_hash_bytes_max": 268435456
+  },
+  "concurrent_requests_per_listener": 16,
+  "uploads_per_window": 20,
+  "upload_window_seconds": 600,
+  "waiting_documents_max": 20,
+  "waiting_bytes_max": 52428800,
+  "person_bytes_max": 524288000,
+  "uploads_at_once": 4,
+  "uploads_per_principal_at_once": 2,
+  "unattached_document_hours": 24,
+  "callback_url_bytes_max": 2048,
+  "callback_attempts_max": 4,
+  "callback_needs_human_events_max": 10,
+  "callback_timestamp_tolerance_seconds": 300,
+  "callback_delivery_id_retention_hours": 24
+ },
+ "errata": [
+  {
+   "id": "1",
+   "date": "2026-10-20",
+   "requests": [
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+   ],
+   "changes": [
+    "artifact kind file (path, commit, task_id, size, sha256, type, fetch)",
+    "route files",
+    "files_changed[].change RENAMED",
+    "result and job fields started_at, completed_at",
+    "result field producers",
+    "rule I11 (idempotency keys are kept as long as the job record)",
+    "rules R7 and R8 (producers are evidence; files are verified by hash)",
+    "fixture: --state-file, faults and file control paths"
+   ]
+  }
+ ],
+ "features": [
+  "completion-callback"
+ ],
+ "addenda": [
+  {
+   "id": "1",
+   "date": "2026-10-22",
+   "title": "completion callback",
+   "feature": "completion-callback",
+   "changes": [
+    "optional job.submit parameter callback_url",
+    "feature advertisement: features on the contract read",
+    "job read field callback (null, or transport and the delivery state of each event)",
+    "events job.finished and job.needs_human; signed pointer-only deliveries with X-ForgeCommand-Event, -Delivery, -Timestamp and -Signature",
+    "section 11 rule P1 amended: polling is always available and remains the authority",
+    "receiver rules and a worked signature example (section 14.2)",
+    "fixture: callback sender, --callback-secret, --callback-second-secret, --callback-plain-http; tests/fixtures/job_callback_verify.py"
+   ]
+  }
+ ]
+}

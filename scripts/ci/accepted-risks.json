@@ -1,0 +1,1210 @@
+{
+  "schema": 1,
+  "accepted": [
+    {
+      "id": "CVE-2025-12781",
+      "package": "python",
+      "reason": "no 3.12 release carries a fix yet: the 3.12.16 changelog has no entry for it (base64.b64decode with altchars) and the scanner lists only 3.13+ fixes; the product decodes base64 only with validate=True and never passes altchars; revisit at the next refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-20 (ECO-D-644)",
+      "expires": "2027-03-12"
+    },
+    {
+      "id": "CVE-2025-15366",
+      "package": "python",
+      "reason": "no 3.12 release carries a fix yet: the 3.12.16 changelog has no entry for it (imaplib command injection) and the scanner lists only 3.13+ fixes; the product does not use imaplib; revisit at the next refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-20 (ECO-D-644)",
+      "expires": "2027-03-12"
+    },
+    {
+      "id": "CVE-2025-15367",
+      "package": "python",
+      "reason": "no 3.12 release carries a fix yet: the 3.12.16 changelog has no entry for it (poplib command injection) and the scanner lists only 3.15 as fixed; the product does not use poplib; revisit at the next refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-20 (ECO-D-644)",
+      "expires": "2027-03-12"
+    },
+    {
+      "id": "CVE-2026-3446",
+      "package": "python",
+      "reason": "no 3.12 release carries a fix yet: the 3.12.16 changelog has no entry for it (base64 decoding stops at the first padded quad by default) and the scanner lists only 3.13+ fixes; the product decodes untrusted base64 with validate=True or strict mode, and its one default-mode decode first checks the text against a strict base64url pattern; revisit at the next refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-20 (ECO-D-644)",
+      "expires": "2027-03-12"
+    },
+    {
+      "id": "CVE-2026-6019",
+      "package": "python",
+      "reason": "no 3.12 release carries a fix yet: the 3.12.16 changelog has no entry for it (http.cookies BaseCookie.js_output) and the scanner lists only 3.13+ fixes; the product does not use http.cookies; revisit at the next refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-20 (ECO-D-644)",
+      "expires": "2027-03-12"
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "bsdutils",
+      "version": "1:2.41.5-0+deb13u1",
+      "reason": "util-linux mount runs post-mount hooks (X-mount.idmap, X-mount.owner) without checking the mount helper's exit status, letting an unprivileged user act on existing filesystems through the setuid mount program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; bsdutils comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78408",
+      "package": "bsdutils",
+      "version": "1:2.41.5-0+deb13u1",
+      "reason": "nsenter --join-cgroup keeps a root-opened cgroup.procs descriptor across credential changes and execve, letting a program it starts move processes between cgroups; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; bsdutils comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78409",
+      "package": "bsdutils",
+      "version": "1:2.41.5-0+deb13u1",
+      "reason": "the util-linux mount X-mount.subdir option follows intermediate symbolic links, letting a local user redirect a setuid mount; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; bsdutils comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "bsdutils",
+      "version": "1:2.41.5-0+deb13u1",
+      "reason": "util-linux restricted bind mounts from fstab do not pin the source path, letting a local user redirect the setuid mount program to bind another directory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; bsdutils comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-102010",
+      "package": "gcc-14-base",
+      "version": "14.2.0-19",
+      "reason": "a use-after-free in libstdc++ when a program calls erase_if on a priority queue; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw is in libstdc++ (erase_if on a priority queue); gcc-14-base ships from the same gcc-14 source package. ForgeCommand is Python, its runtime Python packages (attrs, jsonschema, pyrsistent) contain no C++, and Python, Git and the OpenSSH client do not link libstdc++. In the worker image the agent program added at build time may be a C++ program or a runtime that links libstdc++; whether it reaches this call with attacker input is outside ForgeCommand's code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-95619",
+      "package": "gcc-14-base",
+      "version": "14.2.0-19",
+      "reason": "an integer overflow in libstdc++'s aligned operator new for very large sizes; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw is in libstdc++ (aligned operator new); gcc-14-base ships from the same gcc-14 source package. ForgeCommand is Python, its runtime Python packages (attrs, jsonschema, pyrsistent) contain no C++, and Python, Git and the OpenSSH client do not link libstdc++. In the worker image the agent program added at build time may be a C++ program or a runtime that links libstdc++; whether it reaches this call with attacker input is outside ForgeCommand's code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-105437",
+      "package": "git",
+      "version": "1:2.47.3-0+deb13u1",
+      "reason": "a heap buffer overflow in Git's three-way merge code (xdiff) when a committed .gitattributes sets a huge conflict-marker-size and the merge has many conflicts; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); not reached: ForgeCommand applies the documented workaround; before every git merge, merge-tree, cherry-pick, rebase, revert or pull it runs, gitops.py (_run_hardened, the single entry point for controller Git) makes * conflict-marker-size=7 the last line of the repository's info/attributes, which Git reads above every committed .gitattributes, so a step's .gitattributes cannot raise the marker size (tests/test_gitops.py ConflictMarkerSizeIsPinnedTests checks merge, merge-tree, a linked working copy and a bare repository). Git itself is reachable (merges, fetch, ls-remote and push), so this entry covers only this flaw; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-111760",
+      "package": "git",
+      "version": "1:2.47.3-0+deb13u1",
+      "reason": "git clone --recurse-submodules from an attacker-hosted repository can replace a submodule gitfile with a symbolic link and run attacker hooks; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); not reached: the flaw needs git clone --recurse-submodules; ForgeCommand's clones are of local bundles and local repositories (folder_import.py, bundle_import.py) without submodules, and its fetches pass --no-recurse-submodules. Git itself is reachable (merges, fetch, ls-remote and push), so this entry covers only this flaw; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-105437",
+      "package": "git-man",
+      "version": "1:2.47.3-0+deb13u1",
+      "reason": "a heap buffer overflow in Git's three-way merge code (xdiff) when a committed .gitattributes sets a huge conflict-marker-size and the merge has many conflicts; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); git-man holds only Git's manual pages and has no code; the flaw is in the git package: not reached: ForgeCommand applies the documented workaround; before every git merge, merge-tree, cherry-pick, rebase, revert or pull it runs, gitops.py (_run_hardened, the single entry point for controller Git) makes * conflict-marker-size=7 the last line of the repository's info/attributes, which Git reads above every committed .gitattributes, so a step's .gitattributes cannot raise the marker size (tests/test_gitops.py ConflictMarkerSizeIsPinnedTests checks merge, merge-tree, a linked working copy and a bare repository). Git itself is reachable (merges, fetch, ls-remote and push), so this entry covers only this flaw; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-111760",
+      "package": "git-man",
+      "version": "1:2.47.3-0+deb13u1",
+      "reason": "git clone --recurse-submodules from an attacker-hosted repository can replace a submodule gitfile with a symbolic link and run attacker hooks; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); git-man holds only Git's manual pages and has no code; the flaw is in the git package: not reached: the flaw needs git clone --recurse-submodules; ForgeCommand's clones are of local bundles and local repositories (folder_import.py, bundle_import.py) without submodules, and its fetches pass --no-recurse-submodules. Git itself is reachable (merges, fetch, ls-remote and push), so this entry covers only this flaw; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-54369",
+      "package": "libacl1",
+      "version": "2.3.2-2+b1",
+      "reason": "a symbolic-link traversal in libacl's pathname functions (acl_get_file, acl_set_file) that lets a local user redirect a more privileged program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw needs a more privileged program (for example cp -p, tar or setfacl) to act on a path a local user controls; ForgeCommand runs none of those (no cp, tar or setfacl call in src; Python's file functions do not use libacl), and both images run as a single unprivileged user with all capabilities dropped and no-new-privileges, so there is no more privileged program to redirect; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-54370",
+      "package": "libacl1",
+      "version": "2.3.2-2+b1",
+      "reason": "a check-then-use race in libacl between lstat and later symlink-following calls that lets a local user redirect a more privileged program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw needs a more privileged program (for example cp -p, tar or setfacl) to act on a path a local user controls; ForgeCommand runs none of those (no cp, tar or setfacl call in src; Python's file functions do not use libacl), and both images run as a single unprivileged user with all capabilities dropped and no-new-privileges, so there is no more privileged program to redirect; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "libblkid1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux mount runs post-mount hooks (X-mount.idmap, X-mount.owner) without checking the mount helper's exit status, letting an unprivileged user act on existing filesystems through the setuid mount program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libblkid1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78408",
+      "package": "libblkid1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "nsenter --join-cgroup keeps a root-opened cgroup.procs descriptor across credential changes and execve, letting a program it starts move processes between cgroups; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libblkid1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78409",
+      "package": "libblkid1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "the util-linux mount X-mount.subdir option follows intermediate symbolic links, letting a local user redirect a setuid mount; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libblkid1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "libblkid1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux restricted bind mounts from fstab do not pin the source path, letting a local user redirect the setuid mount program to bind another directory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libblkid1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-146837",
+      "package": "libc-bin",
+      "version": "2.41-12+deb13u6",
+      "reason": "glibc catopen accepts a LANG value with '/' or '..', so whoever sets LANG for a program that calls catopen can make it load a crafted message catalog; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the C library is reachable in every process, but this flaw needs an attacker who can set LANG for a program that calls catopen; ForgeCommand's code is Python and does not call catopen, its Git runs set LANG=C, and the LANG passed to agent processes comes from the service's own environment, not from request input; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-146838",
+      "package": "libc-bin",
+      "version": "2.41-12+deb13u6",
+      "reason": "glibc reports MB_CUR_MAX as 1 for the CP1255 character set (used only by the yi_US locale), so wcrtomb into a buffer sized by it can overflow; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the C library is reachable in every process, but this flaw needs the CP1255 character set through wcrtomb or wcsrtombs, which only the yi_US locale uses; neither image installs extra locales, and Python's cp1255 codec is its own code, not the C library's; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-146837",
+      "package": "libc6",
+      "version": "2.41-12+deb13u6",
+      "reason": "glibc catopen accepts a LANG value with '/' or '..', so whoever sets LANG for a program that calls catopen can make it load a crafted message catalog; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the C library is reachable in every process, but this flaw needs an attacker who can set LANG for a program that calls catopen; ForgeCommand's code is Python and does not call catopen, its Git runs set LANG=C, and the LANG passed to agent processes comes from the service's own environment, not from request input; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-146838",
+      "package": "libc6",
+      "version": "2.41-12+deb13u6",
+      "reason": "glibc reports MB_CUR_MAX as 1 for the CP1255 character set (used only by the yi_US locale), so wcrtomb into a buffer sized by it can overflow; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the C library is reachable in every process, but this flaw needs the CP1255 character set through wcrtomb or wcsrtombs, which only the yi_US locale uses; neither image installs extra locales, and Python's cp1255 codec is its own code, not the C library's; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-10536",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "a use-after-free in libcurl when a program sets HTTP/2 stream dependencies (CURLOPT_STREAM_DEPENDS), resets the handle and cleans it up; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git does not set HTTP/2 stream dependencies; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-107928",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "a GnuTLS-built libcurl can send memory past its buffer to a malicious WebSocket server; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git never makes WebSocket transfers; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-107929",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl leaves a CURLOPT_INTERFACE binding out of the connection reuse key, so a later transfer can reuse a connection bound to another source; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git does not set an interface binding, and no connection is shared between Git runs; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-11856",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl passes an HTTP Digest Authorization header meant for one origin to a second origin when the same handle is reused; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, the leak needs a Digest password; with system and global Git configuration off there is no credential helper to supply one; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-12064",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "the curl command-line tool skips SSH host verification for a schemeless URL with --proto-default sftp or scp; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, the flaw is in the curl command-line tool, which is not installed; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-13608",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl's SASL negotiation for LDAP can accept an incomplete handshake as verified, letting an on-path attacker bypass peer validation; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git and ForgeCommand never make LDAP connections; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-18924",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "a use-after-free in libcurl's HTTP/2 server push handling when the parent handle shares connections; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git does not accept HTTP/2 server push; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-19931",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl reuses a connection authenticated with Negotiate for a later request made with empty credentials, so one user's request can travel on another's authenticated connection; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, the mixing needs connections shared between users in one process; each Git run is its own process, and ForgeCommand does not configure Negotiate authentication; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-80229",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "a use-after-free in libcurl's multi interface when pooled TLS connections outlive their handles in an OpenSSL 3 provider setup; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, this package is built with GnuTLS, not OpenSSL 3; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-80230",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl skips public-key pinning (CURLOPT_PINNEDPUBLICKEY) when peer and host verification are switched off and the server presents no certificate; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, ForgeCommand never switches off Git's TLS verification or sets a pinned key; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-80255",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "a Set-Cookie header with a tab before Secure makes curl store the cookie without its Secure flag; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git keeps no cookies unless http.cookieFile is set, and ForgeCommand does not set it; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-82209",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl with libpsl accepts a cookie Domain that is itself a public suffix; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git keeps no cookies unless http.cookieFile is set, and ForgeCommand does not set it; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-86409",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "setting CURLOPT_AWS_SIGV4 to NULL does not switch SigV4 signing off, so a later transfer on the handle still sends an AWS Authorization header; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git does not use AWS SigV4 signing; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-86410",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "the curl command-line tool sets SSH host verification only for direct SFTP or SCP URLs, not after following a redirect; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, the flaw is in the curl command-line tool, which is not installed; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-86414",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "an HTTP proxy can make libcurl send the origin's credentials to the proxy by answering CONNECT with 401 instead of 407; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, the leak needs an HTTP proxy and origin credentials; the Git runs checked (gitops.py, environment_publication.py) pass an explicit environment with no proxy variables and no stored credentials; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-87862",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "importing an includeSubDomains parent HSTS entry before a longer-lived child entry drops the child, so curl may later use plain HTTP; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git does not use an HSTS cache; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-87863",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "an extreme HSTS max-age accepted by libcurl later fails to serialize in the HSTS cache; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git does not use an HSTS cache; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-87864",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "with CURLOPT_CRLF, libcurl announces the wrong byte count in IMAP APPEND, so the server runs the overflow as IMAP commands; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, only git imap-send uses IMAP, and ForgeCommand never runs it; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-87865",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl with libssh2 and a hashed known_hosts file can report a host key mismatch as a missing key to the key callback; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git reaches ssh remotes through the OpenSSH program, not libcurl's libssh2 backend; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-8926",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "curl with a .netrc file and a URL naming a user without a password can use another user's password from that file; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, ForgeCommand writes no .netrc file; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-8932",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl reuses a pooled connection after client-certificate (mTLS) options changed; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, ForgeCommand sets no client certificate for Git, and no connection is shared between Git runs; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-9079",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl does not really clear proxy credentials when told to, so later transfers on the handle still use them; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, ForgeCommand gives Git no proxy credentials, and no connection is shared between Git runs; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-9080",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "a use-after-free when a program calls curl_easy_pause inside a CURLMOPT_SOCKETFUNCTION callback; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git does not use a socket callback that pauses transfers; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-92386",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "a long cookie written to a Netscape cookie jar makes later curl runs stop parsing that jar early; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, the flaw is in cookie-jar handling that Git does not use unless http.cookieFile and http.saveCookies are set, which ForgeCommand does not set; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-92387",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "a malicious FTP, IMAP, POP3 or SMTP server can hold a libcurl multi handle past its transfer timeout by never sending the final response line; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git's network use here is HTTPS or SSH, never FTP, IMAP, POP3 or SMTP through ForgeCommand; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-92388",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "a failed FTP wildcard LIST leaves libcurl's write callback pointing at internal state, so reusing the handle crashes; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git never makes FTP transfers; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-92389",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl's TFTP client accepts a server reply that switches a download into an upload; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git never uses TFTP; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-92390",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "the curl command-line tool's --remote-header-name (-J) loses its no-overwrite protection after a 103 Early Hints response or with --etag-save; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, the flaw is in the curl command-line tool, which is not installed; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-92391",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "deeply nested multipart MIME built through libcurl's API overflows the stack when freed; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git does not build MIME structures through libcurl; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-94266",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl can report an effective URL (CURLINFO_EFFECTIVE_URL) that contains credentials; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, with system and global Git configuration off, ForgeCommand's Git runs hold no stored credentials that could appear in a reported URL; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-9545",
+      "package": "libcurl3t64-gnutls",
+      "version": "8.14.1-2+deb13u7",
+      "reason": "libcurl over HTTP/3 with TLS early data and a cached session can send request bytes to an impostor server before the certificate check fails; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libcurl is reachable only through Git: no curl program is installed or run, and ForgeCommand's own HTTP calls use Python's http.client, so libcurl is loaded only by Git's HTTPS transport when the controller or a worker runs git fetch, ls-remote or push against an https remote an administrator declared; ForgeCommand's Git runs switch off system and global Git configuration and terminal prompts, and each run is a separate process for one remote; for this flaw, Git does not use HTTP/3 or TLS early data; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-113351",
+      "package": "libexpat1",
+      "version": "2.9.0-1~deb13u1",
+      "reason": "libexpat's XML_ParserReset does not reset its heap accounting, so later documents on a reused parser fail with out-of-memory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; reachable: the official Python base image builds pyexpat against this library, and ForgeCommand parses XML in one place, the .docx reader (docx_extract.py), which runs xml.etree on word/document.xml of an uploaded attachment inside a throw-away bubblewrap sandbox (no network, read-only system, CPU, memory, file-size and 20-second limits) after refusing any part over 32 MB or deeper than 200 levels and any <!DOCTYPE, <!ENTITY, <!ELEMENT or <!ATTLIST, so a crash or exhaustion ends only that reader process. Git also links the library, for WebDAV push over plain HTTP, which ForgeCommand does not use; for this flaw, the reader parses one document per process and never resets a parser; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-115506",
+      "package": "libexpat1",
+      "version": "2.9.0-1~deb13u1",
+      "reason": "libexpat's billion-laughs protection detects entity amplification too late, so a document with nested entity expansions in a DTD uses large amounts of memory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; reachable: the official Python base image builds pyexpat against this library, and ForgeCommand parses XML in one place, the .docx reader (docx_extract.py), which runs xml.etree on word/document.xml of an uploaded attachment inside a throw-away bubblewrap sandbox (no network, read-only system, CPU, memory, file-size and 20-second limits) after refusing any part over 32 MB or deeper than 200 levels and any <!DOCTYPE, <!ENTITY, <!ELEMENT or <!ATTLIST, so a crash or exhaustion ends only that reader process. Git also links the library, for WebDAV push over plain HTTP, which ForgeCommand does not use; for this flaw, the reader refuses any document with a DTD or entity declaration before parsing; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-117610",
+      "package": "libexpat1",
+      "version": "2.9.0-1~deb13u1",
+      "reason": "a NULL pointer dereference in libexpat when an external entity subparser is given an empty non-final first chunk; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); reachable: the official Python base image builds pyexpat against this library, and ForgeCommand parses XML in one place, the .docx reader (docx_extract.py), which runs xml.etree on word/document.xml of an uploaded attachment inside a throw-away bubblewrap sandbox (no network, read-only system, CPU, memory, file-size and 20-second limits) after refusing any part over 32 MB or deeper than 200 levels and any <!DOCTYPE, <!ENTITY, <!ELEMENT or <!ATTLIST, so a crash or exhaustion ends only that reader process. Git also links the library, for WebDAV push over plain HTTP, which ForgeCommand does not use; for this flaw, the reader refuses DTDs, so no external entity can be declared, and Python's parser does not load external entities; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-118370",
+      "package": "libexpat1",
+      "version": "2.9.0-1~deb13u1",
+      "reason": "a signed integer overflow in libexpat's storeAtts for a start tag with over 2^30 attributes in a multi-gigabyte document; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); reachable: the official Python base image builds pyexpat against this library, and ForgeCommand parses XML in one place, the .docx reader (docx_extract.py), which runs xml.etree on word/document.xml of an uploaded attachment inside a throw-away bubblewrap sandbox (no network, read-only system, CPU, memory, file-size and 20-second limits) after refusing any part over 32 MB or deeper than 200 levels and any <!DOCTYPE, <!ENTITY, <!ELEMENT or <!ATTLIST, so a crash or exhaustion ends only that reader process. Git also links the library, for WebDAV push over plain HTTP, which ForgeCommand does not use; for this flaw, the reader refuses parts over 32 MB, far below the multi-gigabyte document the overflow needs; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-137992",
+      "package": "libexpat1",
+      "version": "2.9.0-1~deb13u1",
+      "reason": "libexpat misses duplicate #IMPLIED or #REQUIRED attribute declarations, so repeated ATTLIST declarations in an internal DTD cost excessive CPU; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); reachable: the official Python base image builds pyexpat against this library, and ForgeCommand parses XML in one place, the .docx reader (docx_extract.py), which runs xml.etree on word/document.xml of an uploaded attachment inside a throw-away bubblewrap sandbox (no network, read-only system, CPU, memory, file-size and 20-second limits) after refusing any part over 32 MB or deeper than 200 levels and any <!DOCTYPE, <!ENTITY, <!ELEMENT or <!ATTLIST, so a crash or exhaustion ends only that reader process. Git also links the library, for WebDAV push over plain HTTP, which ForgeCommand does not use; for this flaw, the reader refuses any ATTLIST declaration before parsing; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-141595",
+      "package": "libexpat1",
+      "version": "2.9.0-1~deb13u1",
+      "reason": "libexpat rescans valueless default attribute declarations for every start tag, so an internal DTD with many #IMPLIED attributes costs excessive CPU; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); reachable: the official Python base image builds pyexpat against this library, and ForgeCommand parses XML in one place, the .docx reader (docx_extract.py), which runs xml.etree on word/document.xml of an uploaded attachment inside a throw-away bubblewrap sandbox (no network, read-only system, CPU, memory, file-size and 20-second limits) after refusing any part over 32 MB or deeper than 200 levels and any <!DOCTYPE, <!ENTITY, <!ELEMENT or <!ATTLIST, so a crash or exhaustion ends only that reader process. Git also links the library, for WebDAV push over plain HTTP, which ForgeCommand does not use; for this flaw, the reader refuses any DTD or ATTLIST declaration before parsing; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-141596",
+      "package": "libexpat1",
+      "version": "2.9.0-1~deb13u1",
+      "reason": "a NULL pointer dereference in libexpat when a handler suspends the parser inside a CDATA section within an internal general entity; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); reachable: the official Python base image builds pyexpat against this library, and ForgeCommand parses XML in one place, the .docx reader (docx_extract.py), which runs xml.etree on word/document.xml of an uploaded attachment inside a throw-away bubblewrap sandbox (no network, read-only system, CPU, memory, file-size and 20-second limits) after refusing any part over 32 MB or deeper than 200 levels and any <!DOCTYPE, <!ENTITY, <!ELEMENT or <!ATTLIST, so a crash or exhaustion ends only that reader process. Git also links the library, for WebDAV push over plain HTTP, which ForgeCommand does not use; for this flaw, the reader refuses entity declarations before parsing, and ElementTree never suspends the parser; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-102010",
+      "package": "libgcc-s1",
+      "version": "14.2.0-19",
+      "reason": "a use-after-free in libstdc++ when a program calls erase_if on a priority queue; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw is in libstdc++ (erase_if on a priority queue); libgcc-s1 ships from the same gcc-14 source package. ForgeCommand is Python, its runtime Python packages (attrs, jsonschema, pyrsistent) contain no C++, and Python, Git and the OpenSSH client do not link libstdc++. In the worker image the agent program added at build time may be a C++ program or a runtime that links libstdc++; whether it reaches this call with attacker input is outside ForgeCommand's code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-95619",
+      "package": "libgcc-s1",
+      "version": "14.2.0-19",
+      "reason": "an integer overflow in libstdc++'s aligned operator new for very large sizes; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw is in libstdc++ (aligned operator new); libgcc-s1 ships from the same gcc-14 source package. ForgeCommand is Python, its runtime Python packages (attrs, jsonschema, pyrsistent) contain no C++, and Python, Git and the OpenSSH client do not link libstdc++. In the worker image the agent program added at build time may be a C++ program or a runtime that links libstdc++; whether it reaches this call with attacker input is outside ForgeCommand's code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-107778",
+      "package": "libgssapi-krb5-2",
+      "version": "1.21.3-5+deb13u2",
+      "reason": "a NULL pointer dereference in MIT Kerberos rd_cred lets an authenticated client crash a GSS-API acceptor service with mismatched forwarded credentials; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libgssapi-krb5-2 is present as a dependency of libcurl (and, in the controller image, of the ssh client). The flaw is on the accepting (server) side; nothing in either image accepts GSS-API or Kerberos connections (no sshd or Kerberos service is installed), and the controller runs ssh with GSSAPIAuthentication=no, so the crashing path is not reached; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-107778",
+      "package": "libk5crypto3",
+      "version": "1.21.3-5+deb13u2",
+      "reason": "a NULL pointer dereference in MIT Kerberos rd_cred lets an authenticated client crash a GSS-API acceptor service with mismatched forwarded credentials; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libk5crypto3 is present as a dependency of libcurl (and, in the controller image, of the ssh client). The flaw is on the accepting (server) side; nothing in either image accepts GSS-API or Kerberos connections (no sshd or Kerberos service is installed), and the controller runs ssh with GSSAPIAuthentication=no, so the crashing path is not reached; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-107778",
+      "package": "libkrb5-3",
+      "version": "1.21.3-5+deb13u2",
+      "reason": "a NULL pointer dereference in MIT Kerberos rd_cred lets an authenticated client crash a GSS-API acceptor service with mismatched forwarded credentials; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libkrb5-3 is present as a dependency of libcurl (and, in the controller image, of the ssh client). The flaw is on the accepting (server) side; nothing in either image accepts GSS-API or Kerberos connections (no sshd or Kerberos service is installed), and the controller runs ssh with GSSAPIAuthentication=no, so the crashing path is not reached; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-107778",
+      "package": "libkrb5support0",
+      "version": "1.21.3-5+deb13u2",
+      "reason": "a NULL pointer dereference in MIT Kerberos rd_cred lets an authenticated client crash a GSS-API acceptor service with mismatched forwarded credentials; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libkrb5support0 is present as a dependency of libcurl (and, in the controller image, of the ssh client). The flaw is on the accepting (server) side; nothing in either image accepts GSS-API or Kerberos connections (no sshd or Kerberos service is installed), and the controller runs ssh with GSSAPIAuthentication=no, so the crashing path is not reached; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "liblastlog2-2",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux mount runs post-mount hooks (X-mount.idmap, X-mount.owner) without checking the mount helper's exit status, letting an unprivileged user act on existing filesystems through the setuid mount program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; liblastlog2-2 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78408",
+      "package": "liblastlog2-2",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "nsenter --join-cgroup keeps a root-opened cgroup.procs descriptor across credential changes and execve, letting a program it starts move processes between cgroups; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; liblastlog2-2 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78409",
+      "package": "liblastlog2-2",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "the util-linux mount X-mount.subdir option follows intermediate symbolic links, letting a local user redirect a setuid mount; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; liblastlog2-2 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "liblastlog2-2",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux restricted bind mounts from fstab do not pin the source path, letting a local user redirect the setuid mount program to bind another directory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; liblastlog2-2 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "libmount1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux mount runs post-mount hooks (X-mount.idmap, X-mount.owner) without checking the mount helper's exit status, letting an unprivileged user act on existing filesystems through the setuid mount program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libmount1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78408",
+      "package": "libmount1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "nsenter --join-cgroup keeps a root-opened cgroup.procs descriptor across credential changes and execve, letting a program it starts move processes between cgroups; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libmount1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78409",
+      "package": "libmount1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "the util-linux mount X-mount.subdir option follows intermediate symbolic links, letting a local user redirect a setuid mount; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libmount1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "libmount1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux restricted bind mounts from fstab do not pin the source path, letting a local user redirect the setuid mount program to bind another directory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libmount1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2025-69720",
+      "package": "libncursesw6",
+      "version": "6.5+20250216-2",
+      "reason": "a stack buffer overflow in the ncurses infocmp program (analyze_string); the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw is in the infocmp program, not the libraries; ForgeCommand never runs infocmp or any other ncurses program, and libncursesw6 is otherwise loaded only for terminal handling (for example Python's readline in the interactive setup wizard), which does not run infocmp's code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-148636",
+      "package": "libperl5.40",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's CPAN::Meta::YAML takes quadratic time on a value with a long run of whitespace; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); libperl5.40 is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads CPAN::Meta::YAML; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-82560",
+      "package": "libperl5.40",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's Pod::Text uses unbounded CPU and memory on a POD document with deep =over nesting; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libperl5.40 is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads Pod::Text; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "libperl5.40",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's Archive::Tar trusts a tar header's size field and can exhaust memory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libperl5.40 is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads Archive::Tar; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-107161",
+      "package": "libsasl2-2",
+      "version": "2.1.28+dfsg1-9",
+      "reason": "a heap overflow in Cyrus SASL's DIGEST-MD5 plugin when a malicious server's challenge fields grow during quoting, crashing the connecting client; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libsasl2-2 is present because the LDAP library that libcurl links depends on it. ForgeCommand and Git never make LDAP connections, and libcurl's HTTP Digest support is libcurl's own code, not Cyrus SASL, so no ForgeCommand path calls the DIGEST-MD5 plugin; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-107161",
+      "package": "libsasl2-modules-db",
+      "version": "2.1.28+dfsg1-9",
+      "reason": "a heap overflow in Cyrus SASL's DIGEST-MD5 plugin when a malicious server's challenge fields grow during quoting, crashing the connecting client; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libsasl2-modules-db is present because the LDAP library that libcurl links depends on it. ForgeCommand and Git never make LDAP connections, and libcurl's HTTP Digest support is libcurl's own code, not Cyrus SASL, so no ForgeCommand path calls the DIGEST-MD5 plugin; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "libsmartcols1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux mount runs post-mount hooks (X-mount.idmap, X-mount.owner) without checking the mount helper's exit status, letting an unprivileged user act on existing filesystems through the setuid mount program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libsmartcols1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78408",
+      "package": "libsmartcols1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "nsenter --join-cgroup keeps a root-opened cgroup.procs descriptor across credential changes and execve, letting a program it starts move processes between cgroups; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libsmartcols1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78409",
+      "package": "libsmartcols1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "the util-linux mount X-mount.subdir option follows intermediate symbolic links, letting a local user redirect a setuid mount; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libsmartcols1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "libsmartcols1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux restricted bind mounts from fstab do not pin the source path, letting a local user redirect the setuid mount program to bind another directory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libsmartcols1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-119373",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-7+deb13u2",
+      "reason": "a heap buffer overflow in SQLite FTS5 when merging detail=none prefix doclists with negative rowids; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; reachable: ForgeCommand's state database uses Python's sqlite3 module, which the official Python base image links against this library, so SQLite runs on every request; it opens only its own database files in its state folder, their read-only views, and backups an administrator chooses to restore; for this flaw, the overflow needs an FTS5 table, and ForgeCommand creates none (no fts5 in src); revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-119374",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-7+deb13u2",
+      "reason": "a heap buffer overflow in SQLite FTS5 secure-delete on a database file with a corrupted FTS5 index; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; reachable: ForgeCommand's state database uses Python's sqlite3 module, which the official Python base image links against this library, so SQLite runs on every request; it opens only its own database files in its state folder, their read-only views, and backups an administrator chooses to restore; for this flaw, the overflow needs an FTS5 index with secure-delete, and ForgeCommand uses neither; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-119379",
+      "package": "libsqlite3-0",
+      "version": "3.46.1-7+deb13u2",
+      "reason": "a heap buffer overflow in the SQLite session extension's sqlite3changeset_apply with crafted changesets; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; reachable: ForgeCommand's state database uses Python's sqlite3 module, which the official Python base image links against this library, so SQLite runs on every request; it opens only its own database files in its state folder, their read-only views, and backups an administrator chooses to restore; for this flaw, the overflow needs the session extension, which Python's sqlite3 module does not expose and ForgeCommand does not use; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-102010",
+      "package": "libstdc++6",
+      "version": "14.2.0-19",
+      "reason": "a use-after-free in libstdc++ when a program calls erase_if on a priority queue; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw is in libstdc++ (erase_if on a priority queue); libstdc++6 ships from the same gcc-14 source package. ForgeCommand is Python, its runtime Python packages (attrs, jsonschema, pyrsistent) contain no C++, and Python, Git and the OpenSSH client do not link libstdc++. In the worker image the agent program added at build time may be a C++ program or a runtime that links libstdc++; whether it reaches this call with attacker input is outside ForgeCommand's code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-95619",
+      "package": "libstdc++6",
+      "version": "14.2.0-19",
+      "reason": "an integer overflow in libstdc++'s aligned operator new for very large sizes; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw is in libstdc++ (aligned operator new); libstdc++6 ships from the same gcc-14 source package. ForgeCommand is Python, its runtime Python packages (attrs, jsonschema, pyrsistent) contain no C++, and Python, Git and the OpenSSH client do not link libstdc++. In the worker image the agent program added at build time may be a C++ program or a runtime that links libstdc++; whether it reaches this call with attacker input is outside ForgeCommand's code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2025-69720",
+      "package": "libtinfo6",
+      "version": "6.5+20250216-2",
+      "reason": "a stack buffer overflow in the ncurses infocmp program (analyze_string); the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw is in the infocmp program, not the libraries; ForgeCommand never runs infocmp or any other ncurses program, and libtinfo6 is otherwise loaded only for terminal handling (for example Python's readline in the interactive setup wizard), which does not run infocmp's code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "libuuid1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux mount runs post-mount hooks (X-mount.idmap, X-mount.owner) without checking the mount helper's exit status, letting an unprivileged user act on existing filesystems through the setuid mount program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libuuid1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78408",
+      "package": "libuuid1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "nsenter --join-cgroup keeps a root-opened cgroup.procs descriptor across credential changes and execve, letting a program it starts move processes between cgroups; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libuuid1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78409",
+      "package": "libuuid1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "the util-linux mount X-mount.subdir option follows intermediate symbolic links, letting a local user redirect a setuid mount; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libuuid1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "libuuid1",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux restricted bind mounts from fstab do not pin the source path, letting a local user redirect the setuid mount program to bind another directory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; libuuid1 comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "login",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "reason": "util-linux mount runs post-mount hooks (X-mount.idmap, X-mount.owner) without checking the mount helper's exit status, letting an unprivileged user act on existing filesystems through the setuid mount program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; login comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78408",
+      "package": "login",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "reason": "nsenter --join-cgroup keeps a root-opened cgroup.procs descriptor across credential changes and execve, letting a program it starts move processes between cgroups; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; login comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78409",
+      "package": "login",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "reason": "the util-linux mount X-mount.subdir option follows intermediate symbolic links, letting a local user redirect a setuid mount; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; login comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "login",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "reason": "util-linux restricted bind mounts from fstab do not pin the source path, letting a local user redirect the setuid mount program to bind another directory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; login comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "mount",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux mount runs post-mount hooks (X-mount.idmap, X-mount.owner) without checking the mount helper's exit status, letting an unprivileged user act on existing filesystems through the setuid mount program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; mount comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78408",
+      "package": "mount",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "nsenter --join-cgroup keeps a root-opened cgroup.procs descriptor across credential changes and execve, letting a program it starts move processes between cgroups; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; mount comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78409",
+      "package": "mount",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "the util-linux mount X-mount.subdir option follows intermediate symbolic links, letting a local user redirect a setuid mount; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; mount comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "mount",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux restricted bind mounts from fstab do not pin the source path, letting a local user redirect the setuid mount program to bind another directory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; mount comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2025-69720",
+      "package": "ncurses-base",
+      "version": "6.5+20250216-2",
+      "reason": "a stack buffer overflow in the ncurses infocmp program (analyze_string); the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw is in the infocmp program, not the libraries; ForgeCommand never runs infocmp or any other ncurses program, and ncurses-base is otherwise loaded only for terminal handling (for example Python's readline in the interactive setup wizard), which does not run infocmp's code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2025-69720",
+      "package": "ncurses-bin",
+      "version": "6.5+20250216-2",
+      "reason": "a stack buffer overflow in the ncurses infocmp program (analyze_string); the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the flaw is in the infocmp program, not the libraries; ForgeCommand never runs infocmp or any other ncurses program, and ncurses-bin is otherwise loaded only for terminal handling (for example Python's readline in the interactive setup wizard), which does not run infocmp's code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-106553",
+      "package": "openssh-client",
+      "version": "1:10.0p1-7+deb13u4",
+      "reason": "OpenSSH sshd can keep credentials after a failed GSSAPIAuthentication attempt; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the ssh client is installed only in the controller image; the controller runs it (ssh_transport.py) to reach SSH worker machines and Git may run it for ssh-scheme project remotes, with a fixed command line (-F /dev/null, GSSAPIAuthentication=no, forwarding off) and the host key pinned from the database before the first connection; for this flaw, not reached: the flaw is in sshd, the server, which neither image installs; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-106555",
+      "package": "openssh-client",
+      "version": "1:10.0p1-7+deb13u4",
+      "reason": "OpenSSH sshd can carry GSSAPIAuthentication state across authentication attempts; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the ssh client is installed only in the controller image; the controller runs it (ssh_transport.py) to reach SSH worker machines and Git may run it for ssh-scheme project remotes, with a fixed command line (-F /dev/null, GSSAPIAuthentication=no, forwarding off) and the host key pinned from the database before the first connection; for this flaw, not reached: the flaw is in sshd, the server, which neither image installs; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-106583",
+      "package": "openssh-client",
+      "version": "1:10.0p1-7+deb13u4",
+      "reason": "the OpenSSH ssh client allows a $ or \\ character in a command-line user name, leading to injection; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the ssh client is installed only in the controller image; the controller runs it (ssh_transport.py) to reach SSH worker machines and Git may run it for ssh-scheme project remotes, with a fixed command line (-F /dev/null, GSSAPIAuthentication=no, forwarding off) and the host key pinned from the database before the first connection; for this flaw, not reached: ForgeCommand passes the user name only after checking it against ^[a-z_][a-z0-9_-]{0,31}$, which allows neither $ nor \\; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-59999",
+      "package": "openssh-client",
+      "version": "1:10.0p1-7+deb13u4",
+      "reason": "OpenSSH sshd lets PermitTunnel=yes override DisableForwarding=yes; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the ssh client is installed only in the controller image; the controller runs it (ssh_transport.py) to reach SSH worker machines and Git may run it for ssh-scheme project remotes, with a fixed command line (-F /dev/null, GSSAPIAuthentication=no, forwarding off) and the host key pinned from the database before the first connection; for this flaw, not reached: the flaw is in sshd, the server, which neither image installs; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-60000",
+      "package": "openssh-client",
+      "version": "1:10.0p1-7+deb13u4",
+      "reason": "OpenSSH sshd mishandles MaxAuthTries for GSSAPIAuthentication, allowing resource exhaustion; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the ssh client is installed only in the controller image; the controller runs it (ssh_transport.py) to reach SSH worker machines and Git may run it for ssh-scheme project remotes, with a fixed command line (-F /dev/null, GSSAPIAuthentication=no, forwarding off) and the host key pinned from the database before the first connection; for this flaw, not reached: the flaw is in sshd, the server, which neither image installs; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-60002",
+      "package": "openssh-client",
+      "version": "1:10.0p1-7+deb13u4",
+      "reason": "a use-after-free in the OpenSSH ssh client when a server changes its host key during a key re-exchange; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; the ssh client is installed only in the controller image; the controller runs it (ssh_transport.py) to reach SSH worker machines and Git may run it for ssh-scheme project remotes, with a fixed command line (-F /dev/null, GSSAPIAuthentication=no, forwarding off) and the host key pinned from the database before the first connection; for this flaw, reachable: the client-side flaw can be triggered by the server the controller connects to, so a malicious or compromised SSH worker machine could try it; limits: only machines an administrator registered, each with a host key pinned before first use, and the client runs as the unprivileged service user in a container with all capabilities dropped; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-148636",
+      "package": "perl",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's CPAN::Meta::YAML takes quadratic time on a value with a long run of whitespace; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); perl is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads CPAN::Meta::YAML; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-82560",
+      "package": "perl",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's Pod::Text uses unbounded CPU and memory on a POD document with deep =over nesting; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; perl is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads Pod::Text; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's Archive::Tar trusts a tar header's size field and can exhaust memory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; perl is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads Archive::Tar; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-148636",
+      "package": "perl-base",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's CPAN::Meta::YAML takes quadratic time on a value with a long run of whitespace; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); perl-base is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads CPAN::Meta::YAML; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-82560",
+      "package": "perl-base",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's Pod::Text uses unbounded CPU and memory on a POD document with deep =over nesting; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; perl-base is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads Pod::Text; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl-base",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's Archive::Tar trusts a tar header's size field and can exhaust memory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; perl-base is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads Archive::Tar; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-148636",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's CPAN::Meta::YAML takes quadratic time on a value with a long run of whitespace; the distribution has not published a fixed package (none in the 2026-12-13 package snapshot the images build from); perl-modules-5.40 is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads CPAN::Meta::YAML; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-82560",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's Pod::Text uses unbounded CPU and memory on a POD document with deep =over nesting; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; perl-modules-5.40 is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads Pod::Text; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-9538",
+      "package": "perl-modules-5.40",
+      "version": "5.40.1-6+deb13u1",
+      "reason": "Perl's Archive::Tar trusts a tar header's size field and can exhaust memory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; perl-modules-5.40 is part of Perl, present as an essential system package and as a dependency of Git. ForgeCommand never runs perl (no call in src, scripts or the Dockerfiles) and runs no Git command written in Perl, and nothing loads Archive::Tar; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-103995",
+      "package": "python",
+      "version": "3.12.16",
+      "reason": "Python's http.client mishandles non-hex or negative chunk sizes in chunked HTTP responses; no 3.12 release carries a fix: the scanner lists fixes only in 3.16.0, so fixing it means moving the images to a newer Python minor version; reachable: ForgeCommand's HTTPS clients (sign-in provider in oidc.py, inference endpoints, the Kubernetes API, worker and secret-store clients) read responses with http.client, which parses chunked bodies, so a malicious or impersonated server could send a malformed chunk size; limits: the servers are declared by an administrator and reached with certificate checks, and a misread body fails the JSON parsing that follows; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-107784",
+      "package": "python",
+      "version": "3.12.16",
+      "reason": "on Windows, Python's tarfile 'tar' and 'data' extraction filters accept drive-relative names such as C:foo; no 3.12 release carries a fix: the scanner lists fixes only in 3.16.0, so fixing it means moving the images to a newer Python minor version; not reached: the flaw is Windows-only and both images are Linux; ForgeCommand's tarfile uses (qualification_suite.py, diagnose.py) run on Linux; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-115559",
+      "package": "python",
+      "version": "3.12.16",
+      "reason": "Python's imaplib IMAP4.starttls keeps plaintext bytes read before the TLS handshake; no 3.12 release carries a fix: the scanner lists fixes only in 3.16.0, so fixing it means moving the images to a newer Python minor version; not reached: ForgeCommand does not use imaplib (no import in src or scripts); revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-115791",
+      "package": "python",
+      "version": "3.12.16",
+      "reason": "the tarfile and zipfile command-line interfaces can run a Python file the archive just wrote when a later member fails; no 3.12 release carries a fix: the scanner lists fixes only in 3.16.0, so fixing it means moving the images to a newer Python minor version; not reached: ForgeCommand never runs python -m tarfile or python -m zipfile; it uses the tarfile and zipfile modules from code; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-116566",
+      "package": "python",
+      "version": "3.12.16",
+      "reason": "Python's socket.getaddrinfo accepts NUL bytes in host and port, silently truncating them; no 3.12 release carries a fix: the scanner lists fixes only in 3.16.0, so fixing it means moving the images to a newer Python minor version; reachable: ForgeCommand resolves host names with socket.getaddrinfo (oidc.py, inference_policy.py, kube_api.py, the worker client); the names come from administrator settings, not request input, and SSH host names are checked against a strict pattern, so a NUL byte would need write access to settings; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-124249",
+      "package": "python",
+      "version": "3.12.16",
+      "reason": "Python's http.cookiejar deletes cookies of other domains when a response carries an expired Set-Cookie for them; no 3.12 release carries a fix: the scanner lists fixes only in 3.14.11, 3.15.3, 3.16.0a2, so fixing it means moving the images to a newer Python minor version; not reached: ForgeCommand does not use http.cookiejar (no use in src or scripts); revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-16052",
+      "package": "python",
+      "version": "3.12.16",
+      "reason": "Python's http.cookies.Morsel keeps separator semicolons in attribute values, letting a controlled value relax Domain or SameSite; no 3.12 release carries a fix: the scanner lists fixes only in 3.16.0, so fixing it means moving the images to a newer Python minor version; not reached: ForgeCommand does not use http.cookies (no use in src or scripts); revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-19552",
+      "package": "python",
+      "version": "3.12.16",
+      "reason": "Python's ssl.get_server_certificate does not check the certificate's identity when ca_certs is given; no 3.12 release carries a fix: the scanner lists fixes only in 3.16.0a2, so fixing it means moving the images to a newer Python minor version; not reached: ForgeCommand never calls ssl.get_server_certificate; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-3479",
+      "package": "python",
+      "version": "3.12.16",
+      "reason": "Python's pkgutil.get_data was documented as rejecting path traversal (disputed: it has the same security model as open()); no 3.12 release carries a fix: the scanner lists fixes only in 3.13.13, 3.14.4, 3.15.0a8, so fixing it means moving the images to a newer Python minor version; not reached: ForgeCommand does not use pkgutil (no use in src or scripts), and the report is disputed upstream; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-76642",
+      "package": "util-linux",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux mount runs post-mount hooks (X-mount.idmap, X-mount.owner) without checking the mount helper's exit status, letting an unprivileged user act on existing filesystems through the setuid mount program; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; util-linux comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78408",
+      "package": "util-linux",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "nsenter --join-cgroup keeps a root-opened cgroup.procs descriptor across credential changes and execve, letting a program it starts move processes between cgroups; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; util-linux comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78409",
+      "package": "util-linux",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "the util-linux mount X-mount.subdir option follows intermediate symbolic links, letting a local user redirect a setuid mount; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; util-linux comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    },
+    {
+      "id": "CVE-2026-78410",
+      "package": "util-linux",
+      "version": "2.41.5-0+deb13u1",
+      "reason": "util-linux restricted bind mounts from fstab do not pin the source path, letting a local user redirect the setuid mount program to bind another directory; the distribution has marked it will-not-fix for this release, so no fixed package will arrive through an image refresh; util-linux comes from the util-linux source package in the base system. ForgeCommand never runs mount, umount, nsenter or su (no such call in src or scripts; the only mount commands in src run inside a local cluster's node container during cluster setup, not in these images); the one util-linux program it runs is prlimit, to cap the .docx reader's sandbox, which this flaw does not involve, and Python's uuid module is used only for uuid4. Exploiting it needs a local user to run the setuid mount or nsenter; both images run as uid 10001, and the Compose files, Helm chart and the pod specification ForgeCommand writes drop all capabilities and set no-new-privileges / allowPrivilegeEscalation false, so a setuid program gains no privilege; revisit at the next image refresh",
+      "accepted_by": "release owner role, operator approval 2026-12-14 (ECO-D-520)",
+      "expires": "2027-03-12",
+      "approved": true
+    }
+  ]
+}

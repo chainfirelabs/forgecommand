@@ -1,0 +1,152 @@
+/* FC-22.2 (D-063), FC-22.4 (D-067): the Agent Map page. Every colour is a theme token (dashboard.css), so the map follows the one dark theme. State is never colour alone: each condition has
+   words under the node, a glyph in its badge and a difference of shape (a ring, a dashed or dotted outline, a thick or filled one). The controller decides the condition; this file only gives each
+   one its look, through the class cond-<name> (a node) and badge-<name> (a corrected plan). The roles are: active is --state-active, hold is --warn, blocked is --state-blocked (its own colour, which no other state uses: P2-10), attention is --state-attention, alert is --bad, done and idle are --ok and unavailable is --muted; the two that are new in FC-22.4 are named for their role in dashboard.css.
+   FC-33.3 (D-109): a node is a card (a rounded rectangle) and its look is the same properties as before; --cond-text is the colour of its status words (a red outline is drawn in --bad, its words in --bad-text so they can be read). */
+.map-controls{display:grid;gap:.75rem}
+.map-filters{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:end}
+.map-filters .stack{min-inline-size:12rem}
+.map-filters input[type=date]{inline-size:100%;min-block-size:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:var(--radius-sm);color-scheme:dark;background:var(--input-bg);color:var(--text);font:inherit}
+.map-filters input[type=date]:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.map-tools button{min-inline-size:44px}
+.map-help{max-inline-size:60rem}
+.map-layout{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);margin-block:1rem}
+.map-layout:has(.map-panel:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(16rem,22rem)}
+@media (max-width:59.99rem){.map-layout:has(.map-panel:not([hidden])){grid-template-columns:minmax(0,1fr)}}
+.map-stage{position:relative;min-block-size:60vh;block-size:70vh;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);overflow:hidden}
+.map-canvas{display:block;inline-size:100%;block-size:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.map-canvas:active{cursor:grabbing}
+.map-background{fill:var(--bg)}
+.map-dot{fill:var(--muted);opacity:.45}
+.map-arrowhead{fill:var(--muted)}
+.map-edge{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.85}
+.map-edge.map-edge-controller{opacity:.55}
+.map-edge.map-edge-stub{stroke-dasharray:3 3;opacity:.9}
+.map-stub-label{fill:var(--text-2);font-size:11px}
+.map-measure{visibility:hidden;pointer-events:none}
+.map-measure.map-anon{font-size:12px;font-weight:600}
+.map-edge.edge-depends_on{stroke-dasharray:5 4}
+.map-edge.map-edge-anon{stroke-dasharray:2 4;opacity:.6}
+.map-node{cursor:pointer;color:var(--text)}
+.map-node:focus{outline:none}
+.map-disc{fill:var(--surface);stroke:var(--muted);stroke-width:2}
+.map-icon{fill:none;stroke:var(--text);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.map-label{fill:var(--text);font-size:15px;font-weight:700}
+.map-sub{fill:var(--text-2);font-size:12px}
+.map-label-anon{font-size:12px;font-weight:600}
+.map-words{fill:var(--cond-text,var(--text-2));font-size:12px;font-weight:600}
+.map-plug{fill:none;stroke:var(--cond-colour,var(--muted));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.map-ring{fill:none;stroke:var(--muted);stroke-width:2}
+.map-ring-active{stroke:var(--state-active);stroke-dasharray:6 5}
+.map-ring-hold{stroke:var(--warn);stroke-width:3}
+.map-ring-stopped{stroke:var(--bad);stroke-width:2}
+.map-ring-review{stroke:var(--state-attention);stroke-width:2.5;stroke-dasharray:3 3}
+.map-ring-person{stroke:var(--state-attention);stroke-width:2.5}
+.map-ring-approved{stroke:var(--ok);stroke-width:2}
+.map-state-badge circle{fill:var(--surface);stroke:var(--cond-colour,var(--muted));stroke-width:1.5}
+.map-state-badge text{fill:var(--cond-text,var(--text));font-size:10px;font-weight:700}
+.map-plan-badge rect{fill:var(--state-attention);stroke:var(--state-attention);stroke-width:1.5}
+.map-plan-badge text{fill:var(--bg);font-size:9px;font-weight:700}
+.map-plan-badge.badge-review-required rect{fill:var(--state-attention);stroke-dasharray:none}
+.map-plan-badge.badge-replanning rect{fill:var(--bg);stroke-dasharray:none}
+.map-plan-badge.badge-replanning text{fill:var(--state-attention)}
+.map-plan-badge.badge-plan-expired rect{fill:var(--bg);stroke-dasharray:3 2}
+.map-plan-badge.badge-plan-expired text{fill:var(--state-attention)}
+/* the conditions: a colour (--cond-colour), the colour of the status words (--cond-text), a stroke width and a dash pattern; the ring and the glyph come from the page */
+.cond-running,.cond-active-agent,.cond-hold-requested{--cond-colour:var(--state-active);--cond-text:var(--state-active);--cond-width:3}
+.cond-held,.cond-waiting,.cond-unknown,.cond-unavailable{--cond-colour:var(--muted);--cond-text:var(--text-2);--cond-width:3}
+.cond-idle,.cond-done,.cond-approved-not-published{--cond-colour:var(--ok);--cond-text:var(--ok);--cond-width:3}
+.cond-blocked{--cond-colour:var(--state-blocked);--cond-text:var(--state-blocked);--cond-width:5;--cond-fill:color-mix(in srgb,var(--state-blocked) 14%,var(--surface))}
+.cond-stopped,.cond-failed{--cond-colour:var(--bad);--cond-text:var(--bad-text);--cond-width:3;--cond-fill:color-mix(in srgb,var(--bad) 22%,var(--surface))}
+.cond-no-activity{--cond-colour:var(--bad);--cond-text:var(--bad-text);--cond-width:3;--cond-dash:7 4}
+.cond-stop-requested{--cond-colour:var(--bad);--cond-text:var(--bad-text);--cond-width:3;--cond-dash:7 4}
+.cond-stop-unconfirmed{--cond-colour:var(--bad);--cond-text:var(--bad-text);--cond-width:3;--cond-dash:1 5}
+.cond-review-required,.cond-needs-person{--cond-colour:var(--state-attention);--cond-text:var(--state-attention);--cond-width:3}
+.cond-waiting{--cond-dash:1 4}
+.cond-unavailable{--cond-dash:6 4}
+.cond-unknown{--cond-dash:2 2}
+.cond-disconnected{--cond-colour:var(--neutral);--cond-text:var(--text-2);--cond-width:2;--cond-dash:8 5}
+/* P10-02 (ECO-D-071): a disconnected or unavailable agent that work in progress depends on is drawn in red (the same red as stopped), keeping its dashed outline and its icon */
+.map-node.cond-disconnected.map-depended,.map-node.cond-unavailable.map-depended{--cond-colour:var(--bad);--cond-text:var(--bad-text);--cond-width:3;--cond-fill:color-mix(in srgb,var(--bad) 22%,var(--surface))}
+/* the Controller card has its own states, in the same properties: online, paused, draining, emergency stop, unknown */
+.ctl-online{--cond-colour:var(--ok);--cond-text:var(--ok);--cond-width:3}
+.ctl-paused,.ctl-draining{--cond-colour:var(--warn);--cond-text:var(--warn);--cond-width:3}
+.ctl-stop{--cond-colour:var(--bad);--cond-text:var(--bad-text);--cond-width:3;--cond-fill:color-mix(in srgb,var(--bad) 22%,var(--surface))}
+.ctl-unknown{--cond-colour:var(--muted);--cond-text:var(--text-2);--cond-width:3;--cond-dash:2 2}
+.ctl-stale{--cond-colour:var(--muted);--cond-text:var(--text-2);--cond-fill:var(--surface);--cond-dash:6 4}      /* (a state that could not be refreshed: neutral, whatever the state was) */
+.map-node[class*=cond-] .map-disc,.map-controller .map-disc{stroke:var(--cond-colour);stroke-width:var(--cond-width);stroke-dasharray:var(--cond-dash,none);stroke-linecap:round;fill:var(--cond-fill,var(--surface))}
+.map-controller{cursor:default;color:var(--text)}
+.map-node.cond-unavailable .map-disc,.map-node.cond-idle .map-disc{opacity:.85}
+.map-node.cond-disconnected .map-disc{opacity:.8}
+.map-node:focus-visible .map-disc,.map-node.map-selected .map-disc{stroke:var(--accent-text);stroke-width:4}
+.map-node:focus-visible .map-disc{stroke-dasharray:none}
+.map-node.map-anon .map-disc{fill:var(--cond-fill,var(--raised))}      /* (a hidden task is a smaller plain card with the same outline and mark as any task in its condition, and nothing else) */
+.map-node.map-anon .map-label,.map-node.map-anon .map-words{fill:var(--text-2)}
+.map-node.map-anon{cursor:default}
+.map-menu-button{cursor:pointer}
+.map-menu-button circle{fill:var(--raised);stroke:var(--muted);stroke-width:1.5}
+.map-menu-button text{fill:var(--text);font-size:12px;font-weight:700}
+.map-menu-button:focus{outline:none}
+.map-menu-button:focus-visible circle{stroke:var(--accent-text);stroke-width:3}
+.map-count{cursor:pointer}
+.map-count circle{fill:var(--raised);stroke:var(--muted);stroke-width:1.5}
+.map-count text{fill:var(--text);font-size:11px;font-weight:700}
+.map-count:focus{outline:none}
+.map-count:focus-visible circle{stroke:var(--accent-text);stroke-width:3}
+.map-tip{position:absolute;z-index:2;inline-size:max-content;min-inline-size:min(10rem,100%);max-inline-size:min(18rem,100%);padding:.5rem .65rem;border:1px solid var(--muted);border-radius:.4rem;background:var(--raised);color:var(--text);font-size:.8rem;pointer-events:none;overflow-wrap:anywhere}
+.map-tip p{margin-block:.15rem}
+.map-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-2);pointer-events:none}
+.map-menu{position:absolute;z-index:3;margin:0;padding:.35rem;list-style:none;display:grid;gap:.25rem;min-inline-size:min(14rem,calc(100% - .5rem));max-inline-size:calc(100% - .5rem);box-sizing:border-box;border:1px solid var(--muted);border-radius:.5rem;background:var(--raised)}
+.map-menu[hidden]{display:none}
+.map-menu button{inline-size:100%;text-align:start}
+.map-panel{align-self:start;max-block-size:70vh;overflow:auto;margin-block:0}
+.map-panel:focus-visible,#map-bundle:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.map-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.25rem .75rem;margin:0}
+.map-facts dt{color:var(--text-2);font-size:.8rem}
+.map-facts dd{margin:0;overflow-wrap:anywhere}
+.map-facts dd:only-child{grid-column:1/-1}
+/* "Color and Icon Mapping": the same classes give the key its colour and outline, and its words come with it */
+.map-legend{margin-block:.5rem;max-inline-size:60rem}
+.map-legend summary,.map-help summary{cursor:pointer;min-block-size:44px;display:flex;align-items:center;font-weight:700}
+.map-legend summary>h2,.map-help summary>h2{margin:0;font-size:inherit}
+.map-key-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:.75rem 1rem;padding:0;margin:.5rem 0}
+.map-key-row{display:flex;gap:.75rem;align-items:flex-start;min-inline-size:0}
+.map-key-text{display:grid;gap:.1rem;min-inline-size:0;overflow-wrap:anywhere}
+.map-key-text strong{color:var(--text)}
+.map-key{flex:none;display:inline-grid;place-items:center;min-inline-size:1.9rem;block-size:1.9rem;border:var(--cond-width,3px) solid var(--cond-colour,var(--muted));border-radius:.5rem;background:var(--cond-fill,var(--surface));color:var(--cond-text,var(--text));font-weight:700;font-size:.8rem}
+.map-key.cond-blocked{border-width:4px}
+.map-key.cond-stop-requested,.map-key.cond-unavailable,.map-key.cond-disconnected{border-style:dashed}
+.map-key.cond-stop-unconfirmed,.map-key.cond-waiting,.map-key.cond-unknown{border-style:dotted}
+.map-key.map-key-attempt{border:2px solid var(--text);color:var(--text)}
+.map-key-badge{border-radius:1rem;padding-inline:.5rem;border:2px solid var(--state-attention);background:var(--state-attention);color:var(--bg);font-size:.7rem;white-space:nowrap}
+.map-key-badge.badge-replanning,.map-key-badge.badge-plan-expired{background:var(--bg);color:var(--state-attention)}
+.map-key-badge.badge-plan-expired{border-style:dashed}
+.map-toolbar{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center}
+.map-disc-note{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-block:0;color:var(--text)}
+.map-disc-note button{min-block-size:44px}
+.map-disc-toggle{display:inline-flex;align-items:center;gap:.5rem}
+.map-disc-toggle[aria-pressed=true]{border-color:var(--primary);background:var(--surface)}
+@media (prefers-reduced-motion:no-preference){.map-ring-active{animation:map-march 3s linear infinite}@keyframes map-march{to{stroke-dashoffset:-22}}}
+@media (prefers-reduced-motion:reduce){.map-ring-active{animation:none}.map-canvas,.map-node,.map-edge{transition:none}}
+@media (prefers-contrast:more),(forced-colors:active){.map-stage{border:2px solid currentColor}.map-disc,.map-node[class*=cond-] .map-disc,.map-controller .map-disc{stroke:currentColor}.map-ring{stroke:currentColor}.map-edge{stroke:currentColor}.map-key{border-color:currentColor}.map-plug{stroke:currentColor}.map-words{fill:currentColor}}
+
+/* FC-22.3 (D-064): the confirm sheet for the actions (a modal dialog; the page behind it is inert while it is open; FC-37.6a: placed and dimmed by the shared modal rules) and the action buttons of the panel. */
+.map-sheet{border:2px solid var(--accent-text)}
+body .sheet.map-sheet[aria-modal="true"]{inline-size:min(100% - 2rem,42rem)}      /* (FC-37.6a: the sheet is a modal dialog drawn by the shell's modal rules in dashboard.css; it keeps its own width) */
+.map-sheet[hidden]{display:none}
+.map-sheet:focus-visible,.map-sheet h2:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.map-sheet fieldset{border:1px solid var(--muted);border-radius:.4rem;padding:.6rem .75rem}
+.map-sheet label{display:block}.map-sheet label.qualify-choice{display:flex}
+.map-sheet textarea{inline-size:100%}
+.map-sheet ul.plain li{overflow-wrap:anywhere}
+#map-panel-actions-list{margin-block:.5rem}
+#map-panel-agents p,#map-panel-actions-note{max-inline-size:36rem}
+@media (prefers-contrast:more),(forced-colors:active){.map-sheet{border-color:currentColor}}
+
+/* ECO-D-567: the same glow and grid behind the map. Only the background of the stage changes. */
+.map-stage{background:radial-gradient(50rem 20rem at 15% -4rem,var(--glow-map),transparent 70%),
+             linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0 / 64px 64px,
+             linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0 / 64px 64px,var(--stage-bg)}
+/* The map shapes turn transparent so the stage shows through. */
+.map-background{fill:transparent}
+.map-dot{opacity:.2}
+@media (prefers-contrast:more),(forced-colors:active),print{.map-stage{background:var(--bg)}.map-background{fill:var(--bg)}.map-dot{opacity:.45}}

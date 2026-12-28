@@ -1,0 +1,10 @@
+# Build-time requirements, installed offline with --require-hashes.
+# Every wheel is pure Python (py3-none-any), so the set serves any CPython 3.12 or newer.  pyrsistent is the exception to fetching: it is built
+# from source (sdist.lock), so the whole wheelhouse is made, fetched and checked against MANIFEST.sha256, with one command (from the repository root):
+#   python3 scripts/build_offline_bundle.py wheels deploy/wheelhouse
+# `python3 scripts/build_offline_bundle.py build` and `scripts/build_install_bundle.py` do the same themselves.  Only the downloaded wheels
+# can be fetched by pip alone (pyrsistent is then missing):
+#   python3 -m pip download --require-hashes --only-binary=:all: --platform manylinux2014_x86_64 --python-version 3.12 -r deploy/wheelhouse/build.lock -d deploy/wheelhouse
+#   (cd deploy/wheelhouse && sha256sum --check --strict MANIFEST.sha256)
+setuptools==84.2.1 \
+    --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2

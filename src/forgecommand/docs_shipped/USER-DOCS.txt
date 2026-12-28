@@ -1,0 +1,44 @@
+# User documents shown on the Docs page, one path per line (FC-40.1).
+# The page lists them A to Z by title (issue row 88). The order here is the index order: the first document opens when none is chosen, and search keeps this order within each group of matches.
+# Paths are relative to the repository root. Lines starting with # are comments.
+# Never list docs/state, docs/development, contracts or schemas.
+
+# Guides
+docs/guides/sign-in.md
+docs/guides/ask-for-work.md
+docs/guides/answer-a-decision.md
+docs/guides/project-controls.md
+docs/guides/cancel-with-a-reason.md
+docs/guides/reject-with-direction.md
+docs/guides/review-page.md
+docs/guides/admin-page.md
+docs/guides/read-status.md
+docs/guides/agent-map.md
+docs/guides/docs-page.md
+docs/guides/approve-a-script.md
+docs/guides/password-authenticator.md
+docs/guides/install.md
+docs/guides/install-container.md
+docs/guides/install-kubernetes.md
+docs/guides/offline-bundle.md
+docs/guides/setup-wizard.md
+docs/guides/fleet-qualification.md
+docs/guides/cloud-access.md
+docs/guides/administer-from-the-cli.md
+docs/guides/machines.md
+docs/guides/environments.md
+docs/guides/plan-templates.md
+docs/guides/adapters.md
+docs/guides/identity-provider.md
+docs/guides/security-assessments.md
+docs/guides/skills.md
+docs/guides/update-dependencies-offline.md
+docs/guides/agent-tool.md
+docs/guides/model-server-changes.md
+docs/guides/glossary.md
+docs/operations/certificates.md
+docs/capabilities-deployment.md
+
+# Longer documents (their lint findings are FC-40.2 content work)
+docs/LIMITATIONS.md
+CHANGELOG.md

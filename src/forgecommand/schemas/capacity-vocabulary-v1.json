@@ -1,0 +1,93 @@
+{
+ "dimensions": [
+  {
+   "description": "One value for every claim; use it for a controller-wide cap.",
+   "kind": "categorical",
+   "name": "global"
+  },
+  {
+   "description": "Machine identity of the claimed capability ('local' for the controller host).",
+   "kind": "categorical",
+   "name": "machine"
+  },
+  {
+   "description": "Runtime adapter identity of the claimed capability.",
+   "kind": "categorical",
+   "name": "runtime"
+  },
+  {
+   "description": "Provider of the inference endpoint backing the capability, when the endpoint declares one.",
+   "kind": "categorical",
+   "name": "provider"
+  },
+  {
+   "description": "Model identity of the claimed capability.",
+   "kind": "categorical",
+   "name": "model"
+  },
+  {
+   "description": "Repository the task targets.",
+   "kind": "categorical",
+   "name": "repository"
+  },
+  {
+   "description": "Project the task belongs to; defaults to the repository.",
+   "kind": "categorical",
+   "name": "project"
+  },
+  {
+   "description": "Task type recorded on the plan node.",
+   "kind": "categorical",
+   "name": "task_class"
+  },
+  {
+   "description": "Trust zone of the machine.",
+   "kind": "categorical",
+   "name": "trust_zone"
+  },
+  {
+   "description": "Network zone of the machine.",
+   "kind": "categorical",
+   "name": "network_zone"
+  },
+  {
+   "description": "Cost rank of the claimed capability.",
+   "kind": "categorical",
+   "name": "cost_class"
+  },
+  {
+   "description": "CPU cores: the value is the machine's declared capacity; a pool with unit cpu counts requirement demand (default 0).",
+   "kind": "quantity",
+   "name": "cpu"
+  },
+  {
+   "description": "Memory in MiB: the value is the machine's declared capacity; a pool with unit memory counts requirement demand (default 0).",
+   "kind": "quantity",
+   "name": "memory"
+  },
+  {
+   "description": "GPU count: the value is the machine's declared capacity; a pool with unit gpu counts requirement demand (default 0).",
+   "kind": "quantity",
+   "name": "gpu"
+  },
+  {
+   "derived": true,
+   "description": "Derived, never stored on a claim: matches when the claim's repository is a current member of the named repository group. Membership is read fresh at every claim, so a pool on a group limits the running work of its current members together. Usable in a selector only.",
+   "kind": "categorical",
+   "name": "group"
+  }
+ ],
+ "kind": "CapacityVocabulary",
+ "note": "Dimension values are opaque data supplied by controller rows; the controller attaches no meaning to them.",
+ "on_unknown": [
+  "refuse",
+  "match"
+ ],
+ "schema_version": "1.0",
+ "units": [
+  "slots",
+  "cpu",
+  "memory",
+  "gpu"
+ ]
+}

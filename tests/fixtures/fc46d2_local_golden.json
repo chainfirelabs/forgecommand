@@ -1,0 +1,270 @@
+{
+ "masked_keys": [
+  "at",
+  "attempt_id",
+  "base_sha",
+  "claim_id",
+  "commit_sha",
+  "controller_build",
+  "dispatch_id",
+  "duration_ms",
+  "duration_seconds",
+  "elapsed_ms",
+  "elapsed_seconds",
+  "evidence_digest",
+  "finished_at",
+  "latency_ms",
+  "location",
+  "manifest_digest",
+  "path",
+  "phases",
+  "plan_id",
+  "release",
+  "result_commit_sha",
+  "run_folder",
+  "run_id",
+  "seconds",
+  "started_at",
+  "task_id",
+  "waited_seconds",
+  "worktree_path"
+ ],
+ "pass_evidence": {
+  "capability_id": "local-primary",
+  "cases": [
+   {
+    "details": {
+     "endpoint": "<URL>/v1/models",
+     "evidence": "c1-models.json",
+     "exactly_served_model": true,
+     "http_status": 200,
+     "model_ids": [
+      "example-model"
+     ]
+    },
+    "id": "C1",
+    "name": "catalog",
+    "result": "PASS",
+    "role": null
+   },
+   {
+    "details": {
+     "evidence": "c2-response.json",
+     "expected_token": "QUAL-OK-7431",
+     "finish_reason": "stop",
+     "http_status": 200,
+     "latency_ms": "<masked>",
+     "max_tokens": 64,
+     "response_content": "QUAL-OK-7431",
+     "temperature": 0
+    },
+    "id": "C2",
+    "name": "completion",
+    "result": "PASS",
+    "role": null
+   },
+   {
+    "details": {
+     "added_controller_roles": [],
+     "assigned_capability": "pane-omp:local-primary",
+     "attempt_id": "<masked>",
+     "attempt_qualification": {
+      "reason_code": "NO_ACTIVE_FLEET_EPOCH",
+      "status": "UNQUALIFIED"
+     },
+     "check": "python3 -m unittest discover -s tests -q",
+     "checks": [
+      {
+       "command": "python3 -m unittest discover -s tests -q",
+       "passed": true,
+       "returncode": 0
+      }
+     ],
+     "elapsed_ms": "<masked>",
+     "elapsed_seconds": "<masked>",
+     "gate_state": "HUMAN_APPROVAL_REQUIRED",
+     "integration_status": "SIMULATED",
+     "phases": "<masked>",
+     "plan_id": "<masked>",
+     "repository_id": "qualification/implementation",
+     "risk": "LOW",
+     "rollout_mode": "SHADOW",
+     "summary": "add a specified line to a file",
+     "task_id": "<masked>",
+     "throwaway_root": "<ROOT>/.runtime/qualification/<RUN>/work/implementation/root",
+     "verification_status": "VERIFIED",
+     "verified_changed_files": [
+      "NOTES.md"
+     ],
+     "worker_result_status": "SUCCESS",
+     "worker_summary": "fixture worker"
+    },
+    "id": "W-implementation",
+    "name": "worker",
+    "result": "PASS",
+    "role": "implementation"
+   }
+  ],
+  "controller_build": "<masked>",
+  "endpoint_id": "local-primary",
+  "fleet_id": "fleet-quick",
+  "kind": "QUICK",
+  "manifest_digest": "<masked>",
+  "policy_relaxation": {
+   "policy_profile_used": "orchestrator_core",
+   "profiles_relaxed": [
+    "internal_reviewed",
+    "orchestrator_core",
+    "personal_private",
+    "personal_public"
+   ],
+   "require_qualified_dispatch": "removed from every profile of the THROWAWAY policy file only; the live policy was not changed",
+   "reviewer_adapter": "disabled in the throwaway root",
+   "rollout_mode": "SHADOW",
+   "trust_invariant": "unchanged: output from an unqualified capability is always human gated, and a role passes only when the controller reached that gate itself"
+  },
+  "release": "<masked>",
+  "result": "PASS",
+  "roles": {
+   "failed": {},
+   "passed": [
+    "implementation"
+   ]
+  },
+  "run_folder": "<masked>",
+  "run_id": "<masked>",
+  "schema": "forgecommand-qualification-evidence/1",
+  "served_model": "example-model",
+  "service_scope": "user",
+  "service_unit": "model-server.service",
+  "suite_id": "forgecommand-quick",
+  "suite_version": "5",
+  "telemetry": {
+   "latency_ms": "<masked>",
+   "oom": false,
+   "restart_count": 0,
+   "swap_delta_bytes": 0
+  },
+  "telemetry_bounds": {
+   "max_latency_ms": 120000,
+   "max_restarts": 0,
+   "max_swap_delta_bytes": 268435456,
+   "oom": false
+  },
+  "telemetry_detail": {
+   "after": {
+    "at": "<masked>",
+    "memory": {
+     "generation": "0123456789abcdef",
+     "oom_kills": 0,
+     "source": "unit",
+     "state": "numbers",
+     "swap_out_bytes": 0
+    },
+    "oom_kill": 0,
+    "swap_used_bytes": 1000,
+    "unit": {
+     "ActiveEnterTimestamp": "Mon 2026-10-05 10:00:00 UTC",
+     "ActiveState": "active",
+     "MainPID": 4242,
+     "NRestarts": 0
+    }
+   },
+   "before": {
+    "at": "<masked>",
+    "memory": {
+     "generation": "0123456789abcdef",
+     "oom_kills": 0,
+     "source": "unit",
+     "state": "numbers",
+     "swap_out_bytes": 0
+    },
+    "oom_kill": 0,
+    "swap_used_bytes": 1000,
+    "unit": {
+     "ActiveEnterTimestamp": "Mon 2026-10-05 10:00:00 UTC",
+     "ActiveState": "active",
+     "MainPID": 4242,
+     "NRestarts": 0
+    }
+   },
+   "caveat": "oom and swap are judged from the model server's own unit memory group, not from host-wide counters; the host-wide numbers in host_context are context only",
+   "host_context": {
+    "oom_kill_rose": false,
+    "swap_out_bytes_delta": null,
+    "swap_used_bytes_delta": 0
+   },
+   "memory_notes": [],
+   "notes": []
+  },
+  "telemetry_violations": [],
+  "time_limits": {
+   "answer_case_seconds": 360,
+   "completion_seconds": 240,
+   "job_case_seconds": 480,
+   "worker_case_seconds": 120
+  },
+  "timing": {
+   "catalog_seconds": "<masked>",
+   "completion_seconds": "<masked>",
+   "health_window_seconds": "<masked>",
+   "preflight_seconds": "<masked>",
+   "roles": {
+    "implementation": "<masked>"
+   },
+   "run_seconds": "<masked>"
+  },
+  "window": {
+   "finished_at": "<masked>",
+   "started_at": "<masked>"
+  }
+ },
+ "pass_result": "PASS",
+ "pass_status": 0,
+ "refusals": {
+  "configuration_unreadable": [
+   "CONFIGURATION_UNREADABLE",
+   "The controller configuration could not be read. cannot load controller config <TEMP>/broken/config/controller.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1). Next: run forgecommand setup restore controller (it shows the saved copy it would put back and writes nothing until you confirm).. Next: check --root and config/controller.json."
+  ],
+  "database_missing": [
+   "DATABASE_MISSING",
+   "No controller database exists at <TEMP>/bare/.runtime/state/controller.sqlite3. The Fleet manifest is read from it, and a run never creates one. Next: check --root, or import the Fleet manifest first (`forgecommand fleet import`)."
+  ],
+  "endpoint_not_configured": [
+   "ENDPOINT_NOT_CONFIGURED",
+   "Endpoint 'nope' is not configured. Configured endpoints: local-large, local-primary, local-small. Next: pass --endpoint with one of those ids."
+  ],
+  "endpoint_not_in_fleet": [
+   "ENDPOINT_NOT_IN_FLEET",
+   "Fleet 'fleet-other' does not contain endpoint 'local-primary'. A qualification can only bind an endpoint the manifest names. Next: draft a new manifest that includes it with `forgecommand fleet draft --fleet-id fleet-other-001 --deployment-profile-id profile-one --endpoint local-primary > fleet.json` and import it."
+  ],
+  "fleet_not_imported": [
+   "FLEET_NOT_IMPORTED",
+   "Fleet 'fleet-quick' has not been imported into this root. The qualification record binds the manifest digest, so it must exist first. Next: draft one with `forgecommand fleet draft --fleet-id fleet-quick --deployment-profile-id my-deployment --endpoint local-primary > fleet.json` (example name: any short name you choose for this deployment) and import it with `forgecommand fleet import --manifest fleet.json --actor <ACTOR> --reason \"Imported the drafted Fleet\"`."
+  ],
+  "kind_invalid": [
+   "QUALIFICATION_KIND_INVALID",
+   "Kind 'FAST' is not valid. A qualification is QUICK, STANDARD or EXTENDED. Next: pass --kind QUICK (the kind this suite produces)."
+  ],
+  "kind_unsupported": [
+   "QUALIFICATION_KIND_UNSUPPORTED",
+   "The built-in suite forgecommand-quick/5 produces QUICK qualifications only. A EXTENDED record would claim more than this suite checked. Next: run with --kind QUICK, or record a EXTENDED qualification from your own longer suite with `forgecommand qualification record`."
+  ],
+  "role_not_configured": [
+   "ROLE_NOT_CONFIGURED",
+   "Role 'planning' is not declared by endpoint 'local-primary'. Its configured roles are: implementation, test, documentation, refactor, bounded_repair, verification. Next: pass --roles with roles from that list."
+  ],
+  "ttl": [
+   "QUALIFICATION_TTL_INVALID",
+   "--ttl-days 0 is outside 1..365. The expiry bounds how long a result is trusted. Next: choose a value from 1 to 365 (default 30)."
+  ],
+  "unit_invalid": [
+   "RESTART_TELEMETRY_UNKNOWN",
+   "The service unit name '-rf' is not a valid systemd unit name. Restart telemetry is read from it. Next: pass the unit name exactly as `systemctl` lists it."
+  ],
+  "unit_missing": [
+   "RESTART_TELEMETRY_UNKNOWN",
+   "Restart telemetry unknown; a qualification with unknown telemetry is never valid, so the run was not started. Next: pass --service-unit UNIT (the systemd unit that serves the endpoint; add --system-service when it is a system unit rather than a user unit)."
+  ]
+ }
+}

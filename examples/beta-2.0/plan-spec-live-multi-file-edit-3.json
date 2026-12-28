@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "planner_identity": "example-planner",
+  "brief_digest": "57025ae00d591f1aed13cdbd360de9a8244ea0ba6f3beea4501b0b4e92f41083",
+  "repository_id": "example/forgecommand",
+  "nodes": [
+    {
+      "node_id": "multi-file-edit",
+      "task_type": "documentation",
+      "title": "Create two bounded qualification notes",
+      "objective": "Create exactly two files: docs/beta-2.0-live-multi-file-edit-3-a.md containing exactly 'This is the first verified bounded Beta 2.0 multi-file edit.' and docs/beta-2.0-live-multi-file-edit-3-b.md containing exactly 'This is the second verified bounded Beta 2.0 multi-file edit.' Then run the required deterministic check once and publish a complete ResultPacket using SUCCESS for the changed result.",
+      "dependencies": [],
+      "read_scope": ["docs/beta-2.0-release-contract.md", "docs/beta-user-guide.md"],
+      "write_scope": [
+        "docs/beta-2.0-live-multi-file-edit-3-a.md",
+        "docs/beta-2.0-live-multi-file-edit-3-b.md"
+      ],
+      "required_tools": ["read", "write", "bash"],
+      "model_role": "documentation",
+      "minimum_context": 32768,
+      "slots": 1,
+      "checks": ["env PYTHONPATH=src python3 -m unittest discover -s tests -q"],
+      "required_inputs": ["brief", "repository_context"],
+      "outputs": [
+        {
+          "artifact_id": "multi-file-edit-evidence",
+          "media_type": "application/json",
+          "description": "bounded evidence for the exact two-file documentation edit"
+        }
+      ]
+    }
+  ]
+}

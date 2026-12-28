@@ -1,0 +1,8 @@
+interface:
+  display_name: "ForgeCommand"
+  short_description: "Operate the local agent control plane safely"
+  default_prompt: "Use $forgecommand to inspect the orchestration status and explain any blockers."
+
+policy:
+  allow_implicit_invocation: true
+

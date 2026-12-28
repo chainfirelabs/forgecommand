@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="882" height="120" viewBox="0 0 882 120" role="img" aria-label="A request becomes a plan, runs on qualified local agents, passes required checks, and stops for human review">
+  <title>From a plain-English request to human review</title>
+  <rect x="2" y="12" width="150" height="96" rx="12" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="16" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#8b2d1a">1</text>
+  <text x="32" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#141414">Ask</text>
+  <text x="16" y="68" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">a plain-English</text>
+  <text x="16" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">software request</text>
+  <path d="M157 60 h18 m-5 -5 l5 5 l-5 5" fill="none" stroke="#c94e24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="184" y="12" width="150" height="96" rx="12" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="198" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#8b2d1a">2</text>
+  <text x="214" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#141414">Plan</text>
+  <text x="198" y="68" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">bounded steps,</text>
+  <text x="198" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">fixed scope</text>
+  <path d="M339 60 h18 m-5 -5 l5 5 l-5 5" fill="none" stroke="#c94e24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="366" y="12" width="150" height="96" rx="12" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="380" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#8b2d1a">3</text>
+  <text x="396" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#141414">Local agents</text>
+  <text x="380" y="68" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">qualified local</text>
+  <text x="380" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">models only</text>
+  <path d="M521 60 h18 m-5 -5 l5 5 l-5 5" fill="none" stroke="#c94e24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="548" y="12" width="150" height="96" rx="12" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="562" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#8b2d1a">4</text>
+  <text x="578" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#141414">Checks</text>
+  <text x="562" y="68" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">required checks</text>
+  <text x="562" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">before review</text>
+  <path d="M703 60 h18 m-5 -5 l5 5 l-5 5" fill="none" stroke="#c94e24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="730" y="12" width="150" height="96" rx="12" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="744" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#8b2d1a">5</text>
+  <text x="760" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#141414">Your review</text>
+  <text x="744" y="68" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">changed work</text>
+  <text x="744" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4b5563">stops for you</text>
+</svg>

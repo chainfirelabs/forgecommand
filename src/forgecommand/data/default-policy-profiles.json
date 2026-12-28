@@ -1,0 +1,10 @@
+{
+  "personal_private": {
+    "require_qualified_dispatch": true,
+    "workers_can_push": false,
+    "assistant_can_push": false,
+    "controller_can_push": true,
+    "require_secret_scan": true,
+    "direct_main_push": false
+  }
+}

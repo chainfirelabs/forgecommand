@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "os": ["linux", "macos", "windows"],
+  "arch": ["x86_64", "aarch64"],
+  "trust_zone": ["untrusted", "restricted", "managed", "trusted"],
+  "network_zone": ["loopback", "private-lan", "vpn-overlay", "public-internet"],
+  "egress_policy": ["none", "allowlist", "unrestricted"],
+  "transport": ["loopback-adapter", "remote-adapter"],
+  "forbidden_name_tokens": [
+    "anthropic", "claude", "opus", "sonnet", "haiku", "openai", "gpt", "codex",
+    "gemini", "mistral", "qwen", "llama", "luna", "terra", "sol"
+  ]
+}

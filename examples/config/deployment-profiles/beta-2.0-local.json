@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "beta-2.0-local",
+  "description": "SHADOW endpoint pool: a primary local model plus smaller and larger optional local models; work that needs the primary model is blocked while it is unavailable",
+  "controller": {
+    "authority": "herdr-conductor",
+    "rollout_mode": "SHADOW",
+    "state_store": "sqlite",
+    "human_approval_required_for_changed_candidates": true
+  },
+  "runtime": {
+    "adapter": "omp-acp",
+    "herdr_version": "0.9.0",
+    "herdr_protocol": 22,
+    "omp_major_version": 18
+  },
+  "local_inference": {
+    "harness": "example-server",
+    "harness_version": "0.12.0",
+    "endpoint_id": "local-primary",
+    "base_url": "http://127.0.0.1:8001/v1",
+    "model_identity": "example-provider/example-model",
+    "served_model_id": "example-model",
+    "context_capacity": 262144,
+    "supports_developer_role": true,
+    "supports_multiple_system_messages": true,
+    "max_output_tokens": 16384,
+    "slots": 1
+  },
+  "endpoint_pool": {
+    "schema_version": "1.1",
+    "endpoints": [
+      {
+        "endpoint_id": "local-primary",
+        "url": "http://127.0.0.1:8001",
+        "harness": "example-server",
+        "model_identity": "example-provider/example-model",
+        "served_model_id": "example-model",
+        "model_roles": ["implementation", "refactor", "bounded_repair"],
+        "context_capacity": 262144,
+        "supports_developer_role": true,
+        "supports_multiple_system_messages": true,
+        "max_output_tokens": 16384,
+        "slots": 1,
+        "capability_tier": "advanced",
+        "cost_rank": 30,
+        "max_risk": "HIGH",
+        "optional": true
+      },
+      {
+        "endpoint_id": "local-small",
+        "url": "http://127.0.0.1:8002",
+        "harness": "example-server",
+        "model_identity": "example-provider/example-small",
+        "served_model_id": "example-small",
+        "model_roles": ["implementation", "test", "verification", "documentation"],
+        "context_capacity": 32768,
+        "supports_developer_role": false,
+        "supports_multiple_system_messages": false,
+        "max_output_tokens": 4096,
+        "slots": 1,
+        "capability_tier": "basic",
+        "cost_rank": 10,
+        "max_risk": "MEDIUM",
+        "optional": true
+      },
+      {
+        "endpoint_id": "local-large",
+        "url": "http://127.0.0.1:8003",
+        "harness": "example-server",
+        "model_identity": "example-provider/example-large",
+        "served_model_id": "example-large",
+        "model_roles": ["analysis", "diagnostic", "planning", "review"],
+        "context_capacity": 65536,
+        "supports_developer_role": true,
+        "supports_multiple_system_messages": true,
+        "max_output_tokens": 16384,
+        "slots": 1,
+        "capability_tier": "standard",
+        "cost_rank": 20,
+        "max_risk": "HIGH",
+        "optional": true
+      }
+    ]
+  },
+  "execution_policy": {
+    "schema_version": "1.0",
+    "policy_id": "beta-2.0-current-stack",
+    "profiles": [
+      {"profile_id": "qwen-routine-change", "executor": "local_qwen", "task_types": ["implementation", "refactor"], "model_roles": ["implementation", "refactor"], "mechanical_retry_limit": 1, "escalation": "codex-terra-or-human"},
+      {"profile_id": "qwen-investigation", "executor": "local_qwen", "task_types": ["analysis", "diagnostic", "investigation"], "model_roles": ["implementation"], "mechanical_retry_limit": 0, "escalation": "codex-sol-or-human"},
+      {"profile_id": "qwen-tests", "executor": "local_qwen", "task_types": ["test", "testing", "verification"], "model_roles": ["test", "verification"], "mechanical_retry_limit": 1, "escalation": "codex-terra-or-human"},
+      {"profile_id": "qwen-documentation", "executor": "local_qwen", "task_types": ["documentation"], "model_roles": ["documentation"], "mechanical_retry_limit": 1, "escalation": "codex-terra-or-human"},
+      {"profile_id": "qwen-bounded-repair", "executor": "local_qwen", "task_types": ["bounded-repair", "repair"], "model_roles": ["implementation"], "mechanical_retry_limit": 0, "escalation": "codex-terra-or-human"},
+      {"profile_id": "codex-review-required", "executor": "external_codex", "task_types": [], "model_roles": [], "mechanical_retry_limit": 0, "escalation": "human"}
+    ],
+    "failure_routing": {
+      "FAILED_DETERMINISTIC_CHECK": {"first_failure": "qwen-bounded-repair", "repeated_failure": "codex-terra-or-human"},
+      "REQUIREMENT_AMBIGUITY": {"route": "codex-sol-or-human"},
+      "HIGH_RISK_OR_ARCHITECTURAL": {"route": "codex-sol-review"}
+    }
+  },
+  "roles": {
+    "planner": {"execution_class": "external_codex", "model": "example-provider/example-external-model", "reasoning": "high", "automatic": false},
+    "architect": {"execution_class": "external_codex", "model": "example-provider/example-external-model", "reasoning": "high", "automatic": false},
+    "reviewer": {"execution_class": "external_codex", "model": "example-provider/example-external-model", "reasoning": "high", "automatic": false},
+    "complex_implementation": {"execution_class": "external_codex", "model": "gpt-5.6-terra", "reasoning": "high", "automatic": false},
+    "escalated_repair": {"execution_class": "external_codex", "model": "gpt-5.6-terra", "reasoning": "high", "automatic": false},
+    "release_tests_examples_docs": {"execution_class": "external_codex", "model": "gpt-5.6-luna", "reasoning": "medium", "automatic": false},
+    "implementation": {"execution_class": "local_worker", "model": "example-provider/example-model", "runtime_adapter": "omp-acp"},
+    "exploration": {"execution_class": "local_worker", "model": "example-provider/example-model", "runtime_adapter": "omp-acp"},
+    "test": {"execution_class": "local_worker", "model": "example-provider/example-model", "runtime_adapter": "omp-acp"},
+    "verification": {"execution_class": "local_worker", "model": "example-provider/example-model", "runtime_adapter": "omp-acp"},
+    "refactor": {"execution_class": "local_worker", "model": "example-provider/example-model", "runtime_adapter": "omp-acp"},
+    "documentation": {"execution_class": "local_worker", "model": "example-provider/example-model", "runtime_adapter": "omp-acp"},
+    "bounded_repair": {"execution_class": "local_worker", "model": "example-provider/example-model", "runtime_adapter": "omp-acp"}
+  }
+}

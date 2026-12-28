@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ForgeCommand: Environments</title>
+  <meta name="theme-color" content="#141414">
+  <meta name="application-name" content="ForgeCommand">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to environments</a>
+  <!-- chrome current="tab-environments" value="page" -->
+    <div class="masthead">
+      <div><h1>Environments</h1><p class="quiet">Plan, confirm and start work that spans several repositories.</p><p id="state" role="status" aria-live="polite">Loading the environments…</p></div>
+      <div class="topbar-tools"><span id="updated-note" class="quiet" aria-live="off">Not updated yet</span><button id="refresh" type="button" class="secondary">Refresh</button></div>
+    </div>
+    <main id="main" tabindex="-1">
+      <p id="env-message" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+      <section id="token-panel" class="panel" aria-labelledby="token-heading" hidden><h2 id="token-heading">Sign in needed</h2><p id="token-help">This page needs you to sign in. <a href="/sign-in?next=/environments">Sign in with your password</a>.</p></section>
+      <section id="denied-panel" class="panel" aria-labelledby="denied-heading" hidden><h2 id="denied-heading">This page is for administrators</h2><p id="denied-help">Environments are planned and started by signed-in administrators. Your sign-in is not one, so nothing is shown here. Ask an administrator, or go back to <a href="/work">Work</a>.</p></section>
+      <div id="env-sections" hidden>
+        <section class="panel" aria-labelledby="list-heading"><div class="section-heading"><div><p class="eyebrow">ENVIRONMENTS</p><h2 id="list-heading">Your environments</h2></div></div>
+          <p class="quiet">An environment is confirmed first, then queued, then its parts are started when you ask. Queued environments are listed first, the most recently queued at the top. Environments that are confirmed but not queued follow, the most recently confirmed first. The list shows up to 50 queued environments and the 100 most recently confirmed ones that are not queued. If there are more, the list says how many older ones it leaves out. They can appear when listed ones are queued, and one that is never queued stays out.</p>
+          <div class="collection">
+            <p id="list-admin" class="warning" hidden><span id="list-admin-words"></span> <a id="list-admin-link" href="/admin" target="_blank" rel="opener"></a></p>
+            <div id="env-list" class="collection" aria-live="polite"><p class="empty">Loading…</p></div>
+          </div>
+        </section>
+        <section id="detail-panel" class="panel" aria-labelledby="detail-heading" tabindex="-1" hidden><div class="section-heading"><div><p class="eyebrow">DETAIL</p><h2 id="detail-heading">Environment detail</h2></div></div>
+          <div id="detail-body" class="collection" aria-live="polite"></div>
+          <div class="buttons"><button id="detail-close" type="button" class="secondary">Close the detail</button></div>
+        </section>
+        <section id="new-panel" class="panel" aria-labelledby="new-heading"><div class="section-heading"><div><p class="eyebrow">NEW</p><h2 id="new-heading">New environment</h2></div></div>
+          <div class="stack">
+          <p id="new-admin" class="warning"><span id="new-admin-words">Drafting, editing, confirming, queuing, starting and withdrawing each need an admin session. Start one before you type. It ends after 15 minutes without an admin request.</span> <a id="new-admin-link" href="/admin" target="_blank" rel="opener">Admin page (opens in a new tab, and this page stays open)</a></p>
+          <p id="new-intro" class="quiet">Choose the registered repositories, draft a plan, check and edit it, then confirm it with your password or authenticator code. Nothing starts until you queue it and ask for the parts to start.</p>
+          <p id="scope-note" class="warning" hidden></p>
+          <p class="quiet"><strong>The draft lives in this page only.</strong> It is not saved in this browser or on the controller, so reloading or leaving the page loses it. Draft it again if that happens; nothing was changed by drafting.</p>
+          <p id="busy-note" class="notice" role="status" aria-live="polite" hidden></p>
+          </div>
+          <form id="draft-form" class="stack" autocomplete="off">
+            <fieldset id="repo-picker" class="stack"><legend>Repositories (registered with the controller)</legend><div id="repo-list" class="collection"><p class="empty">Loading…</p></div></fieldset>
+            <label for="draft-prompt">Description (optional, up to 2000 characters)</label>
+            <p id="draft-prompt-note" class="quiet">Each part receives this description with its task, so say here what you want done. The controller keeps it with the plan you confirm, and applying changes to the draft keeps it. To change it, draft the plan again. Anything that looks like a password, key or token is replaced before the text is kept. Each part also receives every line under Acceptance criteria.</p>
+            <textarea id="draft-prompt" rows="3" maxlength="2000" spellcheck="true" aria-describedby="draft-prompt-note"></textarea>
+            <p id="draft-error" class="error" role="alert" hidden></p>
+            <div id="draft-replace" class="stack" hidden>
+              <p id="draft-replace-words" class="warning" role="alert"></p>
+              <div class="buttons"><button id="draft-replace-go" type="button">Replace the draft</button><button id="draft-replace-keep" type="button" class="secondary">Keep the draft</button></div>
+            </div>
+            <div class="buttons"><button id="draft-go" type="submit">Draft the plan</button></div>
+          </form>
+          <div id="draft-view" hidden>
+            <h3>Review and change the draft</h3>
+            <div id="draft-summary" class="collection"></div>
+            <form id="edit-form" class="stack" autocomplete="off">
+              <label for="edit-risk">Risk</label>
+              <select id="edit-risk"><option value="LOW">Low risk</option><option value="MEDIUM">Medium risk</option><option value="HIGH">High risk</option><option value="CRITICAL">Critical risk</option></select>
+              <label for="edit-criteria">Acceptance criteria (one per line; the controller's own criteria must stay)</label>
+              <textarea id="edit-criteria" rows="4" spellcheck="false"></textarea>
+              <div id="edit-members" class="collection"></div>
+              <label for="edit-json">Graph fields as JSON: nodes, artifacts, service_nodes, resource_nodes, qualification_requirements, and edges (a map from a node id to the ids it waits for)</label>
+              <textarea id="edit-json" rows="10" spellcheck="false"></textarea>
+              <p id="edit-error" class="error" role="alert" hidden></p>
+              <div class="buttons"><button id="edit-go" type="submit" class="secondary">Apply the changes</button></div>
+            </form>
+            <div id="confirm-box" class="stack">
+              <h3>Confirm</h3>
+              <p id="confirm-intro" class="quiet">Confirming records this plan as the controller's authority for these repositories. It starts no work. It asks for your password or authenticator code, which is sent once and never stored.</p>
+              <label for="confirm-reason">Reason (kept in the audit record, 1 to 500 characters)</label>
+              <textarea id="confirm-reason" rows="2" maxlength="500"></textarea>
+              <div id="stepup-fields" class="stack">
+                <label id="stepup-password-label" for="stepup-password">Your password</label>
+                <span class="pw"><input id="stepup-password" name="password" type="password" autocomplete="current-password" spellcheck="false" maxlength="256"><button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="stepup-password" title="Show password"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+                <label id="stepup-code-label" for="stepup-code">Code from your authenticator app</label>
+                <input id="stepup-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="10">
+              </div>
+              <p id="confirm-error" class="error" role="alert" hidden></p>
+              <a id="confirm-setup" href="/sign-in" target="_blank" rel="opener" hidden>Sign-in page, Setup code tab (opens in a new tab, and this page stays open)</a>
+              <div class="buttons"><button id="confirm-go" type="button">Confirm with your password or code</button><button id="draft-discard" type="button" class="secondary">Discard the draft</button></div>
+            </div>
+          </div>
+          <div id="queue-box" class="stack" hidden>
+            <h3>Confirmed</h3>
+            <p id="queue-words"></p>
+            <label for="queue-reason">Reason for queuing (kept in the audit record, 1 to 500 characters)</label>
+            <textarea id="queue-reason" rows="2" maxlength="500"></textarea>
+            <p id="queue-error" class="error" role="alert" hidden></p>
+            <div class="buttons"><button id="queue-go" type="button">Queue it</button></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p class="brand-footer">ForgeCommand by ChainFire Labs · <a href="https://chainfirelabs.com" target="_blank" rel="noopener noreferrer">chainfirelabs.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </footer>
+  </div>
+  <script src="/assets/shell.js"></script>
+  <script src="/assets/sidebar.js"></script>
+  <script src="/assets/environments.js"></script>
+</body>
+</html>

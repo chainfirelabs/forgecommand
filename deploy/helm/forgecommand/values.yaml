@@ -1,0 +1,228 @@
+# ForgeCommand chart values.  Defaults are the restricted, least-exposure profile.
+
+# The controller is a single writer on a SQLite state volume.  The values
+# schema rejects anything but 1; scaling out is not a supported mode.
+replicaCount: 1
+
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  registry: ""            # for example registry.example.test; empty uses the repository as written
+  repository: forgecommand   # may start with a registry host and optional port (registry.example.test:5000/forgecommand); never put a tag or digest here
+  tag: ""                 # defaults to the chart appVersion
+  digest: ""              # sha256:<64 hex>; when set the image is pinned by digest
+  pullPolicy: IfNotPresent
+imagePullSecrets: []      # [{name: my-registry-secret}]
+
+podAnnotations: {}
+podLabels: {}
+nodeSelector: {}
+tolerations: []
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    memory: 2Gi
+
+persistence:
+  size: 10Gi
+  storageClassName: ""    # empty uses the cluster default class
+  accessModes:
+    - ReadWriteOnce       # fixed: a controller state volume has exactly one writer
+
+# Project checkouts: the Git working copies the controller reads and builds from, at /var/lib/forgecommand-projects.
+# The chart creates a standalone claim named <release>-projects and keeps it when the release is removed.  Set
+# existingClaim to use a claim you provide (the chart then creates none).  The backup and restore jobs do NOT
+# cover this volume: it holds Git repositories whose remote is the backup.
+projects:
+  size: 10Gi
+  storageClassName: ""    # empty uses the cluster default class
+  existingClaim: ""
+
+# Init container.  upgrade-apply runs `forgecommand upgrade apply`: it takes the controller lock, writes a
+# verified application backup, migrates, verifies, and records the upgrade.  An existing database that needs
+# upgrading also needs planDigest (the digest printed by `forgecommand upgrade plan` run with the new image
+# against the state volume); a fresh volume or an up-to-date database needs none.  The previous
+# migrate-with-backup mode (migration runner only, no plan digest) stays accepted.
+# Helm rollback after a migration is unsafe: restore the pre-upgrade backup instead.
+migration:
+  mode: upgrade-apply     # or: migrate-with-backup
+  planDigest: ""
+  forceQuiesce: false     # true lets a schema change run although the controller was not paused and drained first; it can cut off running work
+
+# Opt-in authenticated listener (reads and intents, bearer tokens).  Off by
+# default: reach the controller with kubectl port-forward on its loopback.
+listener:
+  enabled: false
+  port: 8766
+  # A listener that is not on the pod's loopback needs TLS, so the packaged controller opens it only one of two ways.  Either set web_tls in the
+  # controller's configuration (the controller then terminates TLS itself), or set allowPlainHttp: true, the explicit opt-in for plain HTTP when an
+  # Ingress or proxy in front ends the TLS.  It sets FORGECOMMAND_API_ALLOW_PLAIN_HTTP=1 on the controller container.  With neither, the listener
+  # comes up closed (refused at the bind) and the controller keeps running.
+  allowPlainHttp: false
+  allowOrigins: []
+  # Addresses or networks of the gateway or Ingress controller pods in front of the listener, for example 192.0.2.10 or 192.0.2.0/28.
+  # Name the narrowest range that holds them: anything inside it can set the client address the controller records.
+  # Their X-Forwarded-For is believed, so each person's sign-in throttle and audit source is the real client.  Empty: only this pod's loopback is believed.
+  trustedProxies: []
+  # Extra Host values the listener accepts: HOST:PORT, for example "localhost:18766" when you reach it through kubectl port-forward on a
+  # different local port, or a bare HOST (the scheme's default port), for example "forgecommand.example.com", the public name an Ingress
+  # serves.  Empty: only its own address and port are accepted.  With allowPlainHttp behind an Ingress this must name the Ingress's host
+  # name, or every request through it is refused; `forgecommand setup kubernetes --resume` asks for that name and sets it here.
+  allowHosts: []
+  service:
+    type: ClusterIP
+
+# An optional second source of documents for the Docs page, provisioned by the administrator: a read-only folder that an existing
+# PersistentVolumeClaim holds, mounted into the controller pod and loaded by the next documents sync as documents whose origin and
+# author are "mounted".  Off by default.  Only Markdown files directly in the folder or one level below are read, under the same limits
+# as the documents folder; the controller never writes to it, and nobody can change or remove a mounted document from the Docs page
+# (an administrator can put a different version in its place, and the next changed version in the folder replaces that).  Use a
+# claim, not a ConfigMap: a ConfigMap volume projects each file as a symbolic link, and the controller never follows links.  The
+# claim must be in this release's namespace.  The mount path must not lie inside the state volume or /tmp.
+docs:
+  extraSource:
+    enabled: false
+    existingClaim: ""     # required when enabled: the name of an existing PersistentVolumeClaim that holds the Markdown files
+    mountPath: /var/lib/forgecommand-docs-extra
+
+# Trust one more certificate authority for the controller's outbound https connections (for example a model, identity or document
+# endpoint whose certificate a private authority issued).  Off by default: the controller then trusts only the authorities the image
+# carries.  Set existingSecret to the name of a Secret in this release's namespace (the chart never creates it) that holds the
+# authority's public certificate in PEM text under `key`.  The controller then trusts the image's own authorities AND that one, never
+# only that one.  The chart builds the combined file at start in a short init container (the same image and the same restricted
+# settings, no network use) and sets SSL_CERT_FILE to it for the controller container only.  The check pods hold no network, the backup
+# and restore jobs make no https calls, and the worker pods are built by the controller, so none of them gets it.  The key must be a
+# plain file name: letters, digits, dot, dash or underscore, with no slash and no "..".  A Secret without that key, or whose text holds no
+# certificate, keeps the pod from starting, so a mistake is loud.
+trust:
+  extraCertificates:
+    existingSecret: ""
+    key: ca.crt
+
+# Existing Secrets holding credential profile material.  Each is mounted
+# read-only under /var/run/secrets/forgecommand/credentials/<name>.  Secrets are
+# never created or templated by this chart.
+credentials: []           # [{name: github, existingSecret: forgecommand-github}]
+
+networkPolicy:
+  enabled: true
+  ingress:
+    # Everything is denied except the listener port from these peers, and only
+    # when listener.enabled.  Each item is a NetworkPolicyPeer.
+    from: []
+  egress:
+    restrict: false       # true: only DNS (if allowDns) and the rules below
+    allowDns: true
+    rules: []             # raw NetworkPolicyEgressRule items, used when restrict is true
+  # Backup and restore Job pods are denied all ingress and egress.  Only a custom backup.command that must reach an
+  # off-cluster target needs rules here (raw NetworkPolicyEgressRule items).
+  jobs:
+    egress:
+      rules: []
+
+# Controller-owned required checks run candidate code, so they only ever run isolated.  There are two ways to give them
+# isolation in a cluster; with neither, checks fail closed (see `forgecommand doctor`, sandbox.controller_checks).
+#
+# 1. In the controller pod (bubblewrap).  A default pod cannot create the user namespaces and private /proc bubblewrap needs.
+#    Setting `profile` switches the controller container to a Localhost seccomp profile that allows only the extra system
+#    calls bubblewrap uses (the file is deploy/security/seccomp/forgecommand-check-sandbox.json; copy it to every node's
+#    kubelet seccomp directory first, for example /var/lib/kubelet/seccomp/forgecommand/check-sandbox.json, then
+#    profile: "forgecommand/check-sandbox.json").  It also runs the pod in its own user namespace (hostUsers: false) with an
+#    unmasked /proc (procMount: Unmasked), which Kubernetes 1.33 or later with a runtime that supports it can provide.
+#    Empty (the default) keeps the RuntimeDefault profile and the Kubernetes default masked /proc.
+security:
+  checkSandbox:
+    profile: ""
+    # Name of an AppArmor profile already loaded on the nodes (deploy/security/apparmor/forgecommand-check-sandbox) for
+    # nodes that enforce AppArmor.  Empty: no AppArmor setting is rendered.  Used only when `profile` is set.
+    appArmorProfile: ""
+
+# 2. As Kubernetes Jobs.  When enabled, each required check runs in its own short-lived Job (the controller image, no
+#    network, non-root, read-only root, resource limits and a deadline) with a read-only copy of the candidate.  This adds a
+#    namespace-scoped Role (create/get/list/watch/delete on Jobs, get/list on Pods, get on pods/log) bound to a dedicated
+#    ServiceAccount, and a Kubernetes API token for the controller container only.  Off by default: the default chart has
+#    no Role, no RoleBinding and no service-account token.  Needs networkPolicy.enabled=true (the check pods are denied all
+#    traffic by a NetworkPolicy, which the cluster's network plugin must enforce).  The Job path is used only when the
+#    in-process sandbox cannot start.
+verification:
+  jobFallback:
+    enabled: false
+    image: ""             # empty: the controller image (it carries bash and the check runner)
+    maxSeconds: 900       # longest one check may run; a check's own limit may be shorter
+    tmpSize: 64Mi         # size of the in-memory /tmp of a check pod
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: "2"
+        memory: 2Gi
+
+# Opt-in worker listener: machines that run agents, and Kubernetes pods, connect out to the controller over mutual TLS 1.3.  Off by
+# default.  The listener authenticates every route by client certificate (a machine's, or a pod's one-step certificate), so it is exposed by a
+# Service and never by an Ingress or a proxy.  The machine authority (its key, its certificate, the listener's own certificate) lives in the state
+# volume, so a restart keeps the same authority and every certificate it issued.
+workerListener:
+  enabled: false
+  port: 9443
+  # The host names or addresses workers connect to; the listener's certificate carries exactly these.  Required when enabled (for example the
+  # worker Service's DNS name, and the address the pods of another cluster use: use your own, nothing here is a default).
+  names: []
+  # false: bind the pod's own address.  true: bind every interface in the pod (the traffic is still TLS 1.3 with a client certificate).
+  bindAllInterfaces: false
+  # NetworkPolicyPeer items allowed to reach the worker port.  Empty: any source (the port requires a client certificate).
+  allowFrom: []
+  service:
+    type: ClusterIP       # or NodePort / LoadBalancer when workers outside the cluster must reach it; never proxied by an Ingress
+    # The port on every node that machines connect to.  Required when type is NodePort (Kubernetes' usual range is 30000-32767); the address the
+    # controller tells enrolling machines uses it instead of the listener port.  Ignored for ClusterIP and LoadBalancer.
+    # nodePort: 30943
+
+# Opt-in agents as Kubernetes pods, for a controller that runs in the cluster whose pods run the agents.  Off by default.  Needs
+# workerListener.enabled.  Adds a namespace-scoped Role and RoleBinding for the controller's ServiceAccount in the namespace the worker pods run
+# in, with exactly the permissions that "forgecommand cluster rbac --print" lists (Jobs, pods, their logs, events, and read of network policies),
+# and the controller container gets the same short-lived token the Job fallback uses.  No ClusterRole, no Secret, no namespace, no write access to
+# roles or network policies.  The worker pods' NetworkPolicy is NOT rendered here: the cluster's operator applies the one that
+# "forgecommand cluster policy --print --cluster-id <id>" prints, and the controller verifies it before every pod.  The cluster itself is added
+# with "forgecommand cluster add" (see the README).
+kubernetesWorkers:
+  enabled: false
+  namespace: ""           # the namespace the worker pods run in; empty: this release's namespace
+
+probes:
+  startup: {periodSeconds: 10, timeoutSeconds: 10, failureThreshold: 30}
+  liveness: {periodSeconds: 30, timeoutSeconds: 10, failureThreshold: 5}
+  readiness: {periodSeconds: 15, timeoutSeconds: 10, failureThreshold: 3}
+
+terminationGracePeriodSeconds: 60
+
+# Backups.  `enabled: true` runs `forgecommand backup create --include-config` on the schedule (verified,
+# manifest with digests, secrets never included).  A backup on the same volume is not a disaster-recovery
+# copy: copy it off the cluster as well.  `command` replaces the container arguments.
+backup:
+  enabled: false
+  schedule: "17 3 * * *"
+  suspend: false
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  command: []
+
+# Restore into a fresh, empty claim from a backup directory (not a file).  Run `forgecommand restore plan
+# --from <backup> --into <root>` first (for example in a throwaway pod mounting both claims) and put the
+# digest it prints in confirmDigest.  The restored controller starts emergency-stopped; install it as a new
+# release pointing at the restored claim.
+restore:
+  enabled: false
+  sourceClaim: ""         # claim holding the backup (read-only)
+  targetClaim: ""         # fresh empty claim to restore into
+  backupPath: ""          # backup directory inside the source claim, e.g. .runtime/backups/forgecommand-backup-...
+  confirmDigest: ""       # plan digest from `forgecommand restore plan`
+  # The Job cannot check the backup's authentication code, so it needs one of these:
+  expectedSha256: ""      # the backup's manifest SHA-256 (proves every file) or its controller.sqlite3 SHA-256 (proves the database only) that you recorded when the backup was made (64 hex digits)
+  acceptUnauthenticated: false  # true restores without that check, after you verified the backup another way (renders --accept-unauthenticated)
+  acceptUnverifiedConfig: false # with a database-only expectedSha256: true also restores the configuration and documents the plan lists as unverified (renders --accept-unverified-config); `forgecommand setup kubernetes restore` shows them and asks first
+  command: []             # empty: `forgecommand restore apply --from ... --into ... --confirm ...`

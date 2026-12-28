@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ForgeCommand: Your account</title>
+  <meta name="theme-color" content="#141414">
+  <meta name="application-name" content="ForgeCommand">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to your account</a>
+  <!-- chrome current="tab-account" value="page" -->
+    <div class="masthead">
+      <div><h1>Your account</h1><p class="quiet">Your sign-in, password and preferences.</p><p id="state" role="status" aria-live="polite">Loading your account…</p></div>
+      <div class="topbar-tools"><span id="updated-note" class="quiet" aria-live="off">Not updated yet</span><button id="refresh" type="button" class="secondary">Refresh</button></div>
+    </div>
+    <main id="main" tabindex="-1">
+      <p id="account-message" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+      <section id="token-panel" class="panel" aria-labelledby="token-heading" hidden><h2 id="token-heading">Sign in needed</h2><form id="token-form" autocomplete="off"><p id="token-help">Your account page needs you to sign in. <a href="/sign-in?next=/account">Sign in with your password</a>, or enter an access token. A token is kept only for this browser tab and sent in a header, never in a cookie.</p><label for="token-input">Access token</label><span class="pw"><input id="token-input" name="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="token-help" required><button type="button" class="eye" aria-pressed="false" aria-label="Show access token" aria-controls="token-input" data-eye-name="access token" title="Show access token"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span><button type="submit">Use this token</button></form></section>
+      <div id="account-sections" hidden>
+        <section class="panel" aria-labelledby="who-heading"><div class="section-heading"><div><p class="eyebrow">ACCOUNT</p><h2 id="who-heading">Your user account</h2></div><div class="buttons"><button id="sign-out" type="button" class="secondary" hidden>Sign out</button></div></div>
+          <div id="who" class="collection" aria-live="polite"><p class="empty">Loading…</p></div>
+        </section>
+        <section id="password-section" class="panel" aria-labelledby="pw-heading"><div class="section-heading"><div><p class="eyebrow">PASSWORD</p><h2 id="pw-heading">Change your password</h2></div></div>
+          <p id="pw-status" class="quiet"></p>
+          <form id="pw-form" class="stack" autocomplete="off">
+            <label for="pw-current">Current password</label>
+            <span class="pw"><input id="pw-current" name="current-password" type="password" autocomplete="current-password" spellcheck="false" maxlength="256" required><button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="pw-current" title="Show password"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+            <label for="pw-new">New password (at least 12 characters)</label>
+            <span class="pw"><input id="pw-new" name="new-password" type="password" autocomplete="new-password" spellcheck="false" maxlength="256" required><button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="pw-new" title="Show password"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+            <label for="pw-again">Type the new password again</label>
+            <span class="pw"><input id="pw-again" name="new-password-again" type="password" autocomplete="new-password" spellcheck="false" maxlength="256" required><button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="pw-again" title="Show password"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+            <p class="quiet">Changing your password signs you out everywhere else. This sign-in stays.</p>
+            <p id="pw-error" class="error" role="alert" hidden></p>
+            <div class="buttons"><button id="pw-submit" type="submit">Change the password</button></div>
+          </form>
+        </section>
+        <section id="auth-section" class="panel" aria-labelledby="auth-heading"><div class="section-heading"><div><p class="eyebrow">AUTHENTICATOR</p><h2 id="auth-heading">Authenticator app code</h2></div><span id="auth-pill" class="pill" hidden></span></div>
+          <p id="auth-status" class="quiet"></p>
+          <form id="auth-start-form" class="stack" autocomplete="off" hidden>
+            <label for="auth-start-password">Your password</label>
+            <span class="pw"><input id="auth-start-password" name="password" type="password" autocomplete="current-password" spellcheck="false" maxlength="256" required><button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="auth-start-password" title="Show password"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+            <p id="auth-start-error" class="error" role="alert" hidden></p>
+            <div class="buttons"><button id="auth-start" type="submit">Set up an authenticator</button></div>
+          </form>
+          <div id="auth-pending" class="stack" hidden>
+            <p>Scan this code with an authenticator app (any app that makes time-based codes), or type the key into it. Then enter the 6-digit code the app shows, to turn it on. The key is shown only now.</p>
+            <div class="qr-box"><img id="auth-qr" alt="QR code for your authenticator app" hidden></div>
+            <p id="auth-qr-note" class="quiet" hidden></p>
+            <p>Key: <code id="auth-key" class="secret"></code></p>
+            <form id="auth-confirm-form" class="stack" autocomplete="off">
+              <label for="auth-code">Code from the app</label>
+              <input id="auth-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="10" required>
+              <p id="auth-confirm-error" class="error" role="alert" hidden></p>
+              <div class="buttons"><button id="auth-confirm" type="submit">Turn it on</button><button id="auth-cancel" type="button" class="secondary">Cancel</button></div>
+            </form>
+          </div>
+          <form id="auth-off-form" class="stack" autocomplete="off" hidden>
+            <label for="auth-off-password">Your password (to turn it off)</label>
+            <span class="pw"><input id="auth-off-password" name="password" type="password" autocomplete="current-password" spellcheck="false" maxlength="256" required><button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="auth-off-password" title="Show password"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+            <p id="auth-off-error" class="error" role="alert" hidden></p>
+            <div class="buttons"><button id="auth-off" type="submit" class="secondary">Turn the authenticator off</button></div>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="sessions-heading"><div class="section-heading"><div><p class="eyebrow">SIGN-INS</p><h2 id="sessions-heading">Your sessions</h2></div><div class="buttons"><button id="sessions-others" type="button" class="secondary">End all my other sessions</button></div></div>
+          <section id="end-sheet" class="sheet" role="alertdialog" aria-labelledby="end-title" aria-describedby="end-intro end-count" tabindex="-1" hidden>
+            <h3 id="end-title" tabindex="-1">End all my other sessions</h3>
+            <p id="end-intro" class="quiet"></p>
+            <p id="end-count"></p>
+            <p id="end-error" class="error" role="alert" hidden></p>
+            <div class="buttons"><button id="end-confirm" type="button" class="danger">End the other sign-ins</button><button id="end-cancel" type="button" class="secondary">Cancel</button></div>
+          </section>
+          <div id="sessions" class="collection" aria-live="polite"><p class="empty">Loading…</p></div>
+        </section>
+        <section id="prefs-section" class="panel" aria-labelledby="prefs-heading"><div class="section-heading"><div><p class="eyebrow">WORK</p><h2 id="prefs-heading">Work preferences</h2></div></div>
+          <form id="prefs-form" class="stack" autocomplete="off">
+            <fieldset id="prefs-enter" class="choice" aria-describedby="prefs-help">
+              <legend>When you press Enter in Work</legend>
+              <p id="prefs-help" class="quiet">Queue puts your message in line; it runs after the current step. Steer sends it to the running work, which reads it at its next checkpoint. Shift+Enter always adds a line. You can still choose either for a single message in Work.</p>
+              <label class="radio" for="prefs-queue"><input id="prefs-queue" name="work-enter" type="radio" value="queue"> Queue the message (recommended)</label>
+              <label class="radio" for="prefs-steer"><input id="prefs-steer" name="work-enter" type="radio" value="steer"> Steer the running work</label>
+            </fieldset>
+            <p id="prefs-status" class="quiet" role="status" aria-live="polite"></p>
+            <p id="prefs-error" class="error" role="alert" hidden></p>
+          </form>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p class="brand-footer">ForgeCommand by ChainFire Labs · <a href="https://chainfirelabs.com" target="_blank" rel="noopener noreferrer">chainfirelabs.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </footer>
+  </div>
+  <script src="/assets/shell.js"></script>
+  <script src="/assets/sidebar.js"></script>
+  <script src="/assets/account.js"></script>
+</body>
+</html>

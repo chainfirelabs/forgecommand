@@ -1,0 +1,8 @@
+# Source archives that the builder compiles itself, hash-locked.  Not installed from here: scripts/build_offline_bundle.py downloads each
+# archive with pip download (so your own pip settings, index and proxy apply; the url below is where the archive is published), checks the SHA-256, and builds a pure-Python wheel (py3-none-any) with the package's own C extension skipped
+# (PYRSISTENT_SKIP_EXTENSION=1) and SOURCE_DATE_EPOCH fixed, then rewrites the wheel as a normalised zip (sorted, fixed times, stored, no setuptools version in WHEEL), using the setuptools wheel pinned in build.lock and no network.
+# That wheel is what runtime.lock and MANIFEST.sha256 pin, so one wheel serves every CPython 3.12 or newer.
+# The hash is the one PyPI publishes for the archive.
+# url pyrsistent https://files.pythonhosted.org/packages/ce/3a/5031723c09068e9c8c2f0bc25c3a9245f2b1d1aea8396c787a408f2b95ca/pyrsistent-0.20.0.tar.gz
+pyrsistent==0.20.0 \
+    --hash=sha256:4c48f78f62ab596c679086084d0dd13254ae4f3d6c72a83ffdf5ebdef8f265a4

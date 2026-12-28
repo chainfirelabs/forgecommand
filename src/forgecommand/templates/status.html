@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ForgeCommand: Status</title>
+  <meta name="theme-color" content="#141414">
+  <meta name="application-name" content="ForgeCommand">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the status page</a>
+  <!-- chrome current="tab-status" value="page" -->
+    <div class="masthead">
+      <div><h1>Status</h1><p class="quiet">Counts and health for this installation.</p><p id="state" role="status" aria-live="polite"></p></div>
+      <div class="topbar-tools"><span id="updated-note" class="quiet" aria-live="off">Not updated yet</span><button id="refresh" type="button" class="secondary">Refresh</button></div>
+    </div>
+    <main id="main" tabindex="-1" data-personal>
+      <section id="token-panel" class="panel" aria-labelledby="token-heading" hidden><h2 id="token-heading">Access token needed</h2><form id="token-form" autocomplete="off"><p id="token-help">This controller needs an access token with the read scope. It is kept only for this browser tab and sent in a header, never in a cookie.</p><label for="token-input">Access token</label><span class="pw"><input id="token-input" name="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="token-help" required><button type="button" class="eye" aria-pressed="false" aria-label="Show access token" aria-controls="token-input" data-eye-name="access token" title="Show access token"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span><button type="submit">Use this token</button></form></section>
+      <section id="status-counts" class="count-cards" aria-label="Work counts">
+        <a id="count-link-CANCELED" class="count-card" href="/status/canceled"><svg class="count-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span class="count-card-label">Canceled</span><span id="count-card-CANCELED" class="count-card-number">…</span><span class="count-card-action">See the cancellation log <span aria-hidden="true">→</span></span></a>
+        <a id="count-link-QUEUED" class="count-card" href="/status/waiting"><svg class="count-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="count-card-label">Waiting to start</span><span id="count-card-QUEUED" class="count-card-number">…</span><span class="count-card-action">See what is waiting <span aria-hidden="true">→</span></span></a>
+        <a id="count-link-REWORK" class="count-card" href="/status/repair"><svg class="count-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/></svg><span class="count-card-label">Needs a fix</span><span id="count-card-REWORK" class="count-card-number">…</span><span class="count-card-action">See the repair <span aria-hidden="true">→</span></span></a>
+        <a id="count-link-HUMAN_APPROVAL_REQUIRED" class="count-card" href="/work#needs-heading"><svg class="count-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="count-card-label">Waiting for a person</span><span id="count-card-HUMAN_APPROVAL_REQUIRED" class="count-card-number">…</span><span class="count-card-action">Open the decisions <span aria-hidden="true">→</span></span></a>
+      </section>
+      <p id="tiles-note" class="health-others" hidden><button type="button" id="tiles-note-open">Health Problem: See Summary</button></p>
+      <section id="health-cards" class="health-cards" aria-labelledby="health-cards-heading">
+        <h2 id="health-cards-heading">Health</h2>
+        <div class="health-grid">
+          <article id="hc-controller" class="health-card"><div class="health-card-head"><h3>Controller</h3><span id="hc-controller-pill" class="pill">…</span></div><p id="hc-controller-text" class="health-card-text"></p><div id="hc-controller-tech" class="tech-rule" hidden></div></article>
+          <article id="hc-workers" class="health-card"><div class="health-card-head"><h3>Workers</h3><span id="hc-workers-pill" class="pill">…</span></div><p id="hc-workers-text" class="health-card-text"></p><a id="hc-workers-link" class="health-card-link" href="/agent-map">Open the Agent Map</a></article>
+          <article id="hc-models" class="health-card"><div class="health-card-head"><h3>Models</h3><span id="hc-models-pill" class="pill">…</span></div><p id="hc-models-text" class="health-card-text"></p></article>
+        </div>
+        <p id="health-others" class="health-others" hidden><span id="health-others-text"></span> <button type="button" id="health-others-open">See the health summary</button></p>
+      </section>
+      <section id="card-health" class="panel card" data-card="health" aria-labelledby="health-heading"><h2 class="card-heading"><button type="button" id="card-health-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-health-body" aria-labelledby="health-heading" aria-describedby="card-health-summary"><span id="health-heading" class="card-title">Health summary</span><span id="card-health-summary" class="card-summary"></span></button></h2>
+        <div id="card-health-attention" class="card-attention" role="group" aria-label="Health summary: needs you" hidden></div>
+        <p id="health-message" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+        <div id="card-health-body" class="card-body" hidden>
+          <p id="health-meta" class="quiet"></p>
+          <div id="health-rows" class="collection" aria-live="polite"><p class="empty">Loading the health summary…</p></div>
+        </div>
+      </section>
+      <section id="status-log" class="panel" aria-labelledby="status-log-heading">
+        <div class="section-heading"><h2 id="status-log-heading">Cancellation log</h2>
+          <div class="seg" role="group" aria-label="Show"><button type="button" id="status-log-all" aria-pressed="true">All</button><button type="button" id="status-log-canceled" aria-pressed="false">Canceled</button><button type="button" id="status-log-failed" aria-pressed="false">Failed</button></div></div>
+        <p class="quiet"><span class="state-name">Canceled</span> means a person or an automation principal stopped the work. <span class="state-name">Failed</span> means a check or a worker stopped it.</p>
+        <p class="quiet" id="status-words"><span class="state-name">Stopped</span> means a person stopped it. <span class="state-name">Blocked</span> means it cannot go on by itself and needs a person's help; the cause is shown with it. <span class="state-name">Needs a person</span> means it is waiting for your decision or approval.</p>
+        <div id="status-log-table" class="table-wrap" aria-live="polite"><p class="empty">Loading the cancellation log…</p></div>
+      </section>
+      <section id="card-fleet" class="panel card" data-card="fleet" aria-labelledby="fleet-heading"><h2 class="card-heading"><button type="button" id="card-fleet-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-fleet-body" aria-labelledby="fleet-heading" aria-describedby="card-fleet-summary"><span id="fleet-heading" class="card-title">Fleet and qualification</span><span id="card-fleet-summary" class="card-summary"></span></button></h2>
+        <div id="card-fleet-attention" class="card-attention" role="group" aria-label="Fleet and qualification: needs you" hidden></div>
+        <p id="rq-message" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+        <section id="rq-sheet" class="sheet" role="alertdialog" aria-labelledby="rq-sheet-title" aria-describedby="rq-sheet-intro" tabindex="-1" hidden>
+          <h3 id="rq-sheet-title" tabindex="-1">Confirm</h3>
+          <p id="rq-sheet-intro" class="quiet"></p>
+          <div id="rq-sheet-body" class="collection"></div>
+          <p id="rq-sheet-error" class="error" role="alert" hidden></p>
+          <div class="buttons"><button id="rq-confirm" type="button">Confirm</button><button id="rq-cancel" type="button" class="secondary">Cancel</button></div>
+        </section>
+        <div id="card-fleet-body" class="card-body" hidden>
+          <div id="requalify" class="collection" aria-live="polite" hidden></div>
+          <div id="fleet" class="collection"><p class="empty">Loading the Fleet…</p></div>
+          <div id="fleet-inactive"></div>
+        </div>
+      </section>
+      <section id="jobs-sheet" class="sheet" role="alertdialog" aria-labelledby="jobs-sheet-title" aria-describedby="jobs-sheet-intro" tabindex="-1" hidden>
+        <h3 id="jobs-sheet-title" tabindex="-1">Confirm</h3>
+        <p id="jobs-sheet-intro" class="quiet"></p>
+        <div id="jobs-sheet-fields" class="stack"></div>
+        <div id="jobs-sheet-body" class="collection"></div>
+        <p id="jobs-sheet-error" class="error" role="alert" hidden></p>
+        <div class="buttons"><button id="jobs-review" type="button" class="secondary">Show what would change</button><button id="jobs-confirm" type="button" disabled>Confirm</button><button id="jobs-cancel" type="button" class="secondary">Cancel</button></div>
+      </section>
+      <section id="jobs-panel" class="panel card" data-card="jobs" aria-labelledby="jobs-heading" hidden><div class="info-line"><h2 class="card-heading"><button type="button" id="card-jobs-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-jobs-body" aria-labelledby="jobs-heading" aria-describedby="card-jobs-summary"><span id="jobs-heading" class="card-title">Jobs and their model lists</span><span id="card-jobs-summary" class="card-summary"></span></button></h2><button type="button" class="info-toggle" aria-expanded="false" aria-controls="jobs-help" aria-label="About jobs and their model lists" title="More about this"><svg class="info-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="7.4" r="1.45" fill="currentColor"/><path d="M9.8 10.8h2.8v6.3M9.8 17.2h5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <p id="jobs-help" class="info-text" hidden>Each job tries its list in order. If nothing on the list can be used, Planner, Reviewer and Answerer turn to a person. Approval advice is different: no advice is shown, and the person deciding on the work does so without it. A model is on a list only after it is qualified for that job; nothing is assigned until you choose.</p>
+        <div id="card-jobs-attention" class="card-attention" role="group" aria-label="Jobs and their model lists: needs you" hidden></div>
+        <p id="jobs-message" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+        <div id="card-jobs-body" class="card-body" hidden>
+          <div id="jobs" class="collection" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="card-capacity" class="panel card" data-card="capacity" aria-labelledby="capacity-heading"><h2 class="card-heading"><button type="button" id="card-capacity-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-capacity-body" aria-labelledby="capacity-heading" aria-describedby="card-capacity-summary"><span id="capacity-heading" class="card-title">Workers and capacity</span><span id="card-capacity-summary" class="card-summary"></span></button></h2>
+        <div id="card-capacity-attention" class="card-attention" role="group" aria-label="Workers and capacity: needs you" hidden></div>
+        <div id="card-capacity-body" class="card-body" hidden>
+        <div id="capacity" class="collection"><p class="empty">Loading workers and capacity…</p></div>
+        <h3 id="running-heading">Running now</h3>
+        <div id="running" class="table-wrap" aria-labelledby="running-heading"><p class="empty">Loading running workers…</p></div>
+        <h3 id="recent-heading">Last 10 finished or failed attempts</h3>
+        <div id="recent" class="table-wrap" aria-labelledby="recent-heading"><p class="empty">Loading recent attempts…</p></div>
+        </div>
+      </section>
+      <section id="card-events" class="panel card" data-card="events" aria-labelledby="events-heading"><h2 class="card-heading"><button type="button" id="card-events-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-events-body" aria-labelledby="events-heading" aria-describedby="card-events-summary"><span id="events-heading" class="card-title">Recent events</span><span id="card-events-summary" class="card-summary"></span></button></h2>
+        <div id="card-events-attention" class="card-attention" role="group" aria-label="Recent events: needs you" hidden></div>
+        <div id="card-events-body" class="card-body" hidden>
+          <p id="events-meta" class="quiet"></p>
+          <div class="stack"><label for="events-kind">Show</label><select id="events-kind" name="kind"><option value="">All important events</option></select></div>
+          <ol id="events" class="activity" aria-live="off"><li class="empty">Loading recent events…</li></ol>
+        </div>
+      </section>
+      <section id="unavailable" class="panel unavailable" role="status" aria-live="polite" hidden><h2>Detail unavailable</h2><p>The controller snapshot is not available. Select Refresh to try again.</p></section>
+      <section id="card-counts" class="panel card" data-card="counts" aria-labelledby="counts-heading"><h2 class="card-heading"><button type="button" id="card-counts-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-counts-body" aria-labelledby="counts-heading" aria-describedby="card-counts-summary"><span id="counts-heading" class="card-title">Exact work counts</span><span id="card-counts-summary" class="card-summary"></span></button></h2>
+          <div id="card-counts-attention" class="card-attention" role="group" aria-label="Exact work counts: needs you" hidden></div>
+          <div id="card-counts-body" class="card-body" hidden><p id="snapshot-meta" class="quiet">Open this card to load it.</p><dl id="counts" class="count-grid"><div><dt>Not loaded</dt><dd>…</dd></div></dl><p>The same data in machine-readable form: <a href="/api/v1/dashboard?limit=50">the controller snapshot</a>.</p></div></section>
+      <section id="card-active" class="panel card" data-card="active" aria-labelledby="active-heading"><h2 class="card-heading"><button type="button" id="card-active-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-active-body" aria-labelledby="active-heading" aria-describedby="card-active-summary"><span id="active-heading" class="card-title">Active work</span><span id="card-active-summary" class="card-summary"></span></button></h2>
+          <div id="card-active-attention" class="card-attention" role="group" aria-label="Active work: needs you" hidden></div>
+          <div id="card-active-body" class="card-body" hidden><div id="active" class="table-wrap"><p class="empty">Open this card to load it.</p></div></div></section>
+      <section id="card-local" class="panel card" data-card="local" aria-labelledby="local-heading"><h2 class="card-heading"><button type="button" id="card-local-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-local-body" aria-labelledby="local-heading" aria-describedby="card-local-summary"><span id="local-heading" class="card-title">Integration and publication</span><span id="card-local-summary" class="card-summary"></span></button></h2>
+          <div id="card-local-attention" class="card-attention" role="group" aria-label="Integration and publication: needs you" hidden></div>
+          <div id="card-local-body" class="card-body" hidden><div class="split"><div id="integration" class="collection"><p class="empty">Open this card to load it.</p></div><div id="publications" class="collection"><p class="empty">Open this card to load it.</p></div></div></div></section>
+    </main>
+    <section id="task-detail" class="sheet" role="dialog" aria-labelledby="task-detail-heading" tabindex="-1" hidden>
+      <h3 id="task-detail-heading" tabindex="-1">Task details</h3>
+      <p id="task-detail-message" class="notice" role="status" aria-live="polite"></p>
+      <div id="task-detail-body"></div>
+      <div class="buttons"><button id="task-detail-close" type="button" class="secondary">Close</button></div>
+    </section>
+    <footer>
+      <p class="brand-footer">ForgeCommand by ChainFire Labs · <a href="https://chainfirelabs.com" target="_blank" rel="noopener noreferrer">chainfirelabs.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </footer>
+  </div>
+  <script src="/assets/shell.js"></script>
+  <script src="/assets/sidebar.js"></script>
+  <script src="/assets/fleet.js"></script>
+  <script src="/assets/status.js"></script>
+</body>
+</html>

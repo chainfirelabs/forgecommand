@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/herdr-conductor/repository-registry/1.0",
+  "title": "RepositoryRegistry",
+  "type": "object",
+  "required": ["schema_version", "version", "repositories"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "version": {"type": "string"},
+    "repositories": {"type": "object", "additionalProperties": {"$ref": "#/$defs/repository"}}
+  },
+  "$defs": {
+    "repository": {
+      "type": "object",
+      "required": ["provider", "owner_or_namespace", "remote_url", "authoritative_remote", "local_checkout", "default_branch", "visibility", "network_requirement", "credential_profile", "policy_profile", "integration_strategy"],
+      "properties": {
+        "provider": {"enum": ["github", "gitlab"]},
+        "visibility": {"enum": ["public", "private", "internal"]},
+        "network_requirement": {"enum": ["none", "netbird"]},
+        "publication_targets": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
+

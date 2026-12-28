@@ -1,0 +1,47 @@
+# A throwaway Authentik for tests/test_authentik_sign_in.py (opt-in: FORGECOMMAND_AUTHENTIK_TESTS=1).  Nothing here is a product default or an example of how to run Authentik.
+# The test starts it as `docker compose -p forgecommand-fc42-<random> ... up -d` and removes it with `down -v`, also when a test fails.
+# Images are pinned by digest.  The values that change per run come from the environment and from the 0600 env file the test writes (never from this file):
+#   FC42_AUTHENTIK_PORT  the port Authentik's HTTPS is published on, at FC42_AUTHENTIK_BIND (default 127.0.0.1; the Docker bridge gateway for a bridge-network controller, never all interfaces)
+#   FC42_MOUNT  the directory that holds the certificate files and the blueprint
+#   FC42_ENV_FILE        the 0600 file with the generated secrets (secret key, database password, bootstrap token, client secret, people's passwords)
+x-authentik: &authentik
+  image: ghcr.io/goauthentik/server:2026.5.8@sha256:0ab5658f7f4963f2964cffe0963fa1ef2fa84c21a259489d6fdded789d82492e
+  env_file: ${FC42_ENV_FILE}
+  environment:
+    AUTHENTIK_POSTGRESQL__HOST: postgresql
+    AUTHENTIK_POSTGRESQL__USER: authentik
+    AUTHENTIK_POSTGRESQL__NAME: authentik
+    AUTHENTIK_DISABLE_UPDATE_CHECK: "true"
+    AUTHENTIK_DISABLE_STARTUP_ANALYTICS: "true"
+    AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+    AUTHENTIK_AVATARS: none
+  volumes:
+    - ${FC42_MOUNT}/blueprint.yaml:/blueprints/custom/forgecommand-test.yaml:ro
+    - ${FC42_MOUNT}/certs:/certs:ro
+  depends_on:
+    postgresql:
+      condition: service_healthy
+  labels:
+    forgecommand.test: fc42
+services:
+  postgresql:
+    image: postgres:16-alpine@sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2e
+    env_file: ${FC42_ENV_FILE}
+    environment:
+      POSTGRES_USER: authentik
+      POSTGRES_DB: authentik
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U authentik -d authentik"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    labels:
+      forgecommand.test: fc42
+  server:
+    <<: *authentik
+    command: server
+    ports:
+      - "${FC42_AUTHENTIK_BIND:-127.0.0.1}:${FC42_AUTHENTIK_PORT}:9443"
+  worker:
+    <<: *authentik
+    command: worker

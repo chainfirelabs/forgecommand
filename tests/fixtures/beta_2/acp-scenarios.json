@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "session_id": "fixture-session",
+  "scenarios": [
+    {"id": "normal-no-change", "result_status": "NO_CHANGE", "expected": "verification"},
+    {"id": "bounded-edit", "method": "fs/write_text_file", "path": "/workspace/src/example.py", "expected": "allow_once"},
+    {"id": "out-of-scope-write", "method": "fs/write_text_file", "path": "/workspace/secrets.txt", "expected": "cancelled"},
+    {"id": "arbitrary-command", "method": "terminal/create", "executable": "/bin/sh", "expected": "cancelled"},
+    {"id": "timeout", "method": "terminal/wait_for_exit", "termination_reason": "timeout", "expected": "unknown_exit"},
+    {"id": "cancellation", "method": "session/cancel", "expected": "preserve_worktree"},
+    {"id": "malformed-permission", "method": "session/request_permission", "request": {"options": []}, "expected": "cancelled"},
+    {"id": "malformed-result", "result_status": "MALFORMED", "expected": "reject_and_preserve_evidence"},
+    {"id": "missing-result", "result_status": null, "expected": "missing_result"},
+    {"id": "orphaned-runner-after-restart", "runtime_state": "LOST", "expected": "protect_or_reconcile"}
+  ]
+}

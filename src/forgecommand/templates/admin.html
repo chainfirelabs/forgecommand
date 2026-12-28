@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ForgeCommand: Admin</title>
+  <meta name="theme-color" content="#141414">
+  <meta name="application-name" content="ForgeCommand">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to the admin page</a>
+  <!-- chrome current="tab-admin" value="page" -->
+    <div class="masthead">
+      <div><h1>Admin</h1><p class="quiet">Accounts, projects, models and sign-in for this installation.</p><p id="state" role="status" aria-live="polite">Checking whether you may use this page…</p></div>
+      <div class="topbar-tools"><span id="updated-note" class="quiet" aria-live="off">Not updated yet</span><button id="refresh" type="button" class="secondary">Refresh</button><button id="people-create" type="button" hidden>Create an account</button></div>
+    </div>
+    <p id="boundary" class="boundary" role="status" aria-live="polite" hidden></p>
+    <main id="main" tabindex="-1">
+      <p id="admin-message" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+      <section id="token-panel" class="panel" aria-labelledby="token-heading" hidden><h2 id="token-heading">Access token needed</h2><form id="token-form" autocomplete="off"><p id="token-help">This controller needs an access token with the read scope. It is kept only for this browser tab and sent in a header, never in a cookie.</p><label for="token-input">Access token</label><span class="pw"><input id="token-input" name="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="token-help" required><button type="button" class="eye" aria-pressed="false" aria-label="Show access token" aria-controls="token-input" data-eye-name="access token" title="Show access token"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span><button type="submit">Use this token</button></form></section>
+      <section id="emergency-panel" class="panel" aria-labelledby="emergency-heading" hidden>
+        <div class="section-heading"><div><p class="eyebrow">THIS WORKSTATION ONLY</p><h2 id="emergency-heading">Emergency sign-in</h2></div></div>
+        <form id="emergency-form" autocomplete="off">
+          <p id="emergency-help">The emergency administrator is for when nobody can sign in any other way. Enter the long passphrase you stored offline when it was set up. It works only in a browser on this workstation, a used passphrase is spent until a new one is set (forgecommand admin emergency rotate), and every use is recorded and shown on the Status page until an administrator acknowledges it.</p>
+          <label for="emergency-input">Emergency passphrase</label>
+          <span class="pw"><input id="emergency-input" name="passphrase" type="password" autocomplete="off" spellcheck="false" aria-describedby="emergency-help" required><button type="button" class="eye" aria-pressed="false" aria-label="Show emergency passphrase" aria-controls="emergency-input" data-eye-name="emergency passphrase" title="Show emergency passphrase"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+          <p id="emergency-error" class="error" role="alert" hidden></p>
+          <button id="emergency-submit" type="submit">Sign in as the emergency administrator</button>
+        </form>
+      </section>
+      <div id="session-home">
+      <section id="session-panel" class="panel" aria-labelledby="session-heading" hidden>
+        <div class="section-heading"><div><p class="eyebrow">SESSION</p><h2 id="session-heading">Admin session</h2></div></div>
+        <p id="session-text" role="status" aria-live="polite">Checking the admin session…</p>
+        <div class="buttons"><button id="session-start" type="button" hidden>Start admin session</button><button id="session-end" type="button" class="secondary" hidden>End admin session</button></div>
+      </section>
+      </div>
+      <section id="admin-sheet" class="sheet" role="alertdialog" aria-labelledby="admin-sheet-title" aria-describedby="admin-sheet-intro" tabindex="-1" hidden>
+        <h3 id="admin-sheet-title" tabindex="-1">Confirm</h3>
+        <p id="admin-sheet-intro" class="quiet"></p>
+        <div id="admin-fields" class="stack"></div>
+        <div id="admin-sheet-body" class="collection" aria-live="polite"></div>
+        <p id="admin-sheet-error" class="error" role="alert" hidden></p>
+        <div class="buttons"><button id="admin-review" type="button" hidden>Review the change</button><button id="admin-confirm" type="button">Confirm</button><button id="admin-cancel" type="button" class="secondary">Cancel</button></div>
+      </section>
+      <section id="adapter-sheet" class="sheet" role="alertdialog" aria-labelledby="adapter-sheet-title" aria-describedby="adapter-sheet-intro" tabindex="-1" hidden>
+        <h3 id="adapter-sheet-title" tabindex="-1">Adapter</h3>
+        <p id="adapter-sheet-intro" class="quiet"></p>
+        <div id="adapter-sheet-body" class="collection" aria-live="polite"></div>
+        <div id="adapter-sheet-form" class="stack" hidden>
+          <label for="adapter-reason">Why (kept in the audit record, 1 to 500 characters)</label>
+          <textarea id="adapter-reason" rows="3" maxlength="500" autocomplete="off"></textarea>
+          <span id="adapter-reason-count" class="quiet"></span>
+          <div id="adapter-stepup" class="stack" hidden>
+            <p class="quiet">Confirm that it is you. Turning an adapter on needs a fresh proof, and it works for this one change only.</p>
+            <label id="adapter-password-label" for="adapter-password">Your password</label>
+            <span class="pw"><input id="adapter-password" type="password" autocomplete="current-password" spellcheck="false" maxlength="256"><button type="button" class="eye" aria-pressed="false" aria-label="Show password" aria-controls="adapter-password" title="Show password"><svg class="ic eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></span>
+            <label id="adapter-code-label" for="adapter-code">Code from your authenticator app</label>
+            <input id="adapter-code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="10">
+          </div>
+        </div>
+        <p id="adapter-sheet-error" class="error" role="alert" hidden></p>
+        <div class="buttons"><button id="adapter-confirm" type="button" hidden>Confirm</button><button id="adapter-cancel" type="button" class="secondary">Cancel</button></div>
+      </section>
+      <section id="issued-panel" class="sheet" aria-labelledby="issued-title" tabindex="-1" hidden>
+        <h3 id="issued-title" tabindex="-1">New access token</h3>
+        <p id="issued-warning" class="warning">This is the only time the token is shown. ForgeCommand keeps only a hash, so it cannot show it again; if it is lost, issue a new one.</p>
+        <div id="issued-body" class="collection"></div>
+        <div class="buttons"><button id="issued-done" type="button">I have stored it</button></div>
+      </section>
+      <section id="denied-panel" class="panel" aria-labelledby="denied-heading" hidden><h2 id="denied-heading">Admin is for administrators</h2><p id="denied-reason"></p><p id="denied-next">Ask an administrator of this installation.</p></section>
+      <div id="admin-sections" hidden>
+        <div id="admin-tabs" class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button id="atab-accounts" type="button" role="tab" class="admin-tab" data-tab="accounts" aria-selected="true" aria-controls="apanel-accounts" tabindex="0"><span class="admin-tab-label">Accounts</span><span id="atab-accounts-badge" class="badge admin-tab-badge" aria-hidden="true" hidden></span><span id="atab-accounts-need" class="visually-hidden"></span></button>
+          <button id="atab-projects" type="button" role="tab" class="admin-tab" data-tab="projects" aria-selected="false" aria-controls="apanel-projects" tabindex="-1"><span class="admin-tab-label">Projects and cloud</span><span id="atab-projects-badge" class="badge admin-tab-badge" aria-hidden="true" hidden></span><span id="atab-projects-need" class="visually-hidden"></span></button>
+          <button id="atab-models" type="button" role="tab" class="admin-tab" data-tab="models" aria-selected="false" aria-controls="apanel-models" tabindex="-1"><span class="admin-tab-label">Models and tools</span><span id="atab-models-badge" class="badge admin-tab-badge" aria-hidden="true" hidden></span><span id="atab-models-need" class="visually-hidden"></span></button>
+          <button id="atab-sign-in" type="button" role="tab" class="admin-tab" data-tab="sign-in" aria-selected="false" aria-controls="apanel-sign-in" tabindex="-1"><span class="admin-tab-label">Sign-in</span><span id="atab-sign-in-badge" class="badge admin-tab-badge" aria-hidden="true" hidden></span><span id="atab-sign-in-need" class="visually-hidden"></span></button>
+          <button id="atab-maintenance" type="button" role="tab" class="admin-tab" data-tab="maintenance" aria-selected="false" aria-controls="apanel-maintenance" tabindex="-1"><span class="admin-tab-label">Maintenance</span><span id="atab-maintenance-badge" class="badge admin-tab-badge" aria-hidden="true" hidden></span><span id="atab-maintenance-need" class="visually-hidden"></span></button>
+          <button id="atab-session" type="button" role="tab" class="admin-tab" data-tab="session" aria-selected="false" aria-controls="apanel-session" tabindex="-1"><span class="admin-tab-label">Your session</span><span id="atab-session-badge" class="badge admin-tab-badge" aria-hidden="true" hidden></span><span id="atab-session-need" class="visually-hidden"></span></button>
+        </div>
+        <div id="apanel-accounts" class="admin-tabpanel" role="tabpanel" aria-labelledby="atab-accounts">
+          <section id="card-people" class="panel card" data-card="people" aria-labelledby="people-heading"><h2 class="card-heading"><button type="button" id="card-people-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-people-body" aria-labelledby="people-heading" aria-describedby="card-people-summary"><span id="people-heading" class="card-title">Accounts</span><span id="card-people-summary" class="card-summary"></span></button></h2>
+            <div id="card-people-attention" class="card-attention" role="group" aria-label="Accounts: needs you" hidden></div>
+            <div id="card-people-body" class="card-body" hidden>
+            <div id="people" class="collection" aria-live="polite"><p class="empty">Loading the accounts…</p></div>
+            </div>
+          </section>
+          <section id="card-devices" class="panel card" data-card="devices" aria-labelledby="devices-heading"><h2 class="card-heading"><button type="button" id="card-devices-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-devices-body" aria-labelledby="devices-heading" aria-describedby="card-devices-summary"><span id="devices-heading" class="card-title">Devices and access tokens</span><span id="card-devices-summary" class="card-summary"></span></button></h2>
+            <div id="card-devices-attention" class="card-attention" role="group" aria-label="Devices and access tokens: needs you" hidden></div>
+            <div id="card-devices-body" class="card-body" hidden>
+            <div class="buttons"><button id="devices-issue" type="button">Issue a token</button></div>
+            <div id="devices" class="collection" aria-live="polite"><p class="empty">Loading the devices…</p></div>
+            <h3 id="unattached-heading">Devices that belong to nobody</h3>
+            <div id="unattached" class="collection" aria-labelledby="unattached-heading"></div>
+            </div>
+          </section>
+        </div>
+        <div id="apanel-projects" class="admin-tabpanel" role="tabpanel" aria-labelledby="atab-projects" hidden>
+          <section id="card-sharing" class="panel card" data-card="sharing" aria-labelledby="sharing-heading"><h2 class="card-heading"><button type="button" id="card-sharing-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-sharing-body" aria-labelledby="sharing-heading" aria-describedby="card-sharing-summary"><span id="sharing-heading" class="card-title">Control who can see a project</span><span id="card-sharing-summary" class="card-summary"></span></button></h2>
+            <div id="card-sharing-attention" class="card-attention" role="group" aria-label="Control who can see a project: needs you" hidden></div>
+            <div id="card-sharing-body" class="card-body" hidden>
+            <div class="buttons"><button id="sharing-grant" type="button">Share projects</button></div>
+            <div id="sharing" class="collection" aria-live="polite"><p class="empty">Loading the projects…</p></div>
+            </div>
+          </section>
+          <section id="card-groups" class="panel card" data-card="groups" aria-labelledby="groups-heading"><h2 class="card-heading"><button type="button" id="card-groups-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-groups-body" aria-labelledby="groups-heading" aria-describedby="card-groups-summary"><span id="groups-heading" class="card-title">Repository groups</span><span id="card-groups-summary" class="card-summary"></span></button></h2>
+            <div id="card-groups-attention" class="card-attention" role="group" aria-label="Repository groups: needs you" hidden></div>
+            <div id="card-groups-body" class="card-body" hidden>
+            <div class="buttons"><button id="groups-create" type="button">Create a group</button></div>
+            <div id="groups" class="collection" aria-live="polite"><p class="empty">Loading the groups…</p></div>
+            </div>
+          </section>
+          <section id="card-cloud" class="panel card" data-card="cloud" aria-labelledby="cloud-heading"><h2 class="card-heading"><button type="button" id="card-cloud-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-cloud-body" aria-labelledby="cloud-heading" aria-describedby="card-cloud-summary"><span id="cloud-heading" class="card-title">Cloud connections</span><span id="card-cloud-summary" class="card-summary"></span></button></h2>
+            <div id="card-cloud-attention" class="card-attention" role="group" aria-label="Cloud connections: needs you" hidden></div>
+            <div id="card-cloud-body" class="card-body" hidden>
+            <div class="buttons"><button id="cloud-grant" type="button">Grant repositories</button><button id="cloud-revoke" type="button" class="secondary">Make repositories local-only</button></div>
+            <div id="cloud" class="collection" aria-live="polite"><p class="empty">Loading the cloud settings…</p></div>
+            </div>
+          </section>
+          <section id="card-policies" class="panel card" data-card="policies" aria-labelledby="policies-heading"><h2 class="card-heading"><button type="button" id="card-policies-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-policies-body" aria-labelledby="policies-heading" aria-describedby="card-policies-summary"><span id="policies-heading" class="card-title">Policies and retry rules</span><span id="card-policies-summary" class="card-summary"></span></button></h2>
+            <div id="card-policies-attention" class="card-attention" role="group" aria-label="Policies and retry rules: needs you" hidden></div>
+            <div id="card-policies-body" class="card-body" hidden>
+            <div class="buttons"><button id="policies-operating" type="button" class="secondary">Create an operating profile</button></div>
+            <div id="policies" class="collection" aria-live="polite"><p class="empty">Loading the policies…</p></div>
+            </div>
+          </section>
+          <section id="card-settings" class="panel card" data-card="settings" aria-labelledby="settings-heading"><h2 class="card-heading"><button type="button" id="card-settings-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-settings-body" aria-labelledby="settings-heading" aria-describedby="card-settings-summary"><span id="settings-heading" class="card-title">Settings</span><span id="card-settings-summary" class="card-summary"></span></button></h2>
+            <div id="card-settings-attention" class="card-attention" role="group" aria-label="Settings: needs you" hidden></div>
+            <div id="card-settings-body" class="card-body" hidden>
+            <div id="settings" class="collection" aria-live="polite"><p class="empty">Loading the settings…</p></div>
+            </div>
+          </section>
+          <section id="card-network" class="panel card" data-card="network" aria-labelledby="network-heading"><h2 class="card-heading"><button type="button" id="card-network-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-network-body" aria-labelledby="network-heading" aria-describedby="card-network-summary"><span id="network-heading" class="card-title">Model server network</span><span id="card-network-summary" class="card-summary"></span></button></h2>
+            <div id="card-network-attention" class="card-attention" role="group" aria-label="Model server network: needs you" hidden></div>
+            <div id="card-network-body" class="card-body" hidden>
+            <div id="network" class="collection" aria-live="polite"><p class="empty">Loading the network policy…</p></div>
+            </div>
+          </section>
+          <section id="card-agent-setup" class="panel card" data-card="agent-setup" aria-labelledby="agent-setup-heading"><h2 class="card-heading"><button type="button" id="card-agent-setup-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-agent-setup-body" aria-labelledby="agent-setup-heading" aria-describedby="card-agent-setup-summary"><span id="agent-setup-heading" class="card-title">Agent setup</span><span id="card-agent-setup-summary" class="card-summary"></span></button></h2>
+            <div id="card-agent-setup-attention" class="card-attention" role="group" aria-label="Agent setup: needs you" hidden></div>
+            <div id="card-agent-setup-body" class="card-body" hidden>
+            <div id="agent-setup" class="collection" aria-live="polite"><p class="empty">Loading agent setup…</p></div>
+            </div>
+          </section>
+        </div>
+        <div id="apanel-models" class="admin-tabpanel" role="tabpanel" aria-labelledby="atab-models" hidden>
+          <section id="card-fleet" class="panel card" data-card="fleet" aria-labelledby="fleet-heading"><h2 class="card-heading"><button type="button" id="card-fleet-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-fleet-body" aria-labelledby="fleet-heading" aria-describedby="card-fleet-summary"><span id="fleet-heading" class="card-title">Fleet and qualification</span><span id="card-fleet-summary" class="card-summary"></span></button></h2>
+            <div id="card-fleet-attention" class="card-attention" role="group" aria-label="Fleet and qualification: needs you" hidden></div>
+            <p id="rq-message" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+            <section id="rq-sheet" class="sheet" role="alertdialog" aria-labelledby="rq-sheet-title" aria-describedby="rq-sheet-intro" tabindex="-1" hidden>
+              <h3 id="rq-sheet-title" tabindex="-1">Confirm</h3>
+              <p id="rq-sheet-intro" class="quiet"></p>
+              <div id="rq-sheet-body" class="collection"></div>
+              <p id="rq-sheet-error" class="error" role="alert" hidden></p>
+              <div class="buttons"><button id="rq-confirm" type="button">Confirm</button><button id="rq-cancel" type="button" class="secondary">Cancel</button></div>
+            </section>
+            <div id="card-fleet-body" class="card-body" hidden>
+            <div id="fleet-notice" class="collection" aria-live="polite"><p class="empty">Loading the Fleet…</p></div>
+            <div id="requalify" class="collection" aria-live="polite" hidden></div>
+            <div id="fleet" class="collection"></div>
+            <div id="fleet-inactive"></div>
+            <div id="fleet-help" class="collection"></div>
+            </div>
+          </section>
+          <section id="card-models" class="panel card" data-card="models" aria-labelledby="models-heading"><h2 class="card-heading"><button type="button" id="card-models-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-models-body" aria-labelledby="models-heading" aria-describedby="card-models-summary"><span id="models-heading" class="card-title">Model connections</span><span id="card-models-summary" class="card-summary"></span></button></h2>
+            <div id="card-models-attention" class="card-attention" role="group" aria-label="Model connections: needs you" hidden></div>
+            <div id="card-models-body" class="card-body" hidden>
+            <div class="buttons"><button id="models-connect" type="button" hidden>Connect an assistant</button><button id="models-add-local" type="button" class="secondary">Add a local model</button><button id="models-add-tool" type="button" class="secondary">Add an agent tool</button><button id="models-add-hosted" type="button" class="secondary">Add a hosted API</button></div>
+            <div id="models" class="collection" aria-live="polite"><p class="empty">Loading the model connections…</p></div>
+            </div>
+          </section>
+          <section id="card-keys" class="panel card" data-card="keys" aria-labelledby="keys-heading"><h2 class="card-heading"><button type="button" id="card-keys-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-keys-body" aria-labelledby="keys-heading" aria-describedby="card-keys-summary"><span id="keys-heading" class="card-title">Stored API keys</span><span id="card-keys-summary" class="card-summary"></span></button></h2>
+            <div id="card-keys-attention" class="card-attention" role="group" aria-label="Stored API keys: needs you" hidden></div>
+            <div id="card-keys-body" class="card-body" hidden>
+            <div class="buttons"><button id="keys-add" type="button">Add a key</button></div>
+            <div id="keys" class="collection" aria-live="polite"><p class="empty">Loading the stored keys…</p></div>
+            </div>
+          </section>
+          <section id="card-capabilities" class="panel card" data-card="capabilities" aria-labelledby="capabilities-heading"><h2 class="card-heading"><button type="button" id="card-capabilities-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-capabilities-body" aria-labelledby="capabilities-heading" aria-describedby="card-capabilities-summary"><span id="capabilities-heading" class="card-title">Skills and Tools</span><span id="card-capabilities-summary" class="card-summary"></span></button></h2>
+            <div id="card-capabilities-attention" class="card-attention" role="group" aria-label="Skills and Tools: needs you" hidden></div>
+            <div id="card-capabilities-body" class="card-body" hidden>
+            <div class="buttons"><button id="capabilities-add-connection" type="button">Add a tool connection</button></div>
+            <div id="capabilities" class="collection" aria-live="polite"><p class="empty">Loading the skills and tool connections…</p></div>
+            </div>
+          </section>
+          <section id="card-assessments" class="panel card" data-card="assessments" aria-labelledby="assessments-heading"><h2 class="card-heading"><button type="button" id="card-assessments-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-assessments-body" aria-labelledby="assessments-heading" aria-describedby="card-assessments-summary"><span id="assessments-heading" class="card-title">Security assessments</span><span id="card-assessments-summary" class="card-summary"></span></button></h2>
+            <div id="card-assessments-attention" class="card-attention" role="group" aria-label="Security assessments: needs you" hidden></div>
+            <div id="card-assessments-body" class="card-body" hidden>
+            <div class="buttons"><button id="assessments-add" type="button">Add an assessment connection</button></div>
+            <div id="assessments" class="collection" aria-live="polite"><p class="empty">Loading the security assessments…</p></div>
+            </div>
+          </section>
+          <section id="card-plan-templates" class="panel card" data-card="plan-templates" aria-labelledby="plan-templates-heading"><h2 class="card-heading"><button type="button" id="card-plan-templates-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-plan-templates-body" aria-labelledby="plan-templates-heading" aria-describedby="card-plan-templates-summary"><span id="plan-templates-heading" class="card-title">Plan templates</span><span id="card-plan-templates-summary" class="card-summary"></span></button></h2>
+            <div id="card-plan-templates-attention" class="card-attention" role="group" aria-label="Plan templates: needs you" hidden></div>
+            <div id="card-plan-templates-body" class="card-body" hidden>
+            <div class="buttons"><button id="plan-templates-add" type="button">Add a plan template</button></div>
+            <div id="plan-templates" class="collection" aria-live="polite"><p class="empty">Loading the plan templates…</p></div>
+            </div>
+          </section>
+          <section id="card-adapters" class="panel card" data-card="adapters" aria-labelledby="adapters-heading"><h2 class="card-heading"><button type="button" id="card-adapters-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-adapters-body" aria-labelledby="adapters-heading" aria-describedby="card-adapters-summary"><span id="adapters-heading" class="card-title">Adapters</span><span id="card-adapters-summary" class="card-summary"></span></button></h2>
+            <div id="card-adapters-attention" class="card-attention" role="group" aria-label="Adapters: needs you" hidden></div>
+            <div id="card-adapters-body" class="card-body" hidden>
+            <div id="adapters" class="collection" aria-live="polite"><p class="empty">Loading the adapters…</p></div>
+            </div>
+          </section>
+          <section id="card-limits" class="panel card" data-card="limits" aria-labelledby="limits-heading"><h2 class="card-heading"><button type="button" id="card-limits-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-limits-body" aria-labelledby="limits-heading" aria-describedby="card-limits-summary"><span id="limits-heading" class="card-title">Capacity limits</span><span id="card-limits-summary" class="card-summary"></span></button></h2>
+            <div id="card-limits-attention" class="card-attention" role="group" aria-label="Capacity limits: needs you" hidden></div>
+            <div id="card-limits-body" class="card-body" hidden>
+            <div class="buttons"><button id="limits-add" type="button">Add a pool</button></div>
+            <div id="limits" class="collection" aria-live="polite"><p class="empty">Loading the limits…</p></div>
+            </div>
+          </section>
+          <section id="card-machines" class="panel card" data-card="machines" aria-labelledby="machines-heading"><h2 class="card-heading"><button type="button" id="card-machines-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-machines-body" aria-labelledby="machines-heading" aria-describedby="card-machines-summary"><span id="machines-heading" class="card-title">Connected machines</span><span id="card-machines-summary" class="card-summary"></span></button></h2>
+            <div id="card-machines-attention" class="card-attention" role="group" aria-label="Connected machines: needs you" hidden></div>
+            <div id="card-machines-body" class="card-body" hidden>
+            <div class="buttons"><button id="machines-create" type="button">Create an enrollment code</button></div>
+            <div id="machines" class="collection" aria-live="polite"><p class="empty">Loading the machines…</p></div>
+            </div>
+          </section>
+        </div>
+        <div id="apanel-sign-in" class="admin-tabpanel" role="tabpanel" aria-labelledby="atab-sign-in" hidden>
+          <section id="card-provider" class="panel card" data-card="provider" aria-labelledby="provider-heading"><h2 class="card-heading"><button type="button" id="card-provider-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-provider-body" aria-labelledby="provider-heading" aria-describedby="card-provider-summary"><span id="provider-heading" class="card-title">Identity provider</span><span id="card-provider-summary" class="card-summary"></span></button></h2>
+            <div id="card-provider-attention" class="card-attention" role="group" aria-label="Identity provider: needs you" hidden></div>
+            <div id="card-provider-body" class="card-body" hidden>
+            <div class="buttons"><button id="provider-set" type="button">Set up</button><button id="provider-test" type="button" class="secondary">Test sign-in</button><button id="provider-off" type="button" class="secondary">Turn off</button></div>
+            <div id="provider" class="collection" aria-live="polite"><p class="empty">Loading the sign-in settings…</p></div>
+            </div>
+          </section>
+          <section id="card-signins" class="panel card" data-card="signins" aria-labelledby="signins-heading"><h2 class="card-heading"><button type="button" id="card-signins-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-signins-body" aria-labelledby="signins-heading" aria-describedby="card-signins-summary"><span id="signins-heading" class="card-title">Recent sign-ins and refusals</span><span id="card-signins-summary" class="card-summary"></span></button></h2>
+            <div id="card-signins-attention" class="card-attention" role="group" aria-label="Recent sign-ins and refusals: needs you" hidden></div>
+            <div id="card-signins-body" class="card-body" hidden>
+            <div id="signins" class="collection" aria-live="polite"><p class="empty">Loading the sign-in activity…</p></div>
+            </div>
+          </section>
+          <section id="card-emergency-status" class="panel card" data-card="emergency-status" aria-labelledby="emergency-status-heading"><h2 class="card-heading"><button type="button" id="card-emergency-status-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-emergency-status-body" aria-labelledby="emergency-status-heading" aria-describedby="card-emergency-status-summary"><span id="emergency-status-heading" class="card-title">Emergency access</span><span id="card-emergency-status-summary" class="card-summary"></span></button></h2>
+            <div id="card-emergency-status-attention" class="card-attention" role="group" aria-label="Emergency access: needs you" hidden></div>
+            <div id="card-emergency-status-body" class="card-body" hidden>
+            <div id="emergency-status" class="collection" aria-live="polite"><p class="empty">Loading…</p></div>
+            </div>
+          </section>
+          <section id="card-certificates" class="panel card" data-card="certificates" aria-labelledby="certificates-heading"><h2 class="card-heading"><button type="button" id="card-certificates-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-certificates-body" aria-labelledby="certificates-heading" aria-describedby="card-certificates-summary"><span id="certificates-heading" class="card-title">Certificates</span><span id="card-certificates-summary" class="card-summary"></span></button></h2>
+            <div id="card-certificates-attention" class="card-attention" role="group" aria-label="Certificates: needs you" hidden></div>
+            <div id="card-certificates-body" class="card-body" hidden>
+            <p class="quiet">Certificates this controller issued or trusts for model servers. Renew or replace with the buttons shown, or with the commands at the workstation.</p>
+            <div id="certificates" class="collection" aria-live="polite"><p class="empty">Loading the certificates…</p></div>
+            </div>
+          </section>
+        </div>
+        <div id="apanel-maintenance" class="admin-tabpanel" role="tabpanel" aria-labelledby="atab-maintenance" hidden>
+          <section id="card-maint-runners" class="panel card" data-card="maint-runners" aria-labelledby="maint-runners-heading"><h2 class="card-heading"><button type="button" id="card-maint-runners-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-maint-runners-body" aria-labelledby="maint-runners-heading" aria-describedby="card-maint-runners-summary"><span id="maint-runners-heading" class="card-title">Finished worker folders</span><span id="card-maint-runners-summary" class="card-summary"></span></button></h2>
+            <div id="card-maint-runners-attention" class="card-attention" role="group" aria-label="Finished worker folders: needs you" hidden></div>
+            <div id="card-maint-runners-body" class="card-body" hidden>
+            <div id="maint-runners" class="collection" aria-live="polite"><p class="empty">Loading…</p></div>
+            </div>
+          </section>
+          <section id="card-maint-links" class="panel card" data-card="maint-links" aria-labelledby="maint-links-heading"><h2 class="card-heading"><button type="button" id="card-maint-links-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-maint-links-body" aria-labelledby="maint-links-heading" aria-describedby="card-maint-links-summary"><span id="maint-links-heading" class="card-title">Group links of older projects</span><span id="card-maint-links-summary" class="card-summary"></span></button></h2>
+            <div id="card-maint-links-attention" class="card-attention" role="group" aria-label="Group links of older projects: needs you" hidden></div>
+            <div id="card-maint-links-body" class="card-body" hidden>
+            <div id="maint-links" class="collection" aria-live="polite"><p class="empty">Loading…</p></div>
+            </div>
+          </section>
+          <section id="card-maint-adds" class="panel card" data-card="maint-adds" aria-labelledby="maint-adds-heading"><h2 class="card-heading"><button type="button" id="card-maint-adds-toggle" class="card-toggle" aria-expanded="false" aria-controls="card-maint-adds-body" aria-labelledby="maint-adds-heading" aria-describedby="card-maint-adds-summary"><span id="maint-adds-heading" class="card-title">Project adds that did not finish</span><span id="card-maint-adds-summary" class="card-summary"></span></button></h2>
+            <div id="card-maint-adds-attention" class="card-attention" role="group" aria-label="Project adds that did not finish: needs you" hidden></div>
+            <div id="card-maint-adds-body" class="card-body" hidden>
+            <div id="maint-adds" class="collection" aria-live="polite"><p class="empty">Loading…</p></div>
+            </div>
+          </section>
+        </div>
+        <div id="apanel-session" class="admin-tabpanel" role="tabpanel" aria-labelledby="atab-session" hidden>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <p class="brand-footer">ForgeCommand by ChainFire Labs · <a href="https://chainfirelabs.com" target="_blank" rel="noopener noreferrer">chainfirelabs.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </footer>
+  </div>
+  <script src="/assets/shell.js"></script>
+  <script src="/assets/sidebar.js"></script>
+  <script src="/assets/fleet.js"></script>
+  <script src="/assets/admin.js"></script>
+</body>
+</html>

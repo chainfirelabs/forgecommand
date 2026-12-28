@@ -1,0 +1,97 @@
+{
+ "$id": "https://forgecommand.invalid/schemas/operating-profile-v1.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "OperatingProfile 1.0",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema_version", "profile_id", "version"],
+ "properties": {
+  "schema_version": {"const": "1.0"},
+  "profile_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,62}-v[0-9]{1,6}$"},
+  "version": {"type": "string", "minLength": 1, "maxLength": 64},
+  "description": {"type": "string", "maxLength": 256},
+  "allowlists": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "provider": {"$ref": "#/$defs/allowlist"},
+    "model": {"$ref": "#/$defs/allowlist"},
+    "runtime": {"$ref": "#/$defs/allowlist"},
+    "machine": {"$ref": "#/$defs/allowlist"}
+   }
+  },
+  "limits": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "runtime_limit_seconds": {"$ref": "#/$defs/positive"},
+    "turn_limit": {"$ref": "#/$defs/positive"},
+    "context_limit": {"$ref": "#/$defs/positive"},
+    "attempt_limit": {"$ref": "#/$defs/positive"}
+   }
+  },
+  "review": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "minimum_mode": {"enum": ["NO_MODEL_REVIEW", "DETERMINISTIC_ONLY", "SAME_MODEL_INDEPENDENT", "CROSS_MODEL"]}
+   }
+  },
+  "min_qualification_kind": {"enum": ["QUICK", "STANDARD", "EXTENDED"]},
+  "verification": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "minimum_depth": {"enum": ["STANDARD", "FULL"]}
+   }
+  },
+  "requirements": {
+   "description": "Requirement flags. The flag model_review_high is retired, under its earlier spelling too: it is still accepted and it does nothing.",
+   "type": "object",
+   "additionalProperties": false,
+   "propertyNames": {"enum": [
+    "require_secret_scan", "require_full_verification", "require_codex_review", "require_model_review", "require_publication_review",
+    "require_sensitive_content_scan", "codex_high_review", "model_review_high", "human_approval_high", "human_approval",
+    "restricted_parallelism", "simulation_required", "require_qualified_dispatch"
+   ]},
+   "patternProperties": {"^.+$": {"type": "boolean"}}
+  },
+  "permissions": {
+   "type": "object",
+   "additionalProperties": false,
+   "propertyNames": {"enum": [
+    "workers_can_push", "codex_can_push", "assistant_can_push", "controller_can_push", "direct_main_push", "self_merge",
+    "automatic_self_deployment", "allow_public_sync", "allow_no_model_review", "publish"
+   ]},
+   "patternProperties": {"^.+$": {"type": "boolean"}}
+  },
+  "retry": {
+   "type": "object",
+   "additionalProperties": false,
+   "propertyNames": {"enum": [
+    "VALIDATION_FAILURE", "POLICY_DENIAL", "UNAVAILABLE_RUNTIME", "UNAVAILABLE_INFERENCE_ENDPOINT",
+    "CAPACITY_EXHAUSTION", "TIMEOUT", "CANCELLATION", "MALFORMED_RESULT", "MISSING_RESULT",
+    "FAILED_DETERMINISTIC_CHECK", "WRITE_SCOPE_VIOLATION", "STALE_BASE", "MERGE_CONFLICT",
+    "AUTHENTICATION_UNAVAILABLE", "NETWORK_UNAVAILABLE", "PROVIDER_RATE_LIMIT", "REMOTE_DIVERGENCE",
+    "INTERNAL_CONTROLLER_FAILURE", "UNKNOWN_FAILURE"
+   ]},
+   "patternProperties": {"^.+$": {
+    "type": "object",
+    "additionalProperties": false,
+    "minProperties": 1,
+    "properties": {
+     "max_retries": {"type": "integer", "minimum": 0, "maximum": 1000},
+     "action": {"enum": ["RETRY", "DEFER", "FAIL", "APPROVAL_REQUIRED"]}
+    }
+   }}
+  },
+  "capacity_pools": {"type": "array", "maxItems": 32, "items": {"type": "object"}}
+ },
+ "$defs": {
+  "allowlist": {
+   "type": "array", "maxItems": 64, "uniqueItems": true,
+   "items": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[^\\u0000-\\u001f\\u007f]+$"}
+  },
+  "positive": {"type": "integer", "minimum": 1, "maximum": 1000000000}
+ }
+}

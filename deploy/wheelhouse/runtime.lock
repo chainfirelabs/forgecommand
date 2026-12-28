@@ -1,0 +1,13 @@
+# Runtime dependencies of the forgecommand wheel (jsonschema >=4.10,<5), installed offline with --require-hashes.
+# jsonschema is pinned to the last pre-4.18 release so that every dependency is pure Python.
+# pyrsistent 0.20.0 publishes no pure-Python wheel, so scripts/build_offline_bundle.py builds one from the source archive locked in
+# sdist.lock (C extension skipped, then rewritten as a normalised zip: sorted, fixed times, stored, no setuptools version in WHEEL, so the same bytes on every host).  That wheel, py3-none-any like the others, serves every CPython
+# 3.12 or newer on any platform, and its hash is the first pyrsistent hash below (the one MANIFEST.sha256 pins).  The second pyrsistent
+# hash is PyPI's compiled cp312 wheel, so that install.sh can still check a network install from a source tree on Linux x86_64 with Python 3.12.
+attrs==26.1.0 \
+    --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
+jsonschema==4.17.3 \
+    --hash=sha256:a870ad254da1a8ca84b6a2905cac29d265f805acc57af304784962a2aa6508f6
+pyrsistent==0.20.0 \
+    --hash=sha256:db58a256830eb2bc83470e6d83eff6f169e7e4af2da3e7ef829527f3c6e10682 \
+    --hash=sha256:b14decb628fac50db5e02ee5a35a9c0772d20277824cfe845c8a8b717c15daa3

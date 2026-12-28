@@ -1,0 +1,293 @@
+{
+  "documents": [
+    {
+      "findings": 0,
+      "id": "sign-in",
+      "lint_version": 4,
+      "path": "docs/guides/sign-in.md",
+      "sha256": "d2a77156ecb56417ff96953f68739fae1b19802360f308b8a54decae4e97fef5",
+      "title": "Sign in"
+    },
+    {
+      "findings": 0,
+      "id": "ask-for-work",
+      "lint_version": 4,
+      "path": "docs/guides/ask-for-work.md",
+      "sha256": "f2eeb56e55003130113de8026fddc8e6a7a538300c6df7356a00f5876c33ea75",
+      "title": "Ask for work"
+    },
+    {
+      "findings": 0,
+      "id": "answer-a-decision",
+      "lint_version": 4,
+      "path": "docs/guides/answer-a-decision.md",
+      "sha256": "8ca221b959ed90c97d3282c0b89bc14b49841f6cd46da4444b476341f200de4d",
+      "title": "Answer a decision"
+    },
+    {
+      "findings": 0,
+      "id": "project-controls",
+      "lint_version": 4,
+      "path": "docs/guides/project-controls.md",
+      "sha256": "5691bdae4784c1eb2dcf99c5ae6da0aa92590737fe6b565ccf8effa5bb317e5e",
+      "title": "Pause, end and continue a project"
+    },
+    {
+      "findings": 0,
+      "id": "cancel-with-a-reason",
+      "lint_version": 4,
+      "path": "docs/guides/cancel-with-a-reason.md",
+      "sha256": "03d045fe4ff556892174671e3a7c861a0b3413bf6c34ede063a32a0f37150c65",
+      "title": "Cancel with a reason"
+    },
+    {
+      "findings": 0,
+      "id": "reject-with-direction",
+      "lint_version": 4,
+      "path": "docs/guides/reject-with-direction.md",
+      "sha256": "d8eb9c12d0586569b9d09f34cf7f7a7a6e4b23ad4c5a1ff4045aae2d93f81254",
+      "title": "Reject with direction"
+    },
+    {
+      "findings": 0,
+      "id": "review-page",
+      "lint_version": 4,
+      "path": "docs/guides/review-page.md",
+      "sha256": "1df91a5eb61b8013bf1d9743ad4df2373378c8a622dc7b35e5e1e5c4d7bb8647",
+      "title": "Use the Review page"
+    },
+    {
+      "findings": 0,
+      "id": "admin-page",
+      "lint_version": 4,
+      "path": "docs/guides/admin-page.md",
+      "sha256": "e536c93c409898097fde627900849b8f703cafb55fc36f818b2cc4f023d000f1",
+      "title": "Use the Admin page"
+    },
+    {
+      "findings": 0,
+      "id": "read-status",
+      "lint_version": 4,
+      "path": "docs/guides/read-status.md",
+      "sha256": "d4bbb1f462c4db3aafe60f0245d31de39bfab64f85d5c9e6885e42772033cd5e",
+      "title": "Read the Status page"
+    },
+    {
+      "findings": 0,
+      "id": "agent-map",
+      "lint_version": 4,
+      "path": "docs/guides/agent-map.md",
+      "sha256": "35929c50d0d97438da2e0629df26b2199042a361b4c65606b819b7921974141e",
+      "title": "Use the Agent Map"
+    },
+    {
+      "findings": 0,
+      "id": "docs-page",
+      "lint_version": 4,
+      "path": "docs/guides/docs-page.md",
+      "sha256": "79085c049411f9793ecb9c9a5f64a05e28851464d086b10fc01236f18b5435b2",
+      "title": "Use the Docs page"
+    },
+    {
+      "findings": 0,
+      "id": "approve-a-script",
+      "lint_version": 4,
+      "path": "docs/guides/approve-a-script.md",
+      "sha256": "0cf46769e70043c0b030628c9dc0ee7f48f8526a8ed861ec99aa71dcf703f946",
+      "title": "Approve a skill or script"
+    },
+    {
+      "findings": 0,
+      "id": "password-authenticator",
+      "lint_version": 4,
+      "path": "docs/guides/password-authenticator.md",
+      "sha256": "4e485850a97d6d37ab0cfda25569520accbb083d5daa4f8b4c1fba2e10e0f765",
+      "title": "Change your password and authenticator"
+    },
+    {
+      "findings": 0,
+      "id": "install",
+      "lint_version": 4,
+      "path": "docs/guides/install.md",
+      "sha256": "83d1b0490c7a668edd5348082cad1033c0ca0e05da1fe08ca1030cac066db66f",
+      "title": "Install ForgeCommand"
+    },
+    {
+      "findings": 0,
+      "id": "install-container",
+      "lint_version": 4,
+      "path": "docs/guides/install-container.md",
+      "sha256": "78f28bd46c590bfd4d7184ec568dfb2e3354a46019ea29c42e33eb472bcff8a9",
+      "title": "Install in a container"
+    },
+    {
+      "findings": 0,
+      "id": "install-kubernetes",
+      "lint_version": 4,
+      "path": "docs/guides/install-kubernetes.md",
+      "sha256": "48489165b469f750a177653c98130ccf4727ab0662c9e1f230c02844a42dea22",
+      "title": "Install on Kubernetes"
+    },
+    {
+      "findings": 0,
+      "id": "offline-bundle",
+      "lint_version": 4,
+      "path": "docs/guides/offline-bundle.md",
+      "sha256": "6ea2d0a25e4b96982ab0819c4f422707428ca1643ca22c7c2950634cdb8997f1",
+      "title": "Build an offline bundle"
+    },
+    {
+      "findings": 0,
+      "id": "setup-wizard",
+      "lint_version": 4,
+      "path": "docs/guides/setup-wizard.md",
+      "sha256": "a4c8d243b0936ae17b22dba747d04bb78bfc89522cf61bb6a8caa6b23cb63bc0",
+      "title": "Set up with the wizard"
+    },
+    {
+      "findings": 0,
+      "id": "fleet-qualification",
+      "lint_version": 4,
+      "path": "docs/guides/fleet-qualification.md",
+      "sha256": "c41ae53aaac27982934c05874e408fdb7c46e5ce1952b1d614dbf901b9534145",
+      "title": "Fleet qualification"
+    },
+    {
+      "findings": 0,
+      "id": "cloud-access",
+      "lint_version": 4,
+      "path": "docs/guides/cloud-access.md",
+      "sha256": "4fe09075dc0708ff01fa9ea63f6adf0101b442355e5d48cd788ba92b031a0f74",
+      "title": "Turn cloud access on and off"
+    },
+    {
+      "findings": 0,
+      "id": "administer-from-the-cli",
+      "lint_version": 4,
+      "path": "docs/guides/administer-from-the-cli.md",
+      "sha256": "b4cd6d71112850216d7fdab21644e4e2d51deb4334bc23617a5166c48987cc9f",
+      "title": "Administer ForgeCommand from the command line"
+    },
+    {
+      "findings": 0,
+      "id": "machines",
+      "lint_version": 4,
+      "path": "docs/guides/machines.md",
+      "sha256": "3f901a21aefab836dea5f6aee25d2d366a34871731cd6ea32875a85e56cda766",
+      "title": "Add machines and look after certificates"
+    },
+    {
+      "findings": 0,
+      "id": "environments",
+      "lint_version": 4,
+      "path": "docs/guides/environments.md",
+      "sha256": "2e0a1a637655681df7c1b5fd031c79dc6518b87726818c06043f191295aa9fea",
+      "title": "Environments"
+    },
+    {
+      "findings": 0,
+      "id": "plan-templates",
+      "lint_version": 4,
+      "path": "docs/guides/plan-templates.md",
+      "sha256": "9484ca432be6a5550b6f1e049c0703b076dda0c9744794bd9272fb0db920672a",
+      "title": "Let an automation submit work (plan templates)"
+    },
+    {
+      "findings": 0,
+      "id": "adapters",
+      "lint_version": 4,
+      "path": "docs/guides/adapters.md",
+      "sha256": "130dcfdf16b7f0fafd20bd887e0ef8a6a0cce56e9a029ae86dc49266f93c8cf7",
+      "title": "Review work with an adapter"
+    },
+    {
+      "findings": 0,
+      "id": "identity-provider",
+      "lint_version": 4,
+      "path": "docs/guides/identity-provider.md",
+      "sha256": "245d572de359da5ae01fb3eec66e2eea571bae6f79fb73edaf82ffe869a9fa3d",
+      "title": "Sign in through an identity provider"
+    },
+    {
+      "findings": 0,
+      "id": "security-assessments",
+      "lint_version": 4,
+      "path": "docs/guides/security-assessments.md",
+      "sha256": "1e2e093768cdafe299e73018f3bdad003a16a575d0e6ecb4c41467547c113093",
+      "title": "Connect a security-assessment service"
+    },
+    {
+      "findings": 0,
+      "id": "skills",
+      "lint_version": 4,
+      "path": "docs/guides/skills.md",
+      "sha256": "4b96079731d87f844c24606e93f4ce661964ed09b4f890a75070a9bfe058a0f6",
+      "title": "Turn the starter skills on and off"
+    },
+    {
+      "findings": 0,
+      "id": "update-dependencies-offline",
+      "lint_version": 4,
+      "path": "docs/guides/update-dependencies-offline.md",
+      "sha256": "da0a9e2a443598d8c78355d635c03aa997e3b26a6858336b0472faf12ee606eb",
+      "title": "Update dependencies on an air-gapped install"
+    },
+    {
+      "findings": 0,
+      "id": "agent-tool",
+      "lint_version": 4,
+      "path": "docs/guides/agent-tool.md",
+      "sha256": "9210ca02adfb5f6863cc10e4fb6dd3314f51635c8f0ad9d4be92e2dc0f15d04a",
+      "title": "Qualify, activate and roll back the agent tool"
+    },
+    {
+      "findings": 0,
+      "id": "model-server-changes",
+      "lint_version": 4,
+      "path": "docs/guides/model-server-changes.md",
+      "sha256": "52e46641d7d01da52e20a18e64e2c904c9b78478920c567baee41f472be09045",
+      "title": "Add a role, add a server or change a model on a model server"
+    },
+    {
+      "findings": 0,
+      "id": "glossary",
+      "lint_version": 4,
+      "path": "docs/guides/glossary.md",
+      "sha256": "35697d8a08ef39b0342440b99c642afb7d0bd8fb00a48a2329213faf1cd8dfff",
+      "title": "Glossary"
+    },
+    {
+      "findings": 0,
+      "id": "ref-certificates",
+      "lint_version": 4,
+      "path": "docs/operations/certificates.md",
+      "sha256": "3ed903a911740e2ec22c88d9bc7e825f58e76542da5aa6dfda1f309545c7d246",
+      "title": "Certificates: what ForgeCommand holds, and how to renew or replace one"
+    },
+    {
+      "findings": 0,
+      "id": "ref-capabilities-deployment",
+      "lint_version": 4,
+      "path": "docs/capabilities-deployment.md",
+      "sha256": "52df5aff42a31f9109c47c4974813b154b20ffe259063c52ce7b058ab9bdd7d0",
+      "title": "Capability registry: what this deployment can do with attachments, images and skills"
+    },
+    {
+      "findings": 0,
+      "id": "ref-limitations",
+      "lint_version": 4,
+      "path": "docs/LIMITATIONS.md",
+      "sha256": "fa1b2760fbee396aca768f22d7e8e7f4f31cc7c184ff8f807717123b70b8d9ea",
+      "title": "Known limitations"
+    },
+    {
+      "findings": 0,
+      "id": "ref-changelog",
+      "lint_version": 4,
+      "path": "CHANGELOG.md",
+      "sha256": "af850b0e897e0608a97863404a0cd37baa671dc9e780e83b0808b908e5a04f19",
+      "title": "Changelog"
+    }
+  ],
+  "lint_version": 4
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/forgecommand/result-packet/1.0",
+  "title": "ResultPacket",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version", "task_id", "attempt_id", "dispatch_id", "status", "summary",
+    "base_sha", "result_commit_sha", "changed_files", "diffstat", "tests_run",
+    "checks_run", "test_results", "check_results", "blockers", "assumptions",
+    "warnings", "resource_usage", "worker_identity", "model_identity",
+    "worker_configuration", "task_template_version", "controller_version",
+    "policy_version", "started_at", "completed_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "status": {"enum": ["SUCCESS", "FAILED", "BLOCKED", "NO_CHANGE"]},
+    "task_id": {"type": "string", "minLength": 1},
+    "attempt_id": {"type": "string", "minLength": 1},
+    "dispatch_id": {"type": "string", "minLength": 1},
+    "base_sha": {"type": "string", "minLength": 7},
+    "result_commit_sha": {"type": "string"},
+    "changed_files": {"type": "array", "items": {"type": "string"}},
+    "tests_run": {"type": "array"},
+    "checks_run": {"type": "array"},
+    "blockers": {"type": "array"},
+    "assumptions": {"type": "array"},
+    "warnings": {"type": "array"}
+  }
+}
+

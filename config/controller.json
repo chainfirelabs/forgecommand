@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "rollout_mode": "SHADOW",
+  "runtime_dir": ".runtime",
+  "repository_registry": "config/repositories.json",
+  "policy_profiles": "config/policies.json",
+  "retry_policy": "config/retry-policy.json",
+  "worker_limit": 1,
+  "inference_slots": 1,
+  "omp_executable": "/absolute/path/CHANGE_ME/omp",
+  "omp_configuration_root": "/absolute/path/CHANGE_ME/omp-config",
+  "omp_execution": {
+    "schema_version": "1.0",
+    "transport": "acp",
+    "protocol_version": 1,
+    "sandbox": "bubblewrap",
+    "command_policy": "beta-2.0-v1"
+  }
+}

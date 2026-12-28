@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnvironmentSpec 1.0 envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "object_id", "payload", "payload_sha256"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "object_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"},
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment_id", "policy", "repositories", "service_nodes", "resource_nodes", "nodes", "artifacts", "acceptance_criteria", "risk", "qualification_requirements", "legacy_checks"],
+      "properties": {
+        "environment_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"},
+        "policy": {"type": "object", "additionalProperties": false, "required": ["policy_id", "policy_digest", "ordering"], "properties": {"policy_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"}, "policy_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "ordering": {"const": "TOPOLOGICAL"}}},
+        "repositories": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"type": "object", "additionalProperties": false, "required": ["member_id", "repository_id", "base_sha", "ref_policy", "scopes", "checks"], "properties": {"member_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"}, "repository_id": {"type": "string", "pattern": "^[!-~]{1,128}$"}, "base_sha": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"}, "ref_policy": {"type": "object", "additionalProperties": false, "required": ["kind", "ref"], "properties": {"kind": {"const": "PINNED_BASE"}, "ref": {"type": "string", "maxLength": 256}}}, "scopes": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"type": "string", "maxLength": 320}}, "checks": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"type": "string", "maxLength": 192}}}}},
+        "service_nodes": {"type": "array", "maxItems": 64, "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"}}, "resource_nodes": {"type": "array", "maxItems": 64, "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"}},
+        "nodes": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"type": "object", "additionalProperties": false, "required": ["node_id", "kind", "member_id", "depends_on", "inputs", "outputs", "scopes", "checks", "order"], "properties": {"node_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"}, "kind": {"enum": ["repository", "service", "resource"]}, "member_id": {"type": ["string", "null"]}, "depends_on": {"type": "array", "maxItems": 64, "items": {"type": "string"}}, "inputs": {"type": "array", "maxItems": 64, "items": {"type": "string"}}, "outputs": {"type": "array", "maxItems": 64, "items": {"type": "string"}}, "scopes": {"type": "array", "maxItems": 64, "items": {"type": "string"}}, "checks": {"type": "array", "maxItems": 64, "items": {"type": "string"}}, "order": {"type": "integer", "minimum": 0}}}}, "artifacts": {"type": "array", "maxItems": 64, "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"}},
+        "acceptance_criteria": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"type": "string", "maxLength": 192}},
+        "risk": {"enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+        "qualification_requirements": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"type": "string", "maxLength": 192}},
+        "legacy_checks": {"type": "array", "maxItems": 64, "items": {"type": "object", "additionalProperties": false, "required": ["member_id", "command"], "properties": {"member_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"}, "command": {"type": "string", "minLength": 1, "maxLength": 512}}}}
+      }
+    },
+    "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

@@ -1,0 +1,31 @@
+{
+ "$id": "https://forgecommand.invalid/schemas/controller-intent-v1.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ControllerIntent 1.0",
+ "description": "One authenticated request for a controller action. The request digest is the SHA-256 of the canonical JSON of schema_version, intent_type, target, params, and precondition_digest; the idempotency key and the issued/expiry times are deliberately outside it so a retry with fresh times replays rather than conflicts.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema_version", "intent_type", "target", "params", "idempotency_key", "issued_at", "expires_at"],
+ "properties": {
+  "schema_version": {"const": "1.0"},
+  "intent_type": {"enum": [
+   "controller.pause", "controller.resume", "controller.drain", "controller.undrain",
+   "controller.emergency_stop", "controller.clear_emergency_stop",
+   "repository.pause", "repository.resume",
+   "task.approve", "task.reject", "task.retry", "task.cancel", "task.retry_with_directions",
+   "machine.abandon", "runtime.acknowledge_failure", "runtime.declare_ended", "adapter.enable", "adapter.disable", "adapter.restart",
+   "publication.approve_local", "publication.attest", "publication.verify",
+   "work.submit", "work.confirm", "work.discard",
+   "fleet.retry_activation"
+  ]},
+  "target": {"type": "string", "minLength": 1, "maxLength": 256},
+  "params": {"type": "object"},
+  "idempotency_key": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+  "issued_at": {"type": "string", "format": "date-time", "description": "UTC or offset timestamp; not more than 60 seconds in the future."},
+  "expires_at": {"type": "string", "format": "date-time", "description": "After issued_at and at most 600 seconds after it."},
+  "precondition_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Optional SHA-256 of the target state the requester looked at; a mismatch is refused."}
+ },
+ "$defs": {
+  "scopes": {"enum": ["read", "control:switch", "task:review", "task:cancel", "work:submit", "machine:abandon", "adapter:lifecycle", "publication:approve", "admin:tokens", "fleet:requalify", "jobs:assign", "machine:approve", "machine:restart-service", "job:submit", "hub:read", "docs:write"]}
+ }
+}

@@ -1,0 +1,2 @@
+# Pinned IANA registry snapshots are kept byte-for-byte as published (CRLF line ends).
+scripts/iana/*.csv -whitespace

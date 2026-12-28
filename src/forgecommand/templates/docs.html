@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ForgeCommand: Docs</title>
+  <meta name="theme-color" content="#141414">
+  <meta name="application-name" content="ForgeCommand">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the guides</a>
+  <!-- chrome current="tab-docs" value="page" -->
+    <div class="masthead">
+      <div><h1>Docs</h1><p class="quiet">The guides and operator reference that came with this release, and documents that were uploaded, synced or mounted.</p><p id="docs-state" role="status" aria-live="polite"></p><p id="docs-sync-note" role="status" aria-live="polite"></p></div>
+      <div class="topbar-tools"><span id="updated-note" class="quiet" aria-live="off">Not updated yet</span><button id="docs-sync" type="button" class="secondary" hidden>Sync</button><button id="refresh" type="button" class="secondary">Refresh</button></div>
+    </div>
+    <main id="main" tabindex="-1">
+      <section id="docs-sync-log" class="tech" aria-live="polite" tabindex="-1" hidden></section>
+      <div class="searchbar">
+        <label for="docs-search" class="visually-hidden">Search the documents</label>
+        <div class="box"><input id="docs-search" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the documents" aria-controls="docs-results" aria-describedby="docs-search-hint"><kbd aria-hidden="true">/</kbd></div>
+        <p id="docs-search-hint" class="quiet">Press / or Ctrl+K to search, and Escape to close the results.</p>
+        <div id="docs-results" class="results" role="region" aria-label="Search results" aria-live="polite" hidden></div>
+      </div>
+      <div class="docs">
+        <div id="docs-chapters" class="chap" role="navigation" aria-label="Guides"></div>
+        <article id="docs-article" class="prose" aria-labelledby="docs-title" tabindex="-1"><h2 id="docs-title">Loading…</h2></article>
+        <div id="docs-toc" class="toc" role="navigation" aria-label="On this page"></div>
+      </div>
+      <p id="docs-unavailable" class="error" role="alert" hidden>The guides could not be loaded. Check your connection, then select Refresh.</p>
+    </main>
+    <footer>
+      <p class="brand-footer">ForgeCommand by ChainFire Labs · <a href="https://chainfirelabs.com" target="_blank" rel="noopener noreferrer">chainfirelabs.com<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </footer>
+  </div>
+  <script src="/assets/shell.js"></script>
+  <script src="/assets/sidebar.js"></script>
+  <script src="/assets/docs.js"></script>
+</body>
+</html>

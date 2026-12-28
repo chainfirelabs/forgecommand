@@ -1,0 +1,81 @@
+{{- if .Values.restore.enabled }}
+# Restore a verified backup directory into a FRESH, EMPTY claim with the confirmed plan digest.  The
+# restored controller starts emergency-stopped; install it as a new release pointing at the restored claim.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "forgecommand.fullname" . }}-restore
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "forgecommand.name" . }}-restore
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "forgecommand.fullname" . }}
+      automountServiceAccountToken: false
+      securityContext:
+        {{- include "forgecommand.podSecurityContext" . | nindent 8 }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: restore
+          image: {{ include "forgecommand.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            {{- if .Values.restore.command }}
+            {{- toYaml .Values.restore.command | nindent 12 }}
+            {{- else }}
+            - restore
+            - apply
+            - --into
+            - /var/lib/forgecommand
+            - --from
+            - {{ printf "/backup/%s" (trimPrefix "/" .Values.restore.backupPath) | quote }}
+            - --confirm
+            - {{ required "restore.confirmDigest is required (digest from `forgecommand restore plan`)" .Values.restore.confirmDigest | quote }}
+            {{- if not (or .Values.restore.expectedSha256 .Values.restore.acceptUnauthenticated) }}
+            {{- fail "restore.expectedSha256 is required: the Job cannot check the backup's authentication code, so give the backup's manifest SHA-256 (or the SHA-256 of its controller.sqlite3) that you recorded when it was made, or set restore.acceptUnauthenticated=true to restore without that check" }}
+            {{- end }}
+            {{- if .Values.restore.expectedSha256 }}
+            - --expected-sha256
+            - {{ .Values.restore.expectedSha256 | quote }}
+            {{- end }}
+            {{- if .Values.restore.acceptUnauthenticated }}
+            - --accept-unauthenticated
+            {{- end }}
+            {{- if .Values.restore.acceptUnverifiedConfig }}
+            - --accept-unverified-config
+            {{- end }}
+            {{- end }}
+          securityContext:
+            {{- include "forgecommand.containerSecurityContext" . | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: target
+              mountPath: /var/lib/forgecommand
+            - name: source
+              mountPath: /backup
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: target
+          persistentVolumeClaim:
+            claimName: {{ required "restore.targetClaim is required" .Values.restore.targetClaim }}
+        - name: source
+          persistentVolumeClaim:
+            claimName: {{ required "restore.sourceClaim is required" .Values.restore.sourceClaim }}
+            readOnly: true
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi
+{{- end }}

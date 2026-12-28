@@ -1,0 +1,195 @@
+#!/bin/sh
+# Local pre-push check: fast, deterministic, offline. It does NOT replace the full gate.
+#
+# Install once per checkout (opt-in):  git config core.hooksPath scripts/hooks
+# Bypass for one push (not a habit):   git push --no-verify
+# Documented in docs/testing/README.md ("Local pre-push check").
+#
+# The hook judges what is being pushed. For every pushed commit it exports that commit with
+# `git archive` into a private scratch directory and runs the source checks there, so the state
+# of the checkout (a different branch, uncommitted edits) neither fails nor passes a push.
+# The hook only reads: it writes nothing into the tree (the scratch directory is removed on exit,
+# also on an interrupt), uses no network, starts no server and needs no controller.
+#
+# Git calls it as:  pre-push <remote-name-or-url> <url>   and sends one line per ref on stdin:
+#   <local ref> <local sha> <remote ref> <remote sha>
+
+# ---------------------------------------------------------------------------------------------
+# The checks, in the order they run. To add one (for example a linter), write a `check_<name>`
+# function below and add <name> here. Nothing else needs to change. A check runs once per pushed
+# commit; $TREE is the exported copy of that commit (source checks run in it), $BASE and $TIP are
+# the range of commits being pushed ($BASE is "-" when the whole branch is checked). A check that cannot run
+# here (its tool is not installed) prints one line and returns 3: that is shown as "skipped", never as "ok".
+CHECKS="compile whitespace brand neutrality ruff state_docs"
+# ---------------------------------------------------------------------------------------------
+
+PYTHON=python3
+# The linter version this repository is written against (also pinned by `required-version` in pyproject.toml, which a test keeps equal to this).
+RUFF_VERSION=0.17.3
+
+# --- one function per check: it runs the check; on failure it sets WHY and FIX ----------------
+
+check_compile() {
+    WHY="a file that does not compile cannot be imported, so the controller or a script would fail at start."
+    FIX="in a checkout of the pushed commit: PYTHONPYCACHEPREFIX=\$(mktemp -d) $PYTHON -m compileall -q src scripts"
+    ( cd "$TREE" && "$PYTHON" -m compileall -q src scripts )
+}
+
+check_whitespace() {
+    WHY="whitespace errors (trailing spaces, conflict markers) in the commits you are pushing make later diffs noisy and hide real changes."
+    FIX="git diff --check $BASE $TIP   (a base of - means the whole branch: use the empty tree)"
+    base=$BASE
+    [ "$base" != - ] || base=$EMPTY_TREE
+    echo "git diff --check $base $TIP"
+    git diff --check "$base" "$TIP"
+}
+
+check_brand() {
+    WHY="a retired product name outside the classified places would come back into current files; the scan keeps the rename complete."
+    FIX="in a checkout of the pushed commit: $PYTHON scripts/legacy_brand_scan.py --list"
+    ( cd "$TREE" && "$PYTHON" scripts/legacy_brand_scan.py )
+}
+
+check_neutrality() {
+    WHY="a provider, model or machine name in product code ties ForgeCommand to one environment; these tests keep it neutral."
+    FIX="in a checkout of the pushed commit: PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 $PYTHON -m unittest tests.test_neutrality_scan tests.test_legacy_brand_scan"
+    ( cd "$TREE" && PYTHONPATH="src${PYTHONPATH:+:$PYTHONPATH}" "$PYTHON" -m unittest -q tests.test_neutrality_scan tests.test_legacy_brand_scan )
+}
+
+check_ruff() {
+    WHY="the linter finds names that are used but never defined and syntax errors before they reach a run; it is a local check, not a gate (the public CI job is FC-38)."
+    FIX="in a checkout of the pushed commit: pip install ruff==$RUFF_VERSION   then   ruff check --no-cache src tests scripts"
+    if ! command -v ruff >/dev/null 2>&1; then
+        echo "ruff is not installed, so the lint check did not run. Install it with: pip install ruff==$RUFF_VERSION"
+        return 3
+    fi
+    found=$(ruff --version 2>&1 | head -n 1)
+    if [ "$found" != "ruff $RUFF_VERSION" ]; then
+        echo "this repository is linted with ruff $RUFF_VERSION, but this machine has '$found', which could judge differently. Install the right one with: pip install ruff==$RUFF_VERSION"
+        return 1
+    fi
+    ( cd "$TREE" && ruff check --no-cache src tests scripts )
+}
+
+check_state_docs() {
+    WHY="a state document that disagrees with Git or the code (a stale version, schema or main commit, or a 'Not on main' note about work that is on main) misleads the next reader."
+    FIX="in a checkout of the pushed commit: $PYTHON scripts/check_state_docs.py --tree . --tip $TIP"
+    if [ ! -f "$TREE/scripts/check_state_docs.py" ]; then
+        echo "this commit has no scripts/check_state_docs.py, so the state documents were not checked."
+        return 3
+    fi
+    "$PYTHON" "$TREE/scripts/check_state_docs.py" --tree "$TREE" --tip "$TIP"
+}
+
+# --- plumbing --------------------------------------------------------------------------------
+
+say() { printf '%s\n' "$*" >&2; }
+
+cleanup() { [ -n "$SCRATCH" ] && rm -rf "$SCRATCH"; }
+
+is_zero() { case $1 in ''|*[!0]*) return 1 ;; *) return 0 ;; esac; }
+
+# The base to compare a pushed commit against: the merge base with the remote's main branch when
+# that is known here, otherwise nothing (the caller then checks the whole branch).
+upstream_base() {
+    tip=$1
+    for candidate in "refs/remotes/$REMOTE/HEAD" "refs/remotes/$REMOTE/main" "refs/remotes/$REMOTE/master"; do
+        if git rev-parse --verify -q "$candidate^{commit}" >/dev/null 2>&1; then
+            git merge-base "$candidate" "$tip" 2>/dev/null && return 0
+        fi
+    done
+    return 1
+}
+
+# Work out which commits each pushed ref adds and write "<base> <tip> <ref>" lines to $SCRATCH/ranges.
+# Sets HAVE_CONTENT=1 when at least one ref pushes commits (a pure deletion needs no content check).
+collect_ranges() {
+    HAVE_CONTENT=0
+    : > "$SCRATCH/ranges"
+    while read -r local_ref local_sha _remote_ref remote_sha; do
+        [ -n "$local_ref" ] || continue
+        is_zero "$local_sha" && continue                      # deleting a remote ref: nothing to check
+        tip=$(git rev-parse --verify -q "$local_sha^{commit}") || continue   # not a commit (for example a tag of a tree)
+        HAVE_CONTENT=1
+        base=
+        if ! is_zero "$remote_sha" && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+            base=$(git merge-base "$remote_sha" "$tip" 2>/dev/null) || base=
+        fi
+        # A new branch, or a remote commit we do not have: compare with the remote main, else the whole branch.
+        [ -n "$base" ] || base=$(upstream_base "$tip") || base=
+        printf '%s %s %s\n' "${base:--}" "$tip" "$local_ref" >> "$SCRATCH/ranges"
+    done
+    # The same range pushed under several names is checked once.
+    awk '!seen[$0]++' "$SCRATCH/ranges" > "$SCRATCH/ranges.unique" && mv "$SCRATCH/ranges.unique" "$SCRATCH/ranges"
+}
+
+REMOTE=$1
+SCRATCH=
+# Nothing may leave bytecode in the tree: imports write none, and compileall writes into the scratch directory.
+PYTHONDONTWRITEBYTECODE=1
+export PYTHONDONTWRITEBYTECODE
+trap cleanup EXIT
+trap 'cleanup; exit 130' INT TERM HUP
+
+SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/pre-push.XXXXXX") || { say "pre-push: cannot create a scratch directory; refusing the push. Fix TMPDIR, or push with --no-verify."; exit 1; }
+TOP=$(git rev-parse --show-toplevel 2>/dev/null) && cd "$TOP" || { say "pre-push: this is not a working tree; refusing the push. Push from a checkout, or use --no-verify."; exit 1; }
+PYTHONPYCACHEPREFIX="$SCRATCH/pycache"
+export PYTHONPYCACHEPREFIX
+EMPTY_TREE=$(git hash-object -t tree /dev/null)
+
+collect_ranges
+if [ "$HAVE_CONTENT" = 0 ]; then
+    say "pre-push: nothing to check (only deletions, or no commits pushed)."
+    exit 0
+fi
+
+if ! command -v "$PYTHON" >/dev/null 2>&1; then
+    say "pre-push: $PYTHON was not found, so the checks cannot run; refusing the push. Install it, or push with --no-verify."
+    exit 1
+fi
+
+say "pre-push: running local checks ($CHECKS). The full gate is still required for a package."
+failed=
+n=0
+while read -r BASE TIP ref; do
+    n=$((n + 1))
+    TREE="$SCRATCH/tree-$n"
+    say "pre-push: checking ${ref#refs/heads/} ($(printf %.12s "$TIP"))"
+    if ! mkdir "$TREE" || ! git archive --format=tar -o "$SCRATCH/tree.tar" "$TIP" || ! tar -xf "$SCRATCH/tree.tar" -C "$TREE"; then
+        say "  FAILED  export (could not read the pushed commit into the scratch directory); push refused."
+        exit 1
+    fi
+    rm -f "$SCRATCH/tree.tar"
+    ref_failed=
+    for name in $CHECKS; do
+        start=$(date +%s)
+        WHY=; FIX=
+        "check_$name" > "$SCRATCH/out" 2>&1 < /dev/null
+        status=$?
+        if [ "$status" = 0 ]; then
+            say "  ok      $name ($(( $(date +%s) - start )) s)"
+            continue
+        fi
+        if [ "$status" = 3 ]; then
+            say "  SKIPPED $name: $(head -n 1 "$SCRATCH/out")"
+            continue
+        fi
+        say "  FAILED  $name ($(( $(date +%s) - start )) s)"
+        say "    why it matters: $WHY"
+        say "    to see it again: $FIX"
+        say "    output (first 40 lines):"
+        sed -e 's/^/      | /' "$SCRATCH/out" | head -n 40 >&2
+        ref_failed="$ref_failed $name"
+    done
+    [ -z "$ref_failed" ] || failed="$failed$ref_failed (${ref#refs/heads/});"
+    rm -rf "$TREE"
+done < "$SCRATCH/ranges"
+
+if [ -n "$failed" ]; then
+    say "pre-push: push refused; failed:$failed"
+    say "  Fix the cause and push again. This check is quick and does not replace the full gate."
+    say "  Only if you are sure: git push --no-verify (skips this check for that push)."
+    exit 1
+fi
+say "pre-push: all checks passed."
+exit 0

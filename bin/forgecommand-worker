@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+project_dir="$(cd -- "$script_dir/.." && pwd)"
+
+# In a source checkout retain the developer convenience import path.  When
+# setuptools installs this script, its sibling interpreter is the interpreter
+# which owns the installed package, so never fall back to a development tree.
+if [ -d "$project_dir/src/forgecommand" ]; then
+  export PYTHONPATH="$project_dir/src${PYTHONPATH:+:$PYTHONPATH}"
+  python_bin="${PYTHON:-python3}"
+elif [ -x "$script_dir/python3" ]; then
+  python_bin="$script_dir/python3"
+elif [ -x "$script_dir/python" ]; then
+  python_bin="$script_dir/python"
+else
+  python_bin="${PYTHON:-python3}"
+fi
+exec "$python_bin" -B -P -m forgecommand.worker.main "$@"

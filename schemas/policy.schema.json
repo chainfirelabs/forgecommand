@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/herdr-conductor/policy/1.0",
+  "title": "PolicyProfiles",
+  "type": "object",
+  "required": ["schema_version", "version", "profiles"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "version": {"type": "string"},
+    "profiles": {"type": "object", "additionalProperties": {"type": "object"}}
+  }
+}
+

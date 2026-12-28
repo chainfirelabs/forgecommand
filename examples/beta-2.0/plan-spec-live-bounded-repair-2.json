@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "planner_identity": "example-planner",
+  "brief_digest": "1092b2c11c601009eca4e142572b35fa55ab134e8688333f571d1cb5310e1c4a",
+  "repository_id": "example/forgecommand",
+  "nodes": [
+    {
+      "node_id": "bounded-repair",
+      "task_type": "repair",
+      "title": "Repair one scoped syntax error",
+      "objective": "Create exactly docs/beta-2.0-live-bounded-repair-2.py with the invalid content `def repair_target(:` and run `python3 -m compileall -q docs/beta-2.0-live-bounded-repair-2.py` once, proving a nonzero exit. Then repair only that file to exactly `def repair_target():` followed by `    return \"repaired\"` and one final newline, rerun the same check once, and publish a SUCCESS ResultPacket with the two bounded check results. Do not modify any other path, retry a separate task, integrate, or use network or controller operations.",
+      "dependencies": [],
+      "read_scope": [
+        "README.md",
+        "docs/beta-2.0-handoff.md",
+        "docs/beta-2.0-acp-execution-contract.md"
+      ],
+      "write_scope": [
+        "docs/beta-2.0-live-bounded-repair-2.py"
+      ],
+      "required_tools": [
+        "read",
+        "write",
+        "bash"
+      ],
+      "model_role": "implementation",
+      "minimum_context": 32768,
+      "slots": 1,
+      "checks": [
+        "python3 -m compileall -q docs/beta-2.0-live-bounded-repair-2.py"
+      ],
+      "required_inputs": [
+        "brief",
+        "repository_context"
+      ],
+      "outputs": [
+        {
+          "artifact_id": "bounded-repair-evidence",
+          "media_type": "application/json",
+          "description": "bounded failed-then-passing check evidence"
+        }
+      ]
+    }
+  ]
+}

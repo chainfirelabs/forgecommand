@@ -1,0 +1,143 @@
+{
+ "$id": "https://forgecommand.invalid/schemas/result-manifest-v1.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "description": "Untrusted description of one finished remote runner's result. Its canonical digest (sha256 of the sorted compact JSON of this object) is the EXITED evidence digest. A changed result carries all of bundle_sha256, bundle_bytes, candidate_sha and tree_sha; a packet-only result carries none of them.",
+ "oneOf": [
+  {
+   "properties": {
+    "bundle_bytes": {
+     "type": "null"
+    },
+    "bundle_sha256": {
+     "type": "null"
+    },
+    "candidate_sha": {
+     "type": "null"
+    },
+    "tree_sha": {
+     "type": "null"
+    }
+   }
+  },
+  {
+   "properties": {
+    "bundle_bytes": {
+     "type": "integer"
+    },
+    "bundle_sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "type": "string"
+    },
+    "candidate_sha": {
+     "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+     "type": "string"
+    },
+    "tree_sha": {
+     "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+     "type": "string"
+    }
+   }
+  }
+ ],
+ "properties": {
+  "base_sha": {
+   "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+   "type": "string"
+  },
+  "bundle_bytes": {
+   "anyOf": [
+    {
+     "minimum": 1,
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "bundle_sha256": {
+   "anyOf": [
+    {
+     "pattern": "^[0-9a-f]{64}$",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "candidate_sha": {
+   "anyOf": [
+    {
+     "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "dispatch_id": {
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@-]{0,127}$",
+   "type": "string"
+  },
+  "kind": {
+   "const": "ResultManifest"
+  },
+  "object_format": {
+   "enum": [
+    "sha1",
+    "sha256"
+   ]
+  },
+  "packet_bytes": {
+   "maximum": 1048576,
+   "minimum": 1,
+   "type": "integer"
+  },
+  "packet_sha256": {
+   "pattern": "^[0-9a-f]{64}$",
+   "type": "string"
+  },
+  "schema_version": {
+   "const": "1.0"
+  },
+  "source_runner_id": {
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@-]{0,127}$",
+   "type": "string"
+  },
+  "source_worktree_id": {
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@-]{0,127}$",
+   "type": "string"
+  },
+  "tree_sha": {
+   "anyOf": [
+    {
+     "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ },
+ "required": [
+  "kind",
+  "schema_version",
+  "dispatch_id",
+  "source_runner_id",
+  "source_worktree_id",
+  "packet_sha256",
+  "packet_bytes",
+  "base_sha",
+  "object_format",
+  "bundle_sha256",
+  "bundle_bytes",
+  "candidate_sha",
+  "tree_sha"
+ ],
+ "title": "ResultManifest 1.0",
+ "type": "object"
+}

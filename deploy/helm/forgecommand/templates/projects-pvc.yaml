@@ -1,0 +1,21 @@
+{{- if not .Values.projects.existingClaim }}
+# A standalone claim, not a volumeClaimTemplate: the chart has shipped since 0.1.0 and a StatefulSet's volumeClaimTemplates cannot change, so adding one would make `helm upgrade` fail.
+# It is kept when the release is removed (the checkouts are the only local copy of work not yet pushed).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "forgecommand.projectsClaim" . }}
+  labels:
+    {{- include "forgecommand.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes:
+    - ReadWriteOnce
+  {{- if .Values.projects.storageClassName }}
+  storageClassName: {{ .Values.projects.storageClassName | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.projects.size }}
+{{- end }}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ManualPublicationRecord 1.0 envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "object_id", "payload", "payload_sha256"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "object_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"},
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["publication_id", "environment_id", "repository_id", "base_sha", "candidate_sha", "integration_sha", "expected_remote", "expected_ref", "observed_ref", "command_digest", "checklist_digest", "change_digest", "evidence_digest", "observed_at", "expires_at", "actor", "receipt_state", "attestation", "verification_evidence_digest", "divergence_reason", "supersedes_record_id"],
+      "properties": {
+        "publication_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}$"},
+        "environment_id": {"type": "string"}, "repository_id": {"type": "string"},
+        "base_sha": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"},
+        "candidate_sha": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+        "integration_sha": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+        "expected_remote": {"type": "string"}, "expected_ref": {"type": "string"},
+        "observed_ref": {"type": ["string", "null"]},
+        "command_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "checklist_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "change_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "evidence_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "observed_at": {"type": "string"}, "expires_at": {"type": "string"}, "actor": {"type": "string"},
+        "receipt_state": {"enum": ["PENDING", "RECORDED", "VERIFIED", "DIVERGED", "UNKNOWN"]},
+        "attestation": {"type": ["string", "null"]},
+        "verification_evidence_digest": {"type": ["string", "null"]},
+        "divergence_reason": {"type": ["string", "null"]},
+        "supersedes_record_id": {"type": ["string", "null"]}
+      }
+    },
+    "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}
